@@ -41,8 +41,7 @@ OBJS += \
   $K/fat32.o \
   $K/plic.o \
   $K/console.o \
-  $K/sched_rr.o \
-  $K/sched_mfq.o
+  $K/sched_rr.o
 
 ifeq ($(platform), k210)
 OBJS += \
@@ -83,6 +82,7 @@ CFLAGS += -mcmodel=medany
 CFLAGS += -ffreestanding -fno-common -nostdlib -mno-relax
 CFLAGS += -I.
 ifeq ($(scheduler),mfq)
+OBJS += $K/sched_mfq.o
 MFQ_CFLAGS := -DSCHED_MFQ
 ifeq ($(mfq_trace),1)
 MFQ_CFLAGS += -DMFQ_TRACE

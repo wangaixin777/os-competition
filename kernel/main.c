@@ -49,6 +49,7 @@ main(unsigned long hartid, unsigned long dtb_pa)
     timerinit();     // init a lock for timer
     trapinithart();  // install kernel trap vector, including interrupt handler
     procinit();
+    scheduler_init();
     plicinit();
     plicinithart();
     #ifndef QEMU
@@ -83,8 +84,5 @@ main(unsigned long hartid, unsigned long dtb_pa)
     plicinithart();  // ask PLIC for device interrupts
     printf("hart %d init done\n", hartid);
   }
-  // ========== 新增：调度器初始化 ==========
-  scheduler_init();
-  // ======================================
   scheduler();
 }

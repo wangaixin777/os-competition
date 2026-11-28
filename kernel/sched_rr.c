@@ -45,16 +45,6 @@ rr_enqueue(struct proc *p)
 }
 
 /*
- * 进程出队
- * 同上，空实现
- */
-static void
-rr_dequeue(struct proc *p)
-{
-    // 基线通过 state 变更标记离队，无需额外队列操作
-}
-
-/*
  * 时钟滴答处理
  * 复现基线逻辑：时钟中断触发 yield 主动让出
  */
@@ -69,6 +59,5 @@ const struct sched_ops rr_scheduler = {
     .init = rr_init,
     .pick_next = rr_pick_next,
     .enqueue = rr_enqueue,
-    .dequeue = rr_dequeue,
     .time_tick = rr_time_tick,
 };
