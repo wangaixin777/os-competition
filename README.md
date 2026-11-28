@@ -31,5 +31,13 @@
 
 ## 验收
 
+比赛项目在单核 QEMU 中运行 `usertests preempt` 检查基本抢占。
+以 `scheduler=mfq mfq_trace=1` 启动后，运行 `mfqtest`、`mfqtest wake`
+和 `mfqtest aging`，用日志核对同级轮转、耗尽降级、唤醒晋升和 Aging 晋升，
+并确认晋升后的同一 PID 随后获得 CPU。
+
+以下两项属于原 Lab3 教学练习。比赛分支的 `set_timeslice` 和
+`set_priority` 仍是教学占位接口，`schedtest` 的结果不计入 MFQ 验收。
+
 - **主线**：`-> / $ schedtest` → priority 1 先完成
 - **支线**：完成 `lab3-实验指导书-v2.md` 练习 9-2（同优先级 RR 轮转思路练习；本地无自动测例）

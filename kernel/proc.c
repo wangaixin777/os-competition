@@ -113,7 +113,7 @@ mfq_enqueue(struct proc *p)
 
 // Popping reserves this process for the selecting CPU. Release mfq_lock
 // before taking p->lock, since producers hold p->lock while enqueuing.
-static struct proc *
+struct proc *
 mfq_pick_next(void)
 {
   struct proc *p = 0;

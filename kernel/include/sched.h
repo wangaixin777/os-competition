@@ -27,6 +27,9 @@ extern const struct sched_ops *current_scheduler;
 // ========== 新增：两个调度器实例的外部声明 ==========
 extern const struct sched_ops rr_scheduler;
 extern const struct sched_ops mfq_scheduler;
+void mfq_init(void);
+void mfq_enqueue(struct proc *p);
+struct proc *mfq_pick_next(void);
 // ==================================================
 
 // 调度器初始化入口
