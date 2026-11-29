@@ -1,13 +1,14 @@
 #ifndef __PROC_H
 #define __PROC_H
 
+#include "types.h"
 #include "param.h"
 #include "riscv.h"
-#include "types.h"
 #include "spinlock.h"
 #include "file.h"
 #include "fat32.h"
 #include "trap.h"
+
 
 // Saved registers for kernel context switches.
 struct context {
@@ -64,11 +65,13 @@ struct proc {
   struct dirent *cwd;          // Current directory
   char name[16];               // Process name (debugging)
   int tmask;                    // trace mask
-  // lab3 调度算法字段（CP①②添加）
+    // lab3 调度算法字段（CP①②添加）
   int timeslice;                // CP① 时间片（RR 用）
   int mfq_level;                // 当前 MFQ 队列级别
   int mfq_remaining;            // 当前级别剩余的 CPU tick
   int priority;                 // CP② 优先级（priority scheduling 用，数值越小越高）
+  struct proc *next;            // 就绪队列链表指针，用于MFQ多级队列串联
+
 };
 
 void            reg_info(void);
