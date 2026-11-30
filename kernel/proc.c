@@ -580,6 +580,9 @@ exit(int status)
   wakeup1(original_parent);
 
   p->xstate = status;
+  // ========== 新增：从就绪队列移除 ==========
+  current_scheduler->dequeue(p);
+  // ==============================================
   p->state = ZOMBIE;
 
   release(&original_parent->lock);
@@ -818,6 +821,9 @@ sleep(void *chan, struct spinlock *lk)
 
   // Go to sleep.
   p->chan = chan;
+  // ========== 新增：阻塞前从就绪队列移除 ==========
+  current_scheduler->dequeue(p);
+  // ==============================================
   p->state = SLEEPING;
 
   sched();

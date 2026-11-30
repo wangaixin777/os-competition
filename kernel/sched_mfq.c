@@ -77,13 +77,13 @@ mfq_enqueue(struct proc *p)
 
     // 默认最高优先级入队；若进程已有优先级则按当前优先级入队
     // TODO: 后续补充阻塞唤醒晋升、Aging 晋升后的优先级处理
-    if(p->sched_level < 0 || p->sched_level >= MFQ_QUEUE_LEVELS) {
-        p->sched_level = MFQ_DEFAULT_LEVEL;
+    if(p->mfq_level < 0 || p->mfq_level >= MFQ_QUEUE_LEVELS) {
+        p->mfq_level = MFQ_DEFAULT_LEVEL;
     }
-    level = p->sched_level;
+    level = p->mfq_level;
 
     // 重置当前级时间片
-    p->remain_ticks = mfq_timeslice[level];
+    p->mfq_remaining = mfq_timeslice[level];
 
     // 尾插法加入对应队列（FIFO）
     if(mfq_ready_queues[level] == 0) {
@@ -107,11 +107,11 @@ mfq_enqueue(struct proc *p)
 static void
 mfq_dequeue(struct proc *p)
 {
-    if(p->sched_level < 0 || p->sched_level >= MFQ_QUEUE_LEVELS)
+    if(p->mfq_level < 0 || p->mfq_level >= MFQ_QUEUE_LEVELS)
         return;
 
-    mfq_queue_remove(p, p->sched_level);
-    p->sched_level = -1;
+    mfq_queue_remove(p, p->mfq_level);
+    p->mfq_level = -1;
     p->next = 0;
 }
 
@@ -127,8 +127,8 @@ mfq_time_tick(void)
     if(p == 0 || p->state != RUNNING)
         return;
 
-    p->remain_ticks--;
-    if(p->remain_ticks <= 0) {
+    p->mfq_remaining--;
+    if(p->mfq_remaining <= 0) {
         // 时间片耗尽，降级处理
         mfq_downgrade(p);
         yield();
@@ -174,8 +174,8 @@ static void
 mfq_downgrade(struct proc *p)
 {
     // 已经是最低级则不再降级
-    if(p->sched_level < MFQ_QUEUE_LEVELS - 1) {
-        p->sched_level++;
+    if(p->mfq_level < MFQ_QUEUE_LEVELS - 1) {
+        p->mfq_level++;
     }
 }
 
