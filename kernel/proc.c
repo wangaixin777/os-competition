@@ -33,12 +33,23 @@ extern void forkret(void);
 extern void swtch(struct context*, struct context*);
 static void wakeup1(struct proc *chan);
 static void freeproc(struct proc *p);
+static void yield_current(int from_timer);
+
 
 #ifdef SCHED_MFQ
 #define MFQ_LEVELS 4
 #define MFQ_AGING_TICKS 32
 
 static const int mfq_quantum[MFQ_LEVELS] = {1, 2, 4, 8};
+
+static void
+mfq_apply_nice(struct proc *p)
+{
+  int value = p->nice_value;
+  int level = (value > 0) + (value > 6) + (value > 13);
+  p->mfq_level = level;
+  p->mfq_remaining = mfq_quantum[level];
+}
 
 struct mfq_entry {
   struct proc *proc;
@@ -130,6 +141,56 @@ mfq_pick_next(void)
   release(&mfq_lock);
   return p;
 }
+/*
+ * 从就绪队列中移除指定进程
+ * 调用方已持有 p->lock
+ */
+void
+mfq_dequeue(struct proc *p)
+{
+    acquire(&mfq_lock);
+    int level = p->mfq_level;
+    if (level < 0 || level >= MFQ_LEVELS) {
+        release(&mfq_lock);
+        return;
+    }
+
+    struct mfq_queue *q = &mfq_queues[level];
+    // 遍历队列找到目标进程
+    for (int i = 0; i < q->count; i++) {
+        int idx = (q->head + i) % NPROC;
+        if (q->entries[idx].proc == p) {
+            // 后续元素前移，覆盖被删除的位置
+            for (int j = i; j < q->count - 1; j++) {
+                int cur = (q->head + j) % NPROC;
+                int next = (q->head + j + 1) % NPROC;
+                q->entries[cur] = q->entries[next];
+            }
+            q->count--;
+            break;
+        }
+    }
+    release(&mfq_lock);
+}
+
+/*
+ * 时钟滴答处理：时间片检查入口
+ */
+static void
+mfq_time_tick(void)
+{
+    yield_current(1);
+}
+
+// MFQ 调度器全局实例，对应 sched.h 中的 extern 声明
+const struct sched_ops mfq_scheduler = {
+    .init = mfq_init,
+    .pick_next = mfq_pick_next,
+    .enqueue = mfq_enqueue,
+    .dequeue = mfq_dequeue,
+    .time_tick = mfq_time_tick,
+};
+
 #endif
 
 extern char trampoline[]; // trampoline.S
@@ -253,10 +314,10 @@ found:
   p->pid = allocpid();
   p->priority = 0;       // 默认最高优先级（数值越小越高），与教案一致
   p->timeslice = 0;
+  p->nice_value = 0;
 
 #ifdef SCHED_MFQ
-  p->mfq_level = 0;
-  p->mfq_remaining = mfq_quantum[0];
+  mfq_apply_nice(p);
 #endif
 
   // Allocate a trapframe page.
@@ -472,6 +533,10 @@ fork(void)
   np->sz = p->sz;
 
   np->parent = p;
+  np->nice_value = p->nice_value;
+#ifdef SCHED_MFQ
+  mfq_apply_nice(np);
+#endif
 
   // copy tracing mask from parent.
   np->tmask = p->tmask;
@@ -492,6 +557,9 @@ fork(void)
 
   pid = np->pid;
 
+#ifdef MFQ_TRACE
+  printf("mfq fork pid=%d nice=%d Q%d\n", pid, np->nice_value, np->mfq_level);
+#endif
   make_runnable(np);
 
   release(&np->lock);
@@ -580,9 +648,6 @@ exit(int status)
   wakeup1(original_parent);
 
   p->xstate = status;
-  // ========== 新增：从就绪队列移除 ==========
-  current_scheduler->dequeue(p);
-  // ==============================================
   p->state = ZOMBIE;
 
   release(&original_parent->lock);
@@ -777,6 +842,26 @@ sched_tick(void)
   yield_current(1);
 }
 
+int
+setnice(int value)
+{
+  if(value < -20 || value > 19)
+    return -1;
+
+  struct proc *p = myproc();
+  acquire(&p->lock);
+  if(p->nice_value != value){
+    p->nice_value = value;
+#ifdef SCHED_MFQ
+    mfq_apply_nice(p);
+    make_runnable(p);
+    sched();
+#endif
+  }
+  release(&p->lock);
+  return 0;
+}
+
 // A fork child's very first scheduling by scheduler()
 // will swtch to forkret.
 void
@@ -821,9 +906,6 @@ sleep(void *chan, struct spinlock *lk)
 
   // Go to sleep.
   p->chan = chan;
-  // ========== 新增：阻塞前从就绪队列移除 ==========
-  current_scheduler->dequeue(p);
-  // ==============================================
   p->state = SLEEPING;
 
   sched();

@@ -36,8 +36,7 @@ int rename(char *old, char *new);
 // lab3 新增（链路预填）
 int set_timeslice(int n);
 int set_priority(int p);
-int nice(int inc);
-int sched_stat(uint64 buf_addr, int maxlen);
+int nice(int value);
 
 // ulib.c
 int stat(const char*, struct stat*);

@@ -217,23 +217,18 @@ sys_set_priority(void)
 uint64
 sys_halt(void){sbi_shutdown();return 0;}
 
-/*
- * sys_nice：调整当前进程调度优先级
- * 参数：inc - 优先级增量（正值降低优先级，负值升高优先级）
- * 返回：成功返回0，失败返回-1
- */
 uint64
 sys_nice(void)
 {
-  int inc;
+  int value;
   struct proc *p = myproc();
 
-  // 获取用户态传入的增量参数
-  if(argint(0, &inc) < 0)
+  // 获取用户态传入的参数 value
+  if(argint(0, &value) < 0)
     return -1;
 
   // TODO(B角色): 
-  // 1. 校验 inc 合法范围，限制优先级上下界
+  // 1. 校验 value 合法范围，限制优先级上下界 [-20, 19]
   // 2. 修改进程 mfq_level / priority
   // 3. 若进程处于就绪态，从原队列移除并重入新队列
   // 4. 保证队列操作在锁保护下执行
