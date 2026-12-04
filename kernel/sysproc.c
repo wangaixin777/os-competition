@@ -227,6 +227,7 @@ sys_nice(void)
 {
   int inc;
   struct proc *p = myproc();
+  (void)p;
 
   // 获取用户态传入的增量参数
   if(argint(0, &inc) < 0)
@@ -252,6 +253,7 @@ sys_sched_stat(void)
   uint64 buf_addr;
   int maxlen;
   struct proc *p = myproc();
+  (void)p;
 
   // 获取两个参数
   if(argaddr(0, &buf_addr) < 0)

@@ -81,6 +81,9 @@ CFLAGS += -MD
 CFLAGS += -mcmodel=medany
 CFLAGS += -ffreestanding -fno-common -nostdlib -mno-relax
 CFLAGS += -I.
+# ========== 新增：QEMU 平台全局宏（修复 virtio 地址未定义） ==========
+CFLAGS += -D QEMU
+# ================================================================
 
 # ========== 调度模式总开关 ==========
 # 注释掉下一行 → 原生 RR 调度（基线版本）
@@ -102,7 +105,7 @@ endif
 # OBJS += $K/sched_mfq.o
 endif
 
-CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null
+CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null)
 
 
 LDFLAGS = -z max-page-size=4096
