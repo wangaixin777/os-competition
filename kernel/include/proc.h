@@ -70,7 +70,7 @@ struct proc {
   int mfq_level;                // 当前 MFQ 队列级别
   int mfq_remaining;            // 当前级别剩余的 CPU tick
   int priority;                 // CP② 优先级（priority scheduling 用，数值越小越高）
-  struct proc *next;            // 就绪队列链表指针，用于MFQ多级队列串联
+  int nice_value;               // 基础 nice 值，由子进程继承
 
 };
 
@@ -96,6 +96,7 @@ void            wakeup(void*);
 void            wakeup_io(void*);
 void            yield(void);
 void            sched_tick(void);
+int             setnice(int);
 int             either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
 int             either_copyin(void *dst, int user_src, uint64 src, uint64 len);
 void            procdump(void);

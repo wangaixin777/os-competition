@@ -32,6 +32,7 @@
 // lab3 新增 syscall 号（主线 CP①②，链路已预填，实现挖空在 kernel/sysproc.c）
 #define SYS_set_timeslice 27   // CP① 设时间片
 #define SYS_set_priority  28   // CP② 设优先级
+#define SYS_nice          30
 
 #endif
 #define SYS_halt 29

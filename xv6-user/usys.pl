@@ -44,4 +44,5 @@ entry("rename");
 # lab3 新增（链路预填）
 entry("set_timeslice");
 entry("set_priority");
+entry("nice");
 entry("halt");

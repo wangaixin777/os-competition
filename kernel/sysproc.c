@@ -216,3 +216,12 @@ sys_set_priority(void)
 }
 uint64
 sys_halt(void){sbi_shutdown();return 0;}
+
+uint64
+sys_nice(void)
+{
+  int value;
+  if(argint(0, &value) < 0)
+    return -1;
+  return setnice(value);
+}

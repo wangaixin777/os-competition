@@ -118,6 +118,7 @@ extern uint64 sys_sysinfo(void);
 extern uint64 sys_rename(void);
 extern uint64 sys_set_timeslice(void);
 extern uint64 sys_set_priority(void);
+extern uint64 sys_nice(void);
 extern uint64 sys_halt(void);
 
 static uint64 (*syscalls[])(void) = {
@@ -150,6 +151,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_set_timeslice] sys_set_timeslice,
   [SYS_set_priority]  sys_set_priority,
   [SYS_halt]         sys_halt,
+  [SYS_nice]         sys_nice,
 };
 
 static char *sysnames[] = {
@@ -179,6 +181,7 @@ static char *sysnames[] = {
   [SYS_trace]       "trace",
   [SYS_sysinfo]     "sysinfo",
   [SYS_rename]      "rename",
+  [SYS_nice]        "nice",
 };
 
 void
