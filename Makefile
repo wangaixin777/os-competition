@@ -76,29 +76,34 @@ LD = $(TOOLPREFIX)ld
 OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
 
-CFLAGS = -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -ggdb -g
+CFLAGS = -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer
 CFLAGS += -MD
 CFLAGS += -mcmodel=medany
 CFLAGS += -ffreestanding -fno-common -nostdlib -mno-relax
 CFLAGS += -I.
-ifeq ($(scheduler),mfq)
-OBJS += $K/sched_mfq.o
-MFQ_CFLAGS := -DSCHED_MFQ
-ifeq ($(mfq_trace),1)
-MFQ_CFLAGS += -DMFQ_TRACE
-endif
-else ifneq ($(scheduler),rr)
-$(error scheduler must be mfq or rr)
-endif
-CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null 2>&1 && echo -fno-stack-protector)
 
-ifeq ($(mode), debug)
-CFLAGS += -DDEBUG
+# ========== 调度模式总开关 ==========
+# 注释掉下一行 → 原生 RR 调度（基线版本）
+# 保留下一行   → MFQ 多级反馈队列调度
+MFQ_ENABLE := 1
+
+ifdef MFQ_ENABLE
+# 注入 MFQ 编译宏，所有 #ifdef SCHED_MFQ 代码生效
+CFLAGS += -DSCHED_MFQ
+
+# MFQ 调试日志开关：需要时打开，打印升降级/老化详细信息
+# MFQ_TRACE_ENABLE := 1
+ifdef MFQ_TRACE_ENABLE
+CFLAGS += -DMFQ_TRACE
 endif
 
-ifeq ($(platform), qemu)
-CFLAGS += -D QEMU
+# 暂时注释：当前MFQ算法实现在proc.c中，避免符号重复定义
+# 后续拆分到独立文件 sched_mfq.c 时，再取消注释
+# OBJS += $K/sched_mfq.o
 endif
+
+CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null
+
 
 LDFLAGS = -z max-page-size=4096
 

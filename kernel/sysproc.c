@@ -216,3 +216,58 @@ sys_set_priority(void)
 }
 uint64
 sys_halt(void){sbi_shutdown();return 0;}
+
+/*
+ * sys_nice：调整当前进程调度优先级
+ * 参数：inc - 优先级增量（正值降低优先级，负值升高优先级）
+ * 返回：成功返回0，失败返回-1
+ */
+uint64
+sys_nice(void)
+{
+  int inc;
+  struct proc *p = myproc();
+
+  // 获取用户态传入的增量参数
+  if(argint(0, &inc) < 0)
+    return -1;
+
+  // TODO(B角色): 
+  // 1. 校验 inc 合法范围，限制优先级上下界
+  // 2. 修改进程 mfq_level / priority
+  // 3. 若进程处于就绪态，从原队列移除并重入新队列
+  // 4. 保证队列操作在锁保护下执行
+
+  return 0;
+}
+
+/*
+ * sys_sched_stat：导出调度统计信息到用户缓冲区
+ * 参数：buf - 用户态缓冲区指针；maxlen - 缓冲区最大长度
+ * 返回：成功返回写入字节数，失败返回-1
+ */
+uint64
+sys_sched_stat(void)
+{
+  uint64 buf_addr;
+  int maxlen;
+  struct proc *p = myproc();
+
+  // 获取两个参数
+  if(argaddr(0, &buf_addr) < 0)
+    return -1;
+  if(argint(1, &maxlen) < 0)
+    return -1;
+
+  // 基础边界校验
+  if(maxlen <= 0 || maxlen > 4096)
+    return -1;
+
+  // TODO(C角色):
+  // 1. 在内核栈上构造 CSV / 结构化统计数据
+  // 2. 包含：各级队列长度、进程数、运行时间、等待时间等
+  // 3. 通过 copyout2 拷贝到用户态 buf_addr
+  // 4. 返回实际写入的字节数
+
+  return 0;
+}
