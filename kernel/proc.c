@@ -42,6 +42,15 @@ static void yield_current(int from_timer);
 
 static const int mfq_quantum[MFQ_LEVELS] = {1, 2, 4, 8};
 
+static void
+mfq_apply_nice(struct proc *p)
+{
+  int value = p->nice_value;
+  int level = (value > 0) + (value > 6) + (value > 13);
+  p->mfq_level = level;
+  p->mfq_remaining = mfq_quantum[level];
+}
+
 struct mfq_entry {
   struct proc *proc;
   uint64 ready_at;
@@ -305,12 +314,10 @@ found:
   p->pid = allocpid();
   p->priority = 0;       // 默认最高优先级（数值越小越高），与教案一致
   p->timeslice = 0;
+  p->nice_value = 0;
 
 #ifdef SCHED_MFQ
-  p->mfq_level = 0;
-  p->mfq_remaining = mfq_quantum[0];
-  
-
+  mfq_apply_nice(p);
 #endif
 
   // Allocate a trapframe page.
@@ -526,6 +533,10 @@ fork(void)
   np->sz = p->sz;
 
   np->parent = p;
+  np->nice_value = p->nice_value;
+#ifdef SCHED_MFQ
+  mfq_apply_nice(np);
+#endif
 
   // copy tracing mask from parent.
   np->tmask = p->tmask;
@@ -546,6 +557,9 @@ fork(void)
 
   pid = np->pid;
 
+#ifdef MFQ_TRACE
+  printf("mfq fork pid=%d nice=%d Q%d\n", pid, np->nice_value, np->mfq_level);
+#endif
   make_runnable(np);
 
   release(&np->lock);
@@ -634,9 +648,6 @@ exit(int status)
   wakeup1(original_parent);
 
   p->xstate = status;
-  // ========== 新增：从就绪队列移除 ==========
-  current_scheduler->dequeue(p);
-  // ==============================================
   p->state = ZOMBIE;
 
   release(&original_parent->lock);
@@ -831,6 +842,26 @@ sched_tick(void)
   yield_current(1);
 }
 
+int
+setnice(int value)
+{
+  if(value < -20 || value > 19)
+    return -1;
+
+  struct proc *p = myproc();
+  acquire(&p->lock);
+  if(p->nice_value != value){
+    p->nice_value = value;
+#ifdef SCHED_MFQ
+    mfq_apply_nice(p);
+    make_runnable(p);
+    sched();
+#endif
+  }
+  release(&p->lock);
+  return 0;
+}
+
 // A fork child's very first scheduling by scheduler()
 // will swtch to forkret.
 void
@@ -875,9 +906,6 @@ sleep(void *chan, struct spinlock *lk)
 
   // Go to sleep.
   p->chan = chan;
-  // ========== 新增：阻塞前从就绪队列移除 ==========
-  current_scheduler->dequeue(p);
-  // ==============================================
   p->state = SLEEPING;
 
   sched();

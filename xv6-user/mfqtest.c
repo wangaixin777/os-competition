@@ -39,9 +39,40 @@ test_wakeup(void)
   return failed;
 }
 
+static int
+test_nice(void)
+{
+  const int values[] = {-20, 0, 1, 6, 7, 13, 14, 19};
+  const int levels[] = {0, 0, 1, 1, 2, 2, 3, 3};
+
+  for(int i = 0; i < sizeof(values) / sizeof(values[0]); i++){
+    if(nice(values[i]) != 0 || nice(-21) != -1 || nice(20) != -1){
+      printf("mfqtest: unexpected nice return at %d\n", values[i]);
+      return 1;
+    }
+    int pid = fork();
+    if(pid < 0)
+      return 1;
+    if(pid == 0)
+      exit(0);
+    int status;
+    if(wait(&status) != pid || status != 0)
+      return 1;
+    printf("mfqtest: nice=%d child=%d expected=Q%d\n",
+           values[i], pid, levels[i]);
+  }
+  return 0;
+}
+
 int
 main(int argc, char **argv)
 {
+  if(argc == 2 && strcmp(argv[1], "nice") == 0){
+    int failed = test_nice();
+    printf("mfqtest: nice %s\n", failed ? "FAILED" : "return checks passed");
+    exit(failed);
+  }
+
   if(argc == 2 && strcmp(argv[1], "wake") == 0){
     int failed = test_wakeup();
     printf("mfqtest: wake %s\n", failed ? "FAILED" : "worker finished");

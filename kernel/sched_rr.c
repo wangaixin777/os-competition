@@ -6,9 +6,9 @@
 #include "include/proc.h"
 #include "include/sched.h"
 
-// 声明外部全局进程表数组
+// ========== 新增：声明外部全局进程表数组 ==========
 extern struct proc proc[NPROC];
-
+// ================================================
 /*
  * RR 调度器初始化
  * 原版 RR 无需额外初始化，空实现即可
@@ -21,7 +21,7 @@ rr_init(void)
 
 /*
  * 选出下一个可运行进程
- * 完全复现基线逻辑：遍历进程表，返回第一个 RUNNABLE 进程
+ * 完全复现基线 pick_next_proc 逻辑：遍历进程表，返回第一个 RUNNABLE 进程
  */
 static struct proc*
 rr_pick_next(void)
@@ -45,16 +45,6 @@ rr_enqueue(struct proc *p)
 }
 
 /*
- * 进程出队  ←  新增：补上缺失的接口
- * 原版 RR 无显式就绪队列，空实现即可
- */
-static void
-rr_dequeue(struct proc *p)
-{
-    // 基线通过 state 标记状态，无需额外队列操作
-}
-
-/*
  * 时钟滴答处理
  * 复现基线逻辑：时钟中断触发 yield 主动让出
  */
@@ -69,6 +59,5 @@ const struct sched_ops rr_scheduler = {
     .init = rr_init,
     .pick_next = rr_pick_next,
     .enqueue = rr_enqueue,
-    .dequeue = rr_dequeue,   // 新增：补上缺失的成员
     .time_tick = rr_time_tick,
 };

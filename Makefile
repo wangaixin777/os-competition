@@ -76,7 +76,7 @@ LD = $(TOOLPREFIX)ld
 OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
 
-CFLAGS = -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer
+CFLAGS = -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -ggdb -g
 CFLAGS += -MD
 CFLAGS += -mcmodel=medany
 CFLAGS += -ffreestanding -fno-common -nostdlib -mno-relax
@@ -100,9 +100,8 @@ ifdef MFQ_TRACE_ENABLE
 CFLAGS += -DMFQ_TRACE
 endif
 
-# 暂时注释：当前MFQ算法实现在proc.c中，避免符号重复定义
-# 后续拆分到独立文件 sched_mfq.c 时，再取消注释
-# OBJS += $K/sched_mfq.o
+ifeq ($(platform), qemu)
+CFLAGS += -D QEMU
 endif
 
 CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null)
