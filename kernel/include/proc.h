@@ -54,6 +54,23 @@ struct proc {
   int xstate;                  // Exit status to be returned to parent's wait
   int pid;                     // Process ID
 
+
+  // ================= C组：进程调度统计字段 =================
+  // 时间单位：硬件时间计数，输出时转换为 tick。
+// 统计字段由 p->lock 保护。
+
+  uint64 stat_create_time;      // 首次进入 RUNNABLE 的时间
+  uint64 stat_first_run_time;   // 首次获得 CPU 的时间
+  uint64 stat_ready_since;      // 最近一次进入 RUNNABLE 的时间
+  uint64 stat_ready_wait;       // 累计就绪等待时间
+  uint64 stat_run_start;        // 最近一次开始运行的时间
+  uint64 stat_cpu_time;         // 累计 CPU 运行时间
+  uint64 stat_exit_time;        // 进程退出时间
+  uint64 stat_dispatches;       // 实际获得 CPU 的次数
+  int stat_initialized;         // 是否已经初始化统计数据
+
+  // ========================================================
+
   // these are private to the process, so p->lock need not be held.
   uint64 kstack;               // Virtual address of kernel stack
   uint64 sz;                   // Size of process memory (bytes)
@@ -102,5 +119,7 @@ int             either_copyin(void *dst, int user_src, uint64 src, uint64 len);
 void            procdump(void);
 uint64          procnum(void);
 void            test_proc_init(int);
+// C组：导出进程调度统计信息
+int             proc_sched_stat(char *buf, int maxlen);
 
 #endif

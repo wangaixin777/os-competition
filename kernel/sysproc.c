@@ -11,6 +11,7 @@
 #include "include/string.h"
 #include "include/printf.h"
 #include "include/sbi.h"
+#include "include/vm.h"
 
 extern int exec(char *path, char **argv);
 
@@ -221,7 +222,6 @@ uint64
 sys_nice(void)
 {
   int value;
-  struct proc *p = myproc();
 
   // 获取用户态传入的参数 value
   if(argint(0, &value) < 0)
@@ -241,28 +241,46 @@ sys_nice(void)
  * 参数：buf - 用户态缓冲区指针；maxlen - 缓冲区最大长度
  * 返回：成功返回写入字节数，失败返回-1
  */
+
 uint64
 sys_sched_stat(void)
 {
   uint64 buf_addr;
   int maxlen;
-  struct proc *p = myproc();
 
-  // 获取两个参数
+  // 1. 获取用户态参数。
   if(argaddr(0, &buf_addr) < 0)
     return -1;
+
   if(argint(1, &maxlen) < 0)
     return -1;
 
-  // 基础边界校验
+  // 2. 检查缓冲区大小。
   if(maxlen <= 0 || maxlen > 4096)
     return -1;
 
-  // TODO(C角色):
-  // 1. 在内核栈上构造 CSV / 结构化统计数据
-  // 2. 包含：各级队列长度、进程数、运行时间、等待时间等
-  // 3. 通过 copyout2 拷贝到用户态 buf_addr
-  // 4. 返回实际写入的字节数
+  // 3. 分配内核缓冲区。
+  char *kbuf = (char *)kalloc();
 
-  return 0;
+  if(kbuf == 0)
+    return -1;
+
+  // 4. 收集进程统计信息。
+  int len = proc_sched_stat(kbuf, maxlen);
+
+  if(len < 0 || len >= maxlen) {
+    kfree(kbuf);
+    return -1;
+  }
+
+  // 5. 将统计结果复制到用户空间。
+  if(copyout2(buf_addr, kbuf, (uint64)len + 1) < 0) {
+    kfree(kbuf);
+    return -1;
+  }
+
+  // 6. 释放内核缓冲区。
+  kfree(kbuf);
+
+  return len;
 }

@@ -3,7 +3,7 @@
 #include "user.h"
 
 #define CPU_WORKERS 4
-#define CPU_TICKS 96
+#define CPU_TICKS 500
 
 // CPU 密集型工作负载
 static void

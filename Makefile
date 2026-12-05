@@ -76,7 +76,7 @@ LD = $(TOOLPREFIX)ld
 OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
 
-CFLAGS = -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -ggdb -g
+CFLAGS = -Wall -Werror -O -fno-omit-frame-pointer -ggdb -g
 CFLAGS += -MD
 CFLAGS += -mcmodel=medany
 CFLAGS += -ffreestanding -fno-common -nostdlib -mno-relax
@@ -100,6 +100,7 @@ ifdef MFQ_TRACE_ENABLE
 CFLAGS += -DMFQ_TRACE
 endif
 
+endif #结束MFQ_ENABLE条件
 ifeq ($(platform), qemu)
 CFLAGS += -D QEMU
 endif
@@ -250,6 +251,8 @@ UPROGS=\
 	$U/_mv\
 	$U/_schedtest\
 	$U/_mfqtest\
+	$U/_loadtest\
+    $U/_statcollect\
 	$U/_halt\
 
 	# $U/_forktest\

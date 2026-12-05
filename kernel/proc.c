@@ -14,6 +14,7 @@
 #include "include/file.h"
 #include "include/trap.h"
 #include "include/vm.h"
+#include "include/timer.h"
 
 
 struct cpu cpus[NCPU];
@@ -141,37 +142,7 @@ mfq_pick_next(void)
   release(&mfq_lock);
   return p;
 }
-/*
- * 从就绪队列中移除指定进程
- * 调用方已持有 p->lock
- */
-void
-mfq_dequeue(struct proc *p)
-{
-    acquire(&mfq_lock);
-    int level = p->mfq_level;
-    if (level < 0 || level >= MFQ_LEVELS) {
-        release(&mfq_lock);
-        return;
-    }
 
-    struct mfq_queue *q = &mfq_queues[level];
-    // 遍历队列找到目标进程
-    for (int i = 0; i < q->count; i++) {
-        int idx = (q->head + i) % NPROC;
-        if (q->entries[idx].proc == p) {
-            // 后续元素前移，覆盖被删除的位置
-            for (int j = i; j < q->count - 1; j++) {
-                int cur = (q->head + j) % NPROC;
-                int next = (q->head + j + 1) % NPROC;
-                q->entries[cur] = q->entries[next];
-            }
-            q->count--;
-            break;
-        }
-    }
-    release(&mfq_lock);
-}
 
 /*
  * 时钟滴答处理：时间片检查入口
@@ -187,7 +158,6 @@ const struct sched_ops mfq_scheduler = {
     .init = mfq_init,
     .pick_next = mfq_pick_next,
     .enqueue = mfq_enqueue,
-    .dequeue = mfq_dequeue,
     .time_tick = mfq_time_tick,
 };
 
@@ -195,12 +165,282 @@ const struct sched_ops mfq_scheduler = {
 
 extern char trampoline[]; // trampoline.S
 
+// C组：使用系统统一的 tick 计数，与 uptime() 保持一致。
+// 当前测试使用 CPUS=1，直接读取 ticks，避免反向获取 tickslock。
+static uint64
+stat_now(void)
+{
+  return ticks;
+}
 // Caller holds p->lock and is publishing a new RUNNABLE transition.
 static void
 make_runnable(struct proc *p)
 {
+  uint64 now = stat_now();
+
+  // 第一次进入 RUNNABLE 时记录创建时间
+  if(!p->stat_initialized){
+    p->stat_create_time = now;
+    p->stat_initialized = 1;
+  }
+
+  // 每次进入就绪状态，都重新记录等待起点
+  p->stat_ready_since = now;
+
   p->state = RUNNABLE;
   current_scheduler->enqueue(p);
+}
+
+
+// C组：向统计缓冲区写入一个字符，始终保留字符串结束符。
+static int
+stat_buf_putc(char *buf, int maxlen, int *len, char ch)
+{
+  if(*len >= maxlen - 1)
+    return -1;
+
+  buf[*len] = ch;
+  (*len)++;
+  buf[*len] = '\0';
+  return 0;
+}
+
+// 写入字符串。
+static int
+stat_buf_puts(char *buf, int maxlen, int *len, const char *s)
+{
+  while(*s) {
+    if(stat_buf_putc(buf, maxlen, len, *s) < 0)
+      return -1;
+    s++;
+  }
+  return 0;
+}
+
+// 将 uint64 转换成十进制字符串。
+static int
+stat_buf_putu64(char *buf, int maxlen, int *len, uint64 value)
+{
+  char digits[20];
+  int n = 0;
+
+  do {
+    digits[n++] = '0' + value % 10;
+    value /= 10;
+  } while(value > 0);
+
+  while(n > 0) {
+    if(stat_buf_putc(buf, maxlen, len, digits[--n]) < 0)
+      return -1;
+  }
+
+  return 0;
+}
+
+// 写入一个 CSV 数值字段。
+static int
+stat_buf_field_u64(char *buf, int maxlen, int *len, uint64 value)
+{
+  if(stat_buf_putc(buf, maxlen, len, ',') < 0)
+    return -1;
+
+  return stat_buf_putu64(buf, maxlen, len, value);
+}
+
+// 写入一个 CSV 字符串字段。
+static int
+stat_buf_field_str(char *buf, int maxlen, int *len, const char *value)
+{
+  if(stat_buf_putc(buf, maxlen, len, ',') < 0)
+    return -1;
+
+  return stat_buf_puts(buf, maxlen, len, value);
+}
+
+// 获取进程状态名称。
+static const char *
+stat_state_name(enum procstate state)
+{
+  switch(state) {
+  case UNUSED:
+    return "UNUSED";
+  case SLEEPING:
+    return "SLEEPING";
+  case RUNNABLE:
+    return "RUNNABLE";
+  case RUNNING:
+    return "RUNNING";
+  case ZOMBIE:
+    return "ZOMBIE";
+  default:
+    return "UNKNOWN";
+  }
+}
+
+// C组：收集进程统计数据并生成 CSV。
+int
+proc_sched_stat(char *buf, int maxlen)
+{
+  int len = 0;
+  int qlen[4] = {0, 0, 0, 0};
+  int process_count = 0;
+
+  uint64 now = stat_now();
+
+  if(buf == 0 || maxlen <= 0)
+    return -1;
+
+  buf[0] = '\0';
+
+  // 1. 获取 MFQ 四级队列长度。
+#ifdef SCHED_MFQ
+  acquire(&mfq_lock);
+
+  for(int i = 0; i < MFQ_LEVELS; i++)
+    qlen[i] = mfq_queues[i].count;
+
+  release(&mfq_lock);
+#endif
+
+  // 2. 输出队列信息。
+  if(stat_buf_puts(buf, maxlen, &len,
+                   "QUEUE,Q0,Q1,Q2,Q3\n") < 0)
+    return -1;
+
+  if(stat_buf_puts(buf, maxlen, &len, "QUEUE_LEN") < 0)
+    return -1;
+
+  for(int i = 0; i < 4; i++) {
+    if(stat_buf_field_u64(buf, maxlen, &len, qlen[i]) < 0)
+      return -1;
+  }
+
+  if(stat_buf_putc(buf, maxlen, &len, '\n') < 0)
+    return -1;
+
+  // 3. 输出进程统计表头。
+  if(stat_buf_puts(buf, maxlen, &len,
+       "PID,NAME,STATE,LEVEL,WAIT,RESPONSE,TURNAROUND,CPU,DISPATCHES\n") < 0)
+    return -1;
+
+  // 4. 遍历进程表。
+  struct proc *p;
+
+  for(p = proc; p < &proc[NPROC]; p++) {
+    int pid;
+    int level;
+    int dispatches;
+    enum procstate state;
+    char name[16];
+
+    uint64 wait_time;
+    uint64 response_time;
+    uint64 turnaround_time;
+    uint64 cpu_time;
+
+    acquire(&p->lock);
+
+    // 跳过未初始化或已经释放的进程。
+    if(p->state == UNUSED || !p->stat_initialized) {
+      release(&p->lock);
+      continue;
+    }
+
+    pid = p->pid;
+    level = p->mfq_level;
+    dispatches = (int)p->stat_dispatches;
+    state = p->state;
+
+    safestrcpy(name, p->name, sizeof(name));
+
+    // 累计就绪等待时间。
+    wait_time = p->stat_ready_wait;
+
+    if(state == RUNNABLE && now >= p->stat_ready_since)
+      wait_time += now - p->stat_ready_since;
+
+    // 首次响应时间。
+    response_time = 0;
+
+    if(p->stat_dispatches > 0 &&
+       p->stat_first_run_time >= p->stat_create_time) {
+      response_time =
+        p->stat_first_run_time - p->stat_create_time;
+    }
+
+    // 周转时间。
+    uint64 end_time = now;
+
+    if(state == ZOMBIE)
+      end_time = p->stat_exit_time;
+
+    turnaround_time = 0;
+
+    if(end_time >= p->stat_create_time)
+      turnaround_time = end_time - p->stat_create_time;
+
+    // CPU 时间。
+    cpu_time = p->stat_cpu_time;
+
+    if(state == RUNNING &&
+       p->stat_run_start > 0 &&
+       now >= p->stat_run_start) {
+      cpu_time += now - p->stat_run_start;
+    }
+
+    release(&p->lock);
+
+    // 5. 统计数据已经是 tick 单位，直接写入 CSV。
+    if(stat_buf_putu64(buf, maxlen, &len, pid) < 0)
+      return -1;
+
+    if(stat_buf_field_str(buf, maxlen, &len, name) < 0)
+      return -1;
+
+    if(stat_buf_field_str(buf, maxlen, &len,
+                          stat_state_name(state)) < 0)
+      return -1;
+
+    if(stat_buf_field_u64(buf, maxlen, &len, level) < 0)
+      return -1;
+
+    if(stat_buf_field_u64(buf, maxlen, &len,
+                          wait_time ) < 0)
+      return -1;
+
+    if(stat_buf_field_u64(buf, maxlen, &len,
+                          response_time ) < 0)
+      return -1;
+
+    if(stat_buf_field_u64(buf, maxlen, &len,
+                          turnaround_time ) < 0)
+      return -1;
+
+    if(stat_buf_field_u64(buf, maxlen, &len,
+                          cpu_time ) < 0)
+      return -1;
+
+    if(stat_buf_field_u64(buf, maxlen, &len,
+                          dispatches) < 0)
+      return -1;
+
+    if(stat_buf_putc(buf, maxlen, &len, '\n') < 0)
+      return -1;
+
+    process_count++;
+  }
+
+  // 6. 输出进程总数。
+  if(stat_buf_puts(buf, maxlen, &len, "SUMMARY,PROCESSES,") < 0)
+    return -1;
+
+  if(stat_buf_putu64(buf, maxlen, &len, process_count) < 0)
+    return -1;
+
+  if(stat_buf_putc(buf, maxlen, &len, '\n') < 0)
+    return -1;
+
+  return len;
 }
 
 void reg_info(void) {
@@ -315,6 +555,16 @@ found:
   p->priority = 0;       // 默认最高优先级（数值越小越高），与教案一致
   p->timeslice = 0;
   p->nice_value = 0;
+    // C组：初始化进程统计数据
+  p->stat_create_time = 0;
+  p->stat_first_run_time = 0;
+  p->stat_ready_since = 0;
+  p->stat_ready_wait = 0;
+  p->stat_run_start = 0;
+  p->stat_cpu_time = 0;
+  p->stat_exit_time = 0;
+  p->stat_dispatches = 0;
+  p->stat_initialized = 0;
 
 #ifdef SCHED_MFQ
   mfq_apply_nice(p);
@@ -371,6 +621,18 @@ freeproc(struct proc *p)
   p->xstate = 0;
   p->priority = 0;       // 清零，避免进程槽复用时残留
   p->timeslice = 0;
+
+    // C组：清理统计数据，防止进程槽复用时残留
+  p->stat_create_time = 0;
+  p->stat_first_run_time = 0;
+  p->stat_ready_since = 0;
+  p->stat_ready_wait = 0;
+  p->stat_run_start = 0;
+  p->stat_cpu_time = 0;
+  p->stat_exit_time = 0;
+  p->stat_dispatches = 0;
+  p->stat_initialized = 0;
+
   p->state = UNUSED;
 }
 
@@ -648,6 +910,8 @@ exit(int status)
   wakeup1(original_parent);
 
   p->xstate = status;
+  // C组：记录进程退出时间
+  p->stat_exit_time = stat_now();
   p->state = ZOMBIE;
 
   release(&original_parent->lock);
@@ -738,6 +1002,7 @@ scheduler(void)
   extern pagetable_t kernel_pagetable;
 
   c->proc = 0;
+
   for(;;){
     // Avoid deadlock by ensuring that devices can interrupt.
     intr_on();
@@ -747,8 +1012,37 @@ scheduler(void)
     // ==========================================
     
     if(p) {
+            // C组：保存退出进程的统计快照
+      int emit_cstat = 0;
+      int cstat_pid = 0;
+      char cstat_name[16] = {0};
+      uint64 cstat_wait = 0;
+      uint64 cstat_response = 0;
+      uint64 cstat_turnaround = 0;
+      uint64 cstat_cpu = 0;
+      uint64 cstat_dispatches = 0;
       acquire(&p->lock);
       if(p->state == RUNNABLE) {   // RR selects without holding p->lock.
+
+        // C组：统计进程获得 CPU 前的等待时间
+        uint64 now = stat_now();
+
+        if(p->stat_initialized) {
+          // 累计本次就绪等待时间
+          if(now >= p->stat_ready_since)
+            p->stat_ready_wait += now - p->stat_ready_since;
+
+          // 第一次获得 CPU，记录首次运行时间
+          if(p->stat_dispatches == 0)
+            p->stat_first_run_time = now;
+
+          // 记录实际调度次数
+          p->stat_dispatches++;
+
+          // 记录本次运行开始时间
+          p->stat_run_start = now;
+        }
+
         p->state = RUNNING;
         c->proc = p;
 #ifdef MFQ_TRACE
@@ -761,9 +1055,46 @@ scheduler(void)
         w_satp(MAKE_SATP(kernel_pagetable));
         sfence_vma();
         // Process is done running for now.
+
+        // 进程切换回来，累计本次 CPU 运行时间
+        uint64 run_end = stat_now();
+        if(p->stat_initialized &&
+   p->stat_dispatches > 0 &&
+   run_end >= p->stat_run_start) {
+  p->stat_cpu_time += run_end - p->stat_run_start;
+}
+        p->stat_run_start = 0;
+
         c->proc = 0;
+
+         // C组：进程退出后输出最终统计结果
+      // 此时仍持有 p->lock
+        if(p->state == ZOMBIE && p->stat_initialized) {
+        emit_cstat = 1;
+        cstat_pid = p->pid;
+        safestrcpy(cstat_name, p->name, sizeof(cstat_name));
+
+        cstat_wait = p->stat_ready_wait;
+        cstat_response =p->stat_first_run_time - p->stat_create_time;
+        cstat_turnaround =p->stat_exit_time - p->stat_create_time;
+        cstat_cpu = p->stat_cpu_time;
+        cstat_dispatches = p->stat_dispatches;
+      }
       }
       release(&p->lock);
+
+            // C组：释放进程锁后输出统计结果
+      if(emit_cstat) {
+      printf("CSTAT pid=%d name=%s wait=%d response=%d turnaround=%d cpu=%d dispatches=%d\n",
+       cstat_pid,
+       cstat_name,
+       (int)cstat_wait,
+(int)cstat_response,
+(int)cstat_turnaround,
+(int)cstat_cpu,
+       (int)cstat_dispatches);
+      }
+
     } else {
       // 无可跑进程，等中断
       intr_on();

@@ -37,6 +37,7 @@ int rename(char *old, char *new);
 int set_timeslice(int n);
 int set_priority(int p);
 int nice(int value);
+int sched_stat(char *buf, int maxlen);
 
 // ulib.c
 int stat(const char*, struct stat*);

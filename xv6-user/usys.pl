@@ -45,4 +45,5 @@ entry("rename");
 entry("set_timeslice");
 entry("set_priority");
 entry("nice");
+entry("sched_stat");
 entry("halt");
