@@ -329,4 +329,118 @@ mfqtest aging
 
 通过 Aging 专项测试，观察到了低优先级进程的队列晋升行为，验证了本次实验中的 Aging 机制。
 
-本次实验形成了统计功能代码、六组对比实验日志、Aging 专项日志和性能对比数据，为后续操作系统调度器性能分析及答辩提供了实验依据。
+本次实验形成了统计功能代码、RR 与 MFQ 六组负载对比实验日志，以及 Aging、Wake、Nice 和 statcollect 专项测试记录。实验验证了进程调度统计、队列降级与晋升、Nice 优先级设置及统计数据导出功能，为后续操作系统调度器性能分析及答辩提供了实验依据。
+
+## 九、MFQ Wake 唤醒晋升专项测试
+
+### 9.1 测试目的
+
+验证 MFQ 调度器中，进程经过 CPU 时间片耗尽逐级降级后，在阻塞唤醒时能否获得优先级晋升。
+
+### 9.2 测试命令
+
+```bash
+mfqtest wake
+
+```
+
+### 9.3 实验结果
+
+日志记录：
+
+```text
+mfq expire pid=4 Q0->Q1
+mfq expire pid=4 Q1->Q2
+mfq expire pid=4 Q2->Q3
+mfq wake pid=4 Q3->Q2
+mfqtest: wake worker finished
+```
+
+### 9.4 结果分析
+
+测试进程在时间片耗尽后，从 Q0 逐级降级至 Q3。进程发生阻塞并被唤醒后，成功从 Q3 晋升至 Q2。
+
+本次测试观察到了完整的队列降级和唤醒晋升过程，验证了 MFQ 唤醒处理机制。
+
+实验日志：`docs/experiment/logs/mfq_wake.log`
+
+## 十、Nice 系统调用专项测试
+
+### 10.1 测试目的
+
+验证 Nice 系统调用的参数合法性、优先级设置以及子进程继承行为。
+
+### 10.2 测试结果
+
+| Nice 值 | 预期队列 | 测试结果 |
+|---:|---|---|
+| -20 | Q0 | 通过 |
+| 0 | Q0 | 通过 |
+| 1 | Q1 | 通过 |
+| 6 | Q1 | 通过 |
+| 7 | Q2 | 通过 |
+| 13 | Q2 | 通过 |
+| 14 | Q3 | 通过 |
+| 19 | Q3 | 通过 |
+
+非法参数检查：
+- nice(-21)：返回 -1
+- nice(20)：返回 -1
+
+### 10.3 结果分析
+
+测试结果符合预期，合法 Nice 值能够映射到相应的 MFQ 优先级队列，非法参数能够被拒绝。
+
+测试输出：
+
+```text
+mfqtest: nice return checks passed
+```
+
+说明 Nice 专项测试通过。
+
+实验日志：`docs/experiment/logs/mfq_nice.log`
+
+## 十一、statcollect 统计数据导出测试
+
+### 11.1 测试目的
+
+验证调度统计系统调用能够向用户态程序提供完整的进程统计信息。
+
+### 11.2 测试命令
+
+`statcollect`
+
+### 11.3 实验结果
+
+```text
+QUEUE,Q0,Q1,Q2,Q3
+QUEUE_LEN,0,0,0,0
+PID,NAME,STATE,LEVEL,WAIT,RESPONSE,TURNAROUND,CPU,DISPATCHES
+1,init,SLEEPING,0,0,0,26,0,9
+2,sh,SLEEPING,0,1,0,26,0,19
+3,statcollect,RUNNING,0,0,0,0,0,9
+SUMMARY,PROCESSES,3
+STAT RESULT: PASS
+STAT BYTES: 208
+```
+
+### 11.4 数据完整性检查
+
+| 检查项目 | 实际结果 |
+|---|---:|
+| 进程统计记录数量 | 3 |
+| SUMMARY 进程数量 | 3 |
+| 每条记录字段数量 | 9 |
+| 系统调用返回字节数 | 208 |
+| 统计程序状态 | PASS |
+
+### 11.5 结果分析
+
+统计程序成功获取了内核中的进程统计信息，并按照统一的 CSV 格式输出。
+
+实际数据行数与 SUMMARY 声明的进程数量一致，每条进程记录均包含 9 个字段，字段完整性检查通过。
+
+说明本次调度统计数据导出功能正常。
+
+实验日志：`docs/experiment/logs/statcollect_mfq.log`
