@@ -218,23 +218,20 @@ sys_set_priority(void)
 uint64
 sys_halt(void){sbi_shutdown();return 0;}
 
+
 uint64
 sys_nice(void)
 {
   int value;
 
-  // 获取用户态传入的参数 value
+  // 获取用户态传入的 Nice 值
   if(argint(0, &value) < 0)
     return -1;
 
-  // TODO(B角色): 
-  // 1. 校验 value 合法范围，限制优先级上下界 [-20, 19]
-  // 2. 修改进程 mfq_level / priority
-  // 3. 若进程处于就绪态，从原队列移除并重入新队列
-  // 4. 保证队列操作在锁保护下执行
-
-  return 0;
+  // 调用内核进程管理函数完成 Nice 设置
+  return setnice(value);
 }
+
 
 /*
  * sys_sched_stat：导出调度统计信息到用户缓冲区

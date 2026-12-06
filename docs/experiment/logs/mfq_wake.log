@@ -1,0 +1,119 @@
+riscv64-unknown-elf-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -g -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_TRACE     -c -o kernel/proc.o kernel/proc.c
+
+OpenSBI v0.9
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : timer,mfdeleg
+Platform HART Count       : 1
+Firmware Base             : 0x80000000
+Firmware Size             : 100 KB
+Runtime SBI Version       : 0.2
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000080000000-0x000000008001ffff ()
+Domain0 Region01          : 0x0000000000000000-0xffffffffffffffff (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x0000000087000000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART ISA             : rv64imafdcsu
+Boot HART Features        : scounteren,mcounteren,time
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 4
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Count      : 0
+Boot HART MHPM Count      : 0
+Boot HART MIDELEG         : 0x0000000000000222
+Boot HART MEDELEG         : 0x000000000000b109
+  (`-.            (`-.                            .-')       ('-.    _   .-')
+ ( OO ).        _(OO  )_                        .(  OO)    _(  OO)  ( '.( OO )_ 
+(_/.  \_)-. ,--(_/   ,. \  ,--.                (_)---\_)  (,------.  ,--.   ,--.) ,--. ,--.  
+ \  `.'  /  \   \   /(__/ /  .'       .-')     '  .-.  '   |  .---'  |   `.'   |  |  | |  |   
+  \     /\   \   \ /   / .  / -.    _(  OO)   ,|  | |  |   |  |      |         |  |  | | .-')
+   \   \ |    \   '   /, | .-.  '  (,------. (_|  | |  |  (|  '--.   |  |'.'|  |  |  |_|( OO )
+  .'    \_)    \     /__)' \  |  |  '------'   |  | |  |   |  .--'   |  |   |  |  |  | | `-' /
+ /  .'.  \      \   /    \  `'  /              '  '-'  '-. |  `---.  |  |   |  | ('  '-'(_.-'
+'--'   '--'      `-'      `----'                `-----'--' `------'  `--'   `--'   `-----'
+[sched] Using scheduler: Multi-Level Feedback Queue (MFQ)
+hart 0 init done
+mfq run pid=1 Q0 remaining=1
+mfq run pid=1 Q0 remaining=1
+mfq run pid=1 Q0 remaining=1
+mfq run pid=1 Q0 remaining=1
+mfq run pid=1 Q0 remaining=1
+mfq run pid=1 Q0 remaining=1
+mfq run pid=1 Q0 remaining=1
+mfq run pid=1 Q0 remaining=1
+mfq run pid=1 Q0 remaining=1
+init: starting sh
+mfq fork pid=2 nice=0 Q0
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+-> / $ mfqtest wake
+mfq run pid=2 Q0 remaining=1
+mfq fork pid=3 nice=0 Q0
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq fork pid=4 nice=0 Q0
+mfqtest: wake worker pid=4
+mfq run pid=4 Q0 remaining=1
+mfq expire pid=4 Q0->Q1
+mfq run pid=4 Q1 remaining=2
+mfq expire pid=4 Q1->Q2
+mfq run pid=4 Q2 remaining=4
+mfq expire pid=4 Q2->Q3
+mfq run pid=4 Q3 remaining=8
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfq wake pid=4 Q3->Q2
+mfq run pid=4 Q2 remaining=4
+CSTAT pid=4 name=mfqtest wait=0 response=0 turnaround=16 cpu=12 dispatches=5
+mfq run pid=1 Q0 remaining=1
+mfq run pid=3 Q0 remaining=1
+mfqtest: wake worker finished
+CSTAT pid=3 name=mfqtest wait=0 response=0 turnaround=16 cpu=0 dispatches=17
+mfq run pid=1 Q0 remaining=1
+mfq run pid=2 Q0 remaining=1
+-> / $ QEMU: Terminated
+
