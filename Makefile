@@ -1,14 +1,21 @@
-#platform	:= k210
-platform	:= qemu
+
+#platform := k210
+platform := qemu
 # mode := debug
 mode := release
+
+# 调度器选择：rr 或 mfq
 scheduler ?= mfq
+
+# MFQ 调试日志：0 关闭，1 开启
 mfq_trace ?= 0
+
 K=kernel
 U=xv6-user
 T=target
 
 OBJS =
+
 ifeq ($(platform), k210)
 OBJS += $K/entry_k210.o
 else
@@ -51,13 +58,10 @@ OBJS += \
   $K/utils.o \
   $K/sdcard.o \
   $K/dmac.o \
-  $K/sysctl.o \
-
+  $K/sysctl.o
 else
 OBJS += \
-  $K/virtio_disk.o \
-  #$K/uart.o \
-
+  $K/virtio_disk.o
 endif
 
 QEMU = qemu-system-riscv64
@@ -68,45 +72,55 @@ else
 RUSTSBI = ./bootloader/SBI/sbi-qemu
 endif
 
-TOOLPREFIX	:= riscv64-unknown-elf-
-# TOOLPREFIX	:= riscv64-linux-gnu-
+TOOLPREFIX := riscv64-unknown-elf-
+# TOOLPREFIX := riscv64-linux-gnu-
+
 CC = $(TOOLPREFIX)gcc
 AS = $(TOOLPREFIX)gas
 LD = $(TOOLPREFIX)ld
 OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
 
+# ================= 编译参数 =================
+
 CFLAGS = -Wall -Werror -O -fno-omit-frame-pointer -ggdb -g
 CFLAGS += -MD
 CFLAGS += -mcmodel=medany
 CFLAGS += -ffreestanding -fno-common -nostdlib -mno-relax
 CFLAGS += -I.
-# ========== 新增：QEMU 平台全局宏（修复 virtio 地址未定义） ==========
-CFLAGS += -D QEMU
-# ================================================================
 
-# ========== 调度模式总开关 ==========
-# 注释掉下一行 → 原生 RR 调度（基线版本）
-# 保留下一行   → MFQ 多级反馈队列调度
-MFQ_ENABLE := 1
+# ================= 平台选择 =================
 
-ifdef MFQ_ENABLE
-# 注入 MFQ 编译宏，所有 #ifdef SCHED_MFQ 代码生效
-CFLAGS += -DSCHED_MFQ
-
-# MFQ 调试日志开关：需要时打开，打印升降级/老化详细信息
-# MFQ_TRACE_ENABLE := 1
-ifdef MFQ_TRACE_ENABLE
-CFLAGS += -DMFQ_TRACE
-endif
-
-endif #结束MFQ_ENABLE条件
 ifeq ($(platform), qemu)
 CFLAGS += -D QEMU
 endif
 
-CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null)
+# ================= 调度器选择 =================
 
+ifeq ($(scheduler),mfq)
+
+# MFQ 多级反馈队列
+CFLAGS += -DSCHED_MFQ
+
+# MFQ 调试日志
+ifeq ($(mfq_trace),1)
+CFLAGS += -DMFQ_TRACE
+endif
+
+else ifeq ($(scheduler),rr)
+
+# RR 时间片轮转
+# 不定义 SCHED_MFQ，使用 RR 调度
+
+else
+
+$(error scheduler 只能设置为 rr 或 mfq)
+
+endif
+
+# ============================================
+
+CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null)
 
 LDFLAGS = -z max-page-size=4096
 
@@ -118,7 +132,8 @@ ifeq ($(platform), qemu)
 linker = ./linker/qemu.ld
 endif
 
-# Compile Kernel
+# ================= 编译内核 =================
+
 $T/kernel: $(OBJS) $(linker) $U/initcode
 	@if [ ! -d "./target" ]; then mkdir target; fi
 	@$(LD) $(LDFLAGS) -T $(linker) -o $T/kernel $(OBJS)
@@ -127,15 +142,16 @@ $T/kernel: $(OBJS) $(linker) $U/initcode
 
 build: $T/kernel userprogs
 
-# Recompile the policy when switching modes without make clean.
+# 切换调度模式时强制重新编译 proc.c
 .PHONY: force-scheduler
 $K/proc.o: CFLAGS += $(MFQ_CFLAGS)
 $K/proc.o: force-scheduler
 
-# Process layout is shared by several kernel translation units.
+# proc.h 修改后重新编译相关文件
 $(filter-out %entry_qemu.o %entry_k210.o %swtch.o %trampoline.o %kernelvec.o,$(OBJS)): $K/include/proc.h
 
-# Compile RustSBI
+# ================= 编译 RustSBI =================
+
 RUSTSBI:
 ifeq ($(platform), k210)
 	@cd ./bootloader/SBI/rustsbi-k210 && cargo build && cp ./target/riscv64gc-unknown-none-elf/debug/rustsbi-k210 ../sbi-k210
@@ -149,24 +165,27 @@ rustsbi-clean:
 	@cd ./bootloader/SBI/rustsbi-k210 && cargo clean
 	@cd ./bootloader/SBI/rustsbi-qemu && cargo clean
 
+# ================= K210 配置 =================
+
 image = $T/kernel.bin
 k210 = $T/k210.bin
 k210-serialport := /dev/ttyUSB0
+
+# ================= QEMU 配置 =================
 
 ifndef CPUS
 CPUS := 2
 endif
 
 QEMUOPTS = -machine virt -kernel $T/kernel -m 128M -nographic
-
-# use multi-core
 QEMUOPTS += -smp $(CPUS)
-
 QEMUOPTS += -bios default
 
-# import virtual disk image
+# 虚拟磁盘
 QEMUOPTS += -drive file=fs.img,if=none,format=raw,id=x0
 QEMUOPTS += -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+# ================= 运行 =================
 
 run: build
 ifeq ($(platform), k210)
@@ -179,23 +198,18 @@ ifeq ($(platform), k210)
 else
 	@$(QEMU) $(QEMUOPTS)
 endif
-# ═══════════════════════════════════════════════════════════════
-# gdb 调试工作流
-# ═══════════════════════════════════════════════════════════════
 
-# 终端 A 跑这个：启动 QEMU，但开机就暂停，等 gdb 连接
-#   -s  : 打开内置 gdb stub，监听 TCP 1234
-#   -S  : 启动后立刻暂停（S = Stop）
-# 本 lab 会改 kernel/ 下的文件；如果你改了 xv6-user/ 里
-# 任何一个程序（比如想自己写一个调度测试），请先单独跑一次 make fs。
+# ================= GDB 调试工作流 =================
+
 qemu-gdb: build
-	@echo "*** QEMU 已暂停，等 gdb 连接 1234 端口 ***"
-	@echo "*** 请另开一个终端，运行: make gdb ***"
+	@echo "*** QEMU 已暂停，等待 GDB 连接 1234 端口 ***"
+	@echo "*** 请另开终端运行: make gdb ***"
 	@$(QEMU) $(QEMUOPTS) -s -S
 
-# 终端 B 跑这个：用 gdb-multiarch 连上 QEMU（连接参数由 -ex 直接给出）
 gdb: $T/kernel
 	gdb-multiarch target/kernel -ex 'set arch riscv:rv64' -ex 'target remote localhost:1234'
+
+# ================= 用户态程序 =================
 
 $U/initcode: $U/initcode.S
 	$(CC) $(CFLAGS) -march=rv64g -nostdinc -I. -Ikernel -c $U/initcode.S -o $U/initcode.o
@@ -213,23 +227,21 @@ _%: %.o $(ULIB)
 	$(OBJDUMP) -S $@ > $*.asm
 	$(OBJDUMP) -t $@ | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > $*.sym
 
-$U/usys.S : $U/usys.pl
+$U/usys.S: $U/usys.pl
 	@perl $U/usys.pl > $U/usys.S
 
-$U/usys.o : $U/usys.S
+$U/usys.o: $U/usys.S
 	$(CC) $(CFLAGS) -c -o $U/usys.o $U/usys.S
 
 $U/_forktest: $U/forktest.o $(ULIB)
 	# forktest has less library code linked in - needs to be small
-	# in order to be able to max out the proc table.
+	# in order to max out the proc table.
 	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $U/_forktest $U/forktest.o $U/ulib.o $U/usys.o
 	$(OBJDUMP) -S $U/_forktest > $U/forktest.asm
 
-# Prevent deletion of intermediate files, e.g. cat.o, after first build, so
-# that disk image changes after first build are persistent until clean.  More
-# details:
-# http://www.gnu.org/software/make/manual/html_node/Chained-Rules.html
 .PRECIOUS: %.o
+
+# ================= 用户程序列表 =================
 
 UPROGS=\
 	$U/_init\
@@ -252,7 +264,7 @@ UPROGS=\
 	$U/_schedtest\
 	$U/_mfqtest\
 	$U/_loadtest\
-    $U/_statcollect\
+	$U/_statcollect\
 	$U/_halt\
 
 	# $U/_forktest\
@@ -263,11 +275,13 @@ UPROGS=\
 
 userprogs: $(UPROGS)
 
+# ================= 文件系统镜像 =================
+
 dst=/mnt
 
 # @sudo cp $U/_init $(dst)/init
 # @sudo cp $U/_sh $(dst)/sh
-# Make fs image
+
 fs: $(UPROGS)
 	@if [ ! -f "fs.img" ]; then \
 		echo "making fs image..."; \
@@ -281,7 +295,8 @@ fs: $(UPROGS)
 		sudo cp $$file $(dst)/bin/$${file#$U/_}; done
 	@sudo umount $(dst)
 
-# Write mounted sdcard
+# ================= 写入 SD 卡 =================
+
 sdcard: userprogs
 	@if [ ! -d "$(dst)/bin" ]; then sudo mkdir $(dst)/bin; fi
 	@for file in $$( ls $U/_* ); do \
@@ -289,6 +304,8 @@ sdcard: userprogs
 	@sudo cp $U/_init $(dst)/init
 	@sudo cp $U/_sh $(dst)/sh
 	@sudo cp README $(dst)/README
+
+# ================= 清理 =================
 
 clean:
 	rm -f *.tex *.dvi *.idx *.aux *.log *.ind *.ilg \

@@ -64,6 +64,81 @@ test_nice(void)
   return 0;
 }
 
+
+// 长短混合型负载测试
+static int
+test_mixed(void)
+{
+  enum { WORKERS = 4 };
+  int gate[2];
+  int started = 0;
+  int failed = 0;
+
+  if(pipe(gate) < 0)
+    return 1;
+
+  printf("mfqtest: mixed long=1 short=3\n");
+
+  // 创建一个长任务和三个短任务
+  for(int i = 0; i < WORKERS; i++){
+    int pid = fork();
+
+    if(pid < 0){
+      failed = 1;
+      break;
+    }
+
+    if(pid == 0){
+      close(gate[1]);
+
+      char token;
+      if(read(gate[0], &token, 1) != 1)
+        exit(1);
+
+      close(gate[0]);
+
+      int duration = (i == 0) ? 160 : 24;
+      int start = uptime();
+      volatile uint64 work = 0;
+
+      while(uptime() - start < duration){
+        for(int j = 0; j < 1000; j++)
+          work += j;
+      }
+
+      exit(0);
+    }
+
+    started++;
+    printf("mfqtest: %s worker pid=%d\n",
+           i == 0 ? "long" : "short", pid);
+  }
+
+  // 所有进程创建完成后统一放行
+  close(gate[0]);
+
+  for(int i = 0; i < started; i++){
+    char token = 'x';
+    if(write(gate[1], &token, 1) != 1)
+      failed = 1;
+  }
+
+  close(gate[1]);
+
+  // 等待所有工作进程结束
+  for(int i = 0; i < started; i++){
+    int status;
+    if(wait(&status) < 0 || status != 0)
+      failed = 1;
+  }
+
+  printf("mfqtest: mixed %s\n",
+         failed ? "FAILED" : "workers finished");
+
+  return failed;
+}
+
+
 int
 main(int argc, char **argv)
 {
@@ -79,6 +154,10 @@ main(int argc, char **argv)
     exit(failed);
   }
 
+  if(argc == 2 && strcmp(argv[1], "mixed") == 0){
+  int failed = test_mixed();
+  exit(failed);
+ }
   int started = 0;
   int failed = 0;
   int workers = argc == 2 && strcmp(argv[1], "aging") == 0 ? 10 : 2;
