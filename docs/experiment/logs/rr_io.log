@@ -1,0 +1,306 @@
+Script started on 2026-12-04 18:16:50+08:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="96" LINES="37"]
+riscv64-unknown-elf-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -g -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -DDEBUG -D QEMU    -c -o kernel/proc.o kernel/proc.c
+
+OpenSBI v0.9
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : timer,mfdeleg
+Platform HART Count       : 1
+Firmware Base             : 0x80000000
+Firmware Size             : 100 KB
+Runtime SBI Version       : 0.2
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000080000000-0x000000008001ffff ()
+Domain0 Region01          : 0x0000000000000000-0xffffffffffffffff (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x0000000087000000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART ISA             : rv64imafdcsu
+Boot HART Features        : scounteren,mcounteren,time
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 4
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Count      : 0
+Boot HART MHPM Count      : 0
+Boot HART MIDELEG         : 0x0000000000000222
+Boot HART MEDELEG         : 0x000000000000b109
+  (`-.            (`-.                            .-')       ('-.    _   .-')
+ ( OO ).        _(OO  )_                        .(  OO)    _(  OO)  ( '.( OO )_
+(_/.  \_)-. ,--(_/   ,. \  ,--.                (_)---\_)  (,------.  ,--.   ,--.) ,--. ,--.
+ \  `.'  /  \   \   /(__/ /  .'       .-')     '  .-.  '   |  .---'  |   `.'   |  |  | |  |
+  \     /\   \   \ /   / .  / -.    _(  OO)   ,|  | |  |   |  |      |         |  |  | | .-')
+   \   \ |    \   '   /, | .-.  '  (,------. (_|  | |  |  (|  '--.   |  |'.'|  |  |  |_|( OO )
+  .'    \_)    \     /__)' \  |  |  '------'   |  | |  |   |  .--'   |  |   |  |  |  | | `-' /
+ /  .'.  \      \   /    \  `'  /              '  '-'  '-. |  `---.  |  |   |  | ('  '-'(_.-'
+'--'   '--'      `-'      `----'                `-----'--' `------'  `--'   `--'   `-----'
+hart 0 enter main()...
+kernel_end: 0x0000000080227000, phystop: 0x0000000080600000
+kinit
+kvminit
+kvminithart
+timerinit
+trapinithart
+procinit
+[sched] Using scheduler: Round-Robin (RR)
+plicinit
+plicinithart
+virtio_disk_init
+binit
+fileinit
+userinit
+hart 0 init done
+[fat32_init] before bread(0,0)
+[bio] disk_read START sector=0
+[vdisk] rw START sector=0 write=0
+[vdisk] request SUBMITTED sector=0
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=0 used_id=1
+[vdisk] request COMPLETED sector=0
+[bio] disk_read DONE sector=0
+[fat32_init] after bread(0,0)
+[bio] disk_read START sector=8098
+[vdisk] rw START sector=8098 write=0
+[vdisk] request SUBMITTED sector=8098
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=1 used_id=2
+[vdisk] request COMPLETED sector=8098
+[bio] disk_read DONE sector=8098
+[bio] disk_read START sector=16234
+[vdisk] rw START sector=16234 write=0
+[vdisk] request SUBMITTED sector=16234
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=2 used_id=3
+[vdisk] request COMPLETED sector=16234
+[bio] disk_read DONE sector=16234
+[bio] disk_read START sector=95
+[vdisk] rw START sector=95 write=0
+[vdisk] request SUBMITTED sector=95
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=3 used_id=4
+[vdisk] request COMPLETED sector=95
+[bio] disk_read DONE sector=95
+[bio] disk_read START sector=16235
+[vdisk] rw START sector=16235 write=0
+[vdisk] request SUBMITTED sector=16235
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=4 used_id=5
+[vdisk] request COMPLETED sector=16235
+[bio] disk_read DONE sector=16235
+[bio] disk_read START sector=16236
+[vdisk] rw START sector=16236 write=0
+[vdisk] request SUBMITTED sector=16236
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=5 used_id=6
+[vdisk] request COMPLETED sector=16236
+[bio] disk_read DONE sector=16236
+[bio] disk_read START sector=16237
+[vdisk] rw START sector=16237 write=0
+[vdisk] request SUBMITTED sector=16237
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=6 used_id=7
+[vdisk] request COMPLETED sector=16237
+[bio] disk_read DONE sector=16237
+[bio] disk_read START sector=16238
+[vdisk] rw START sector=16238 write=0
+[vdisk] request SUBMITTED sector=16238
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=7 used_id=8
+[vdisk] request COMPLETED sector=16238
+[bio] disk_read DONE sector=16238
+init: starting sh
+[bio] disk_read START sector=32
+[vdisk] rw START sector=32 write=0
+[vdisk] request SUBMITTED sector=32
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=8 used_id=9
+[vdisk] request COMPLETED sector=32
+[bio] disk_read DONE sector=32
+[bio] disk_read START sector=8709
+[vdisk] rw START sector=8709 write=0
+[vdisk] request SUBMITTED sector=8709
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=9 used_id=10
+[vdisk] request COMPLETED sector=8709
+[bio] disk_read DONE sector=8709
+[bio] disk_read START sector=17148
+[vdisk] rw START sector=17148 write=0
+[vdisk] request SUBMITTED sector=17148
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=10 used_id=11
+[vdisk] request COMPLETED sector=17148
+[bio] disk_read DONE sector=17148
+[bio] disk_read START sector=102
+[vdisk] rw START sector=102 write=0
+[vdisk] request SUBMITTED sector=102
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=11 used_id=12
+[vdisk] request COMPLETED sector=102
+[bio] disk_read DONE sector=102
+[bio] disk_read START sector=17149
+[vdisk] rw START sector=17149 write=0
+[vdisk] request SUBMITTED sector=17149
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=12 used_id=13
+[vdisk] request COMPLETED sector=17149
+[bio] disk_read DONE sector=17149
+[bio] disk_read START sector=17150
+[vdisk] rw START sector=17150 write=0
+[vdisk] request SUBMITTED sector=17150
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=13 used_id=14
+[vdisk] request COMPLETED sector=17150
+[bio] disk_read DONE sector=17150
+[bio] disk_read START sector=17151
+[vdisk] rw START sector=17151 write=0
+[vdisk] request SUBMITTED sector=17151
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=14 used_id=15
+[vdisk] request COMPLETED sector=17151
+[bio] disk_read DONE sector=17151
+[bio] disk_read START sector=17152
+[vdisk] rw START sector=17152 write=0
+[vdisk] request SUBMITTED sector=17152
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=15 used_id=16
+[vdisk] request COMPLETED sector=17152
+[bio] disk_read DONE sector=17152
+[bio] disk_read START sector=17153
+[vdisk] rw START sector=17153 write=0
+[vdisk] request SUBMITTED sector=17153
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=16 used_id=17
+[vdisk] request COMPLETED sector=17153
+[bio] disk_read DONE sector=17153
+[bio] disk_read START sector=17154
+[vdisk] rw START sector=17154 write=0
+[vdisk] request SUBMITTED sector=17154
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=17 used_id=18
+[vdisk] request COMPLETED sector=17154
+[bio] disk_read DONE sector=17154
+[bio] disk_read START sector=17155
+[vdisk] rw START sector=17155 write=0
+[vdisk] request SUBMITTED sector=17155
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=18 used_id=19
+[vdisk] request COMPLETED sector=17155
+[bio] disk_read DONE sector=17155
+[bio] disk_read START sector=17156
+[vdisk] rw START sector=17156 write=0
+[vdisk] request SUBMITTED sector=17156
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=19 used_id=20
+[vdisk] request COMPLETED sector=17156
+[bio] disk_read DONE sector=17156
+[bio] disk_read START sector=17157
+[vdisk] rw START sector=17157 write=0
+[vdisk] request SUBMITTED sector=17157
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=20 used_id=21
+[vdisk] request COMPLETED sector=17157
+[bio] disk_read DONE sector=17157
+[bio] disk_read START sector=17158
+[vdisk] rw START sector=17158 write=0
+[vdisk] request SUBMITTED sector=17158
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=21 used_id=22
+[vdisk] request COMPLETED sector=17158
+[bio] disk_read DONE sector=17158
+[bio] disk_read START sector=17159
+[vdisk] rw START sector=17159 write=0
+[vdisk] request SUBMITTED sector=17159
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=22 used_id=23
+[vdisk] request COMPLETED sector=17159
+[bio] disk_read DONE sector=17159
+[bio] disk_read START sector=17160
+[vdisk] rw START sector=17160 write=0
+[vdisk] request SUBMITTED sector=17160
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=23 used_id=24
+[vdisk] request COMPLETED sector=17160
+[bio] disk_read DONE sector=17160
+[bio] disk_read START sector=17161
+[vdisk] rw START sector=17161 write=0
+[vdisk] request SUBMITTED sector=17161
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=24 used_id=25
+[vdisk] request COMPLETED sector=17161
+[bio] disk_read DONE sector=17161
+-> / $ V mfqtest wake
+[bio] disk_read START sector=16640
+[vdisk] rw START sector=16640 write=0
+[vdisk] request SUBMITTED sector=16640
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=25 used_id=26
+[vdisk] request COMPLETED sector=16640
+[bio] disk_read DONE sector=16640
+[bio] disk_read START sector=98
+[vdisk] rw START sector=98 write=0
+[vdisk] request SUBMITTED sector=98
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=26 used_id=27
+[vdisk] request COMPLETED sector=98
+[bio] disk_read DONE sector=98
+[bio] disk_read START sector=16641
+[vdisk] rw START sector=16641 write=0
+[vdisk] request SUBMITTED sector=16641
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=27 used_id=28
+[vdisk] request COMPLETED sector=16641
+[bio] disk_read DONE sector=16641
+[bio] disk_read START sector=16642
+[vdisk] rw START sector=16642 write=0
+[vdisk] request SUBMITTED sector=16642
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=28 used_id=29
+[vdisk] request COMPLETED sector=16642
+[bio] disk_read DONE sector=16642
+[bio] disk_read START sector=16643
+[vdisk] rw START sector=16643 write=0
+[vdisk] request SUBMITTED sector=16643
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=29 used_id=30
+[vdisk] request COMPLETED sector=16643
+[bio] disk_read DONE sector=16643
+[bio] disk_read START sector=16644
+[vdisk] rw START sector=16644 write=0
+[vdisk] request SUBMITTED sector=16644
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=30 used_id=31
+[vdisk] request COMPLETED sector=16644
+[bio] disk_read DONE sector=16644
+[bio] disk_read START sector=16645
+[vdisk] rw START sector=16645 write=0
+[vdisk] request SUBMITTED sector=16645
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=31 used_id=32
+[vdisk] request COMPLETED sector=16645
+[bio] disk_read DONE sector=16645
+[bio] disk_read START sector=16646
+[vdisk] rw START sector=16646 write=0
+[vdisk] request SUBMITTED sector=16646
+[plic] CLAIM irq=1
+[vdisk] INTERRUPT used_idx=32 used_id=33
+[vdisk] request COMPLETED sector=16646
+[bio] disk_read DONE sector=16646
+mfqtest: wake worker pid=4
+mfqtest: wake worker finished
+-> / $ QEMU: Terminated
+
+Script done on 2026-12-04 18:17:39+08:00 [COMMAND_EXIT_CODE="0"]

@@ -11,7 +11,11 @@
 #include "include/string.h"
 #include "include/printf.h"
 #include "include/sbi.h"
+#include "include/vm.h"
 
+
+extern int setnice(int value);
+extern int proc_sched_stat(char *buf, int maxlen);
 extern int exec(char *path, char **argv);
 
 uint64
@@ -217,11 +221,77 @@ sys_set_priority(void)
 uint64
 sys_halt(void){sbi_shutdown();return 0;}
 
+
 uint64
 sys_nice(void)
 {
   int value;
+  // 获取用户态传入的 Nice 值
   if(argint(0, &value) < 0)
     return -1;
+
+#ifdef SCHED_MFQ
+  // 范围校验：限制在合法优先级区间内，防止队列越界
+  // 约定：nice值范围 [-3, 3]，对应队列层级偏移，可根据实际参数调整
+  if(value < -3 || value > 3)
+    return -1;
+
+  // 调用内核调度层完成优先级修改与队列重入
   return setnice(value);
+#else
+  // RR 模式不支持优先级调整，直接返回错误
+  return -1;
+#endif
+}
+
+
+/*
+ * sys_sched_stat：导出调度统计信息到用户缓冲区
+ * 参数：buf - 用户态缓冲区指针；maxlen - 缓冲区最大长度
+ * 返回：成功返回写入字节数，失败返回-1
+ */
+
+uint64
+sys_sched_stat(void)
+{
+  uint64 buf_addr;
+  int maxlen;
+
+  // 1. 获取用户态参数
+  if(argaddr(0, &buf_addr) < 0)
+    return -1;
+  if(argint(1, &maxlen) < 0)
+    return -1;
+
+  // 2. 缓冲区边界校验
+  if(maxlen <= 0 || maxlen > 4096)
+    return -1;
+
+#ifdef SCHED_MFQ
+  // 3. 分配并初始化内核缓冲区
+  char *kbuf = (char *)kalloc();
+  if(kbuf == 0)
+    return -1;
+  memset(kbuf, 0, PGSIZE);
+
+  // 4. 采集调度统计数据
+  int len = proc_sched_stat(kbuf, maxlen);
+  if(len < 0 || len >= maxlen) {
+    kfree(kbuf);
+    return -1;
+  }
+
+  // 5. 拷贝到用户态
+  if(copyout2(buf_addr, kbuf, (uint64)len + 1) < 0) {
+    kfree(kbuf);
+    return -1;
+  }
+
+  // 6. 释放内核缓冲区
+  kfree(kbuf);
+  return len;
+#else
+  // RR 模式暂不提供统计导出，返回错误
+  return -1;
+#endif
 }
