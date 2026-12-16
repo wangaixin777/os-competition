@@ -309,7 +309,7 @@ mfqtest aging
 
 综合来看，本次 Aging 专项测试成功观察到多级反馈队列中的优先级晋升行为，验证了 MFQ 调度器 Aging 机制的有效性。
 
-实验日志：`docs/experiment/logs/mfq_aging_final.log`
+实验日志：`docs/experiment/raw_data/formal/special/mfq_aging_final.txt`
 
 ### 6.5 吞吐量统计与分析
 
@@ -397,25 +397,25 @@ mfqtest aging
 
 ### 8.1 正式实验日志
 
-第一轮实验日志保存在 `docs/experiment/logs/` 目录下。
+第一轮实验日志保存在 `docs/experiment/raw_data/formal/round1/` 目录下。
 
 | 日志文件 | 实验内容 |
 |---|---|
-| rr_cpu_500.log | RR CPU密集型负载 |
-| rr_io_final.log | RR I/O阻塞型负载 |
-| rr_mixed_final.log | RR长短混合型负载 |
-| mfq_cpu_500_final.log | MFQ CPU密集型负载 |
-| mfq_io_final.log | MFQ I/O阻塞型负载 |
-| mfq_mixed_final.log | MFQ长短混合型负载 |
+| rr_cpu_500.txt | RR CPU密集型负载 |
+| rr_io_final.txt | RR I/O阻塞型负载 |
+| rr_mixed_final.txt | RR长短混合型负载 |
+| mfq_cpu_500_final.txt | MFQ CPU密集型负载 |
+| mfq_io_final.txt | MFQ I/O阻塞型负载 |
+| mfq_mixed_final.txt | MFQ长短混合型负载 |
 
-第二轮及第三轮实验日志保存在 `docs/experiment/formal_logs/` 目录下。
+第二轮及第三轮实验日志分别保存在 `raw_data/formal/round2/` 和 `raw_data/formal/round3/` 目录下。
 
 | 日志文件 | 实验内容 |
 |---|---|
-| rr_round2.log | RR第二轮三类负载测试 |
-| rr_round3.log | RR第三轮三类负载测试 |
-| mfq_round2.log | MFQ第二轮三类负载测试 |
-| mfq_round3.log | MFQ第三轮三类负载测试 |
+| rr_round2.txt | RR第二轮三类负载测试 |
+| rr_round3.txt | RR第三轮三类负载测试 |
+| mfq_round2.txt | MFQ第二轮三类负载测试 |
+| mfq_round3.txt | MFQ第三轮三类负载测试 |
 
 以上10份日志对应18项负载实验，共包含72条工作进程统计记录。历史调试日志与失败重试日志单独保留，不纳入正式实验平均指标计算。
 
@@ -423,18 +423,18 @@ mfqtest aging
 
 | 日志文件 | 实验内容 | 实验结果 |
 |---|---|---|
-| mfq_aging_final.log | Aging优先级晋升 | 103次晋升 |
-| mfq_wake.log | Wake唤醒晋升 | Q3→Q2 |
-| mfq_nice.log | Nice优先级映射 | 通过 |
-| statcollect_mfq.log | 统计数据导出 | PASS |
+| mfq_aging_final.txt | Aging优先级晋升 | 103次晋升 |
+| mfq_wake.txt | Wake唤醒晋升 | Q3→Q2 |
+| mfq_nice.txt | Nice优先级映射 | 通过 |
+| statcollect_mfq.txt | 统计数据导出 | PASS |
 
-以上日志统一保存在 `docs/experiment/logs/` 目录下。其中 Wake、Nice 和 statcollect 使用已完成的历史专项验证记录。
+最新Aging日志保存在 `raw_data/formal/special/`，历史专项日志保存在 `raw_data/special/`。其中 Wake、Nice 和 statcollect 使用已完成的历史专项验证记录。
 
 ### 8.3 实验数据汇总文件
 
 通过Python程序自动提取原始日志中的CSTAT统计信息，排除测试父进程，计算各项实验指标。
 
-数据文件统一保存在 `docs/experiment/results/` 目录下。
+数据文件统一保存在 `docs/experiment/summary/` 目录下。
 
 | 文件名称 | 文件内容 |
 |---|---|
@@ -449,25 +449,25 @@ mfqtest aging
 
 **（1）平均等待时间对比**
 
-![RR与MFQ平均等待时间对比](results/comparison_wait.png)
+![RR与MFQ平均等待时间对比](figures/comparison_wait.png)
 
 图8.1 RR与MFQ平均等待时间对比
 
 **（2）平均响应时间对比**
 
-![RR与MFQ平均响应时间对比](results/comparison_response.png)
+![RR与MFQ平均响应时间对比](figures/comparison_response.png)
 
 图8.2 RR与MFQ平均响应时间对比
 
 **（3）平均周转时间对比**
 
-![RR与MFQ平均周转时间对比](results/comparison_turnaround.png)
+![RR与MFQ平均周转时间对比](figures/comparison_turnaround.png)
 
 图8.3 RR与MFQ平均周转时间对比
 
 **（4）平均调度次数对比**
 
-![RR与MFQ平均调度次数对比](results/comparison_dispatches.png)
+![RR与MFQ平均调度次数对比](figures/comparison_dispatches.png)
 
 图8.4 RR与MFQ平均调度次数对比
 
@@ -519,7 +519,7 @@ mfqtest: wake worker finished
 
 本次测试观察到了完整的队列降级和唤醒晋升过程，验证了 MFQ 唤醒处理机制。
 
-实验日志：`docs/experiment/logs/mfq_wake.log`
+实验日志：`docs/experiment/raw_data/special/mfq_wake.txt`
 
 ## 十、Nice 系统调用专项测试
 
@@ -556,7 +556,7 @@ mfqtest: nice return checks passed
 
 说明 Nice 专项测试通过。
 
-实验日志：`docs/experiment/logs/mfq_nice.log`
+实验日志：`docs/experiment/raw_data/special/mfq_nice.txt`
 
 ## 十一、statcollect 统计数据导出测试
 
@@ -600,4 +600,26 @@ STAT BYTES: 208
 
 说明本次调度统计数据导出功能正常。
 
-实验日志：`docs/experiment/logs/statcollect_mfq.log`
+实验日志：`docs/experiment/raw_data/special/statcollect_mfq.txt`
+
+## 十二、三轮实验归档与自动复算
+
+本批次实验数据于2026年12月16日完成整理。
+
+- 正式日志：raw_data/formal/
+- 统计数据：summary/
+- 性能图表：figures/
+- 复算脚本：scripts/
+
+第一轮RR CPU采用OpenSBI v1.3复测日志，原v0.9日志保留在debug目录，复测统计结果一致。
+
+一键复算命令：
+
+    bash docs/experiment/scripts/reproduce.sh
+
+具体操作详见[scripts/README.md](scripts/README.md)。
+
+本批次与历史单轮基准实验区分保存。
+完整运行源码版本及最终独立复现结果待团队确认。
+Wake、Nice及statcollect历史测试结果不直接代表最新版验收结果。
+Aging日志中的waited字段仍需进一步核实其统计含义。
