@@ -1,0 +1,9 @@
+﻿scheduler,workload,role,rounds,samples,mean_wait,mean_response,mean_turnaround,mean_cpu,mean_dispatches,mean_elapsed_ticks
+MFQ,CPU,worker,3,12,376.42,1.5,502.17,125.75,20.25,503
+MFQ,IO,worker,3,12,0,0,30.5,0,9,32
+MFQ,MIXED,long,3,3,19,0,160,141,22.67,
+MFQ,MIXED,short,3,9,21.44,2,27.78,6.33,5.33,
+RR,CPU,worker,3,12,376.5,1.5,502.25,125.75,126.75,503
+RR,IO,worker,3,12,0,0,30.5,0,9,32
+RR,MIXED,long,3,3,20,0,160,140,141,
+RR,MIXED,short,3,9,20.33,2,27,6.67,7.67,
