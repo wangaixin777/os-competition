@@ -98,6 +98,7 @@ endif
 # ================= 调度器选择 =================
 
 ifeq ($(scheduler),mfq)
+OBJS += $K/sched_mfq.o
 
 # MFQ 多级反馈队列
 CFLAGS += -DSCHED_MFQ

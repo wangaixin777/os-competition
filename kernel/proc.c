@@ -34,12 +34,10 @@ extern void forkret(void);
 extern void swtch(struct context*, struct context*);
 static void wakeup1(struct proc *chan);
 static void freeproc(struct proc *p);
-static void yield_current(int from_timer);
 
 
 #ifdef SCHED_MFQ
 #define MFQ_LEVELS 4
-#define MFQ_AGING_TICKS 32
 
 static const int mfq_quantum[MFQ_LEVELS] = {1, 2, 4, 8};
 
@@ -51,115 +49,6 @@ mfq_apply_nice(struct proc *p)
   p->mfq_level = level;
   p->mfq_remaining = mfq_quantum[level];
 }
-
-struct mfq_entry {
-  struct proc *proc;
-  uint64 ready_at;
-};
-
-struct mfq_queue {
-  struct mfq_entry entries[NPROC];
-  int head;
-  int count;
-};
-
-static struct spinlock mfq_lock;
-static struct mfq_queue mfq_queues[MFQ_LEVELS];
-
-void
-mfq_init(void)
-{
-  initlock(&mfq_lock, "mfq");
-  memset(mfq_queues, 0, sizeof(mfq_queues));
-}
-
-// Hold mfq_lock while changing queue membership or an enqueued level.
-static void
-mfq_push(int level, struct mfq_entry entry)
-{
-  struct mfq_queue *q = &mfq_queues[level];
-  if(q->count == NPROC)
-    panic("mfq queue full");
-  q->entries[(q->head + q->count) % NPROC] = entry;
-  q->count++;
-}
-
-static struct mfq_entry
-mfq_pop(struct mfq_queue *q)
-{
-  struct mfq_entry entry = q->entries[q->head];
-  q->head = (q->head + 1) % NPROC;
-  q->count--;
-  return entry;
-}
-
-static void
-mfq_age(uint64 now)
-{
-  // Within each queue, older entries precede newer ones. Visit high
-  // levels first so an entry promoted by this pass moves only once.
-  for(int level = 1; level < MFQ_LEVELS; level++){
-    struct mfq_queue *q = &mfq_queues[level];
-    while(q->count > 0){
-      uint64 waited = now - q->entries[q->head].ready_at;
-      if(waited < (uint64)MFQ_AGING_TICKS * INTERVAL)
-        break;
-      struct proc *p = mfq_pop(q).proc;
-      p->mfq_level = level - 1;
-      p->mfq_remaining = mfq_quantum[p->mfq_level];
-      mfq_push(p->mfq_level, (struct mfq_entry){p, now});
-#ifdef MFQ_TRACE
-      printf("mfq aging pid=%d Q%d->Q%d waited=%d\n",
-             p->pid, level, p->mfq_level, (int)(waited / INTERVAL));
-#endif
-    }
-  }
-}
-void
-mfq_enqueue(struct proc *p)
-{
-  acquire(&mfq_lock);
-  mfq_push(p->mfq_level, (struct mfq_entry){p, r_time()});
-  release(&mfq_lock);
-}
-
-// Popping reserves this process for the selecting CPU. Release mfq_lock
-// before taking p->lock, since producers hold p->lock while enqueuing.
-struct proc *
-mfq_pick_next(void)
-{
-  struct proc *p = 0;
-
-  acquire(&mfq_lock);
-  mfq_age(r_time());
-  for(int level = 0; level < MFQ_LEVELS; level++){
-    struct mfq_queue *q = &mfq_queues[level];
-    if(q->count == 0)
-      continue;
-    p = mfq_pop(q).proc;
-    break;
-  }
-  release(&mfq_lock);
-  return p;
-}
-
-
-/*
- * 时钟滴答处理：时间片检查入口
- */
-static void
-mfq_time_tick(void)
-{
-    yield_current(1);
-}
-
-// MFQ 调度器全局实例，对应 sched.h 中的 extern 声明
-const struct sched_ops mfq_scheduler = {
-    .init = mfq_init,
-    .pick_next = mfq_pick_next,
-    .enqueue = mfq_enqueue,
-    .time_tick = mfq_time_tick,
-};
 
 #endif
 
@@ -292,15 +181,8 @@ proc_sched_stat(char *buf, int maxlen)
 
   buf[0] = '\0';
 
-  // 1. 获取 MFQ 四级队列长度。
-#ifdef SCHED_MFQ
-  acquire(&mfq_lock);
-
-  for(int i = 0; i < MFQ_LEVELS; i++)
-    qlen[i] = mfq_queues[i].count;
-
-  release(&mfq_lock);
-#endif
+  if(current_scheduler->queue_stat)
+    current_scheduler->queue_stat(qlen);
 
   // 2. 输出队列信息。
   if(stat_buf_puts(buf, maxlen, &len,
