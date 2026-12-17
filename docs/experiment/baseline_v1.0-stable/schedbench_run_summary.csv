@@ -1,0 +1,7 @@
+﻿scheduler,file,run,scenario,workers,expected_workers,elapsed_ticks,mean_wait,mean_response,mean_turnaround,mean_cpu,mean_dispatches
+Multi-Level Feedback Queue (MFQ),mfq_cpu.txt,cpu#1,cpu,4,4,503,377,1.5,502.75,125.75,28
+Multi-Level Feedback Queue (MFQ),mfq_io.txt,io#1,io,4,4,32,0,0,30.5,0,9
+Multi-Level Feedback Queue (MFQ),mfq_mixed.txt,mixed#1,mixed,4,4,160,21.25,1.5,61.25,40,8.75
+Round-Robin (RR),rr_cpu.txt,cpu#1,cpu,4,4,503,376.5,1.5,502.25,125.75,126.75
+Round-Robin (RR),rr_io.txt,io#1,io,4,4,32,0,0,30.5,0,9
+Round-Robin (RR),rr_mixed.txt,mixed#1,mixed,4,4,160,20.25,1.5,60.25,40,41
