@@ -162,18 +162,12 @@ mfq_apply_nice(struct proc *p)
   int new_level = mfq_level_for_nice(p->nice_value);
 
   acquire(&mfq_lock);
-  int old_level = p->mfq_level;
   int is_new = (p->state == UNUSED);
   p->mfq_level = new_level;
   p->mfq_remaining = mfq_quantum[new_level];
   if(is_new){
     p->vruntime = mfq_vbase[new_level];
     p->mfq_slept = 0;
-  } else if(new_level != old_level){
-    // Relocate to the target level baseline when crossing levels.
-    p->vruntime = mfq_vbase[new_level];
-    mfq_refresh_base(old_level);
-    mfq_refresh_base(new_level);
   }
   release(&mfq_lock);
 }
@@ -219,9 +213,7 @@ mfq_age(uint64 now)
       mfq_remove_at(q, i);
       p->mfq_level = level - 1;
       p->mfq_remaining = mfq_quantum[p->mfq_level];
-      // 跨级晋升只提升到目标级基准，不抹掉已累计的高 vruntime 惩罚。
-      if(p->vruntime < mfq_vbase[p->mfq_level])
-        p->vruntime = mfq_vbase[p->mfq_level];
+      // 跨级晋升保留完整 vruntime：已在同级等待期间按权重累积，重置会破坏份额。
       mfq_push(p->mfq_level, (struct mfq_entry){p, now});
 #ifdef MFQ_TRACE
       printf("mfq aging pid=%d Q%d->Q%d waited=%d\n",
@@ -314,9 +306,7 @@ mfq_tick(struct proc *p)
     p->mfq_level++;
   p->mfq_remaining = mfq_quantum[p->mfq_level];
   if(p->mfq_level != previous_level){
-    // 跨级降级只补到目标级基准，保留本级运行累计的 vruntime 惩罚。
-    if(p->vruntime < mfq_vbase[p->mfq_level])
-      p->vruntime = mfq_vbase[p->mfq_level];
+    // 跨级降级保留完整 vruntime：本级运行累计的权重惩罚必须参与同级比较。
     mfq_refresh_base(previous_level);
     mfq_refresh_base(p->mfq_level);
   }
@@ -342,8 +332,6 @@ mfq_wake_io(struct proc *p)
   new_level = old_level - 1;
   p->mfq_level = new_level;
   p->mfq_remaining = mfq_quantum[new_level];
-  if(p->vruntime < mfq_vbase[new_level])
-    p->vruntime = mfq_vbase[new_level];
   mfq_refresh_base(old_level);
   mfq_refresh_base(new_level);
   release(&mfq_lock);

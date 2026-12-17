@@ -10,7 +10,7 @@
 | 虚拟时间 | `p->vruntime`（64 位定点）；结算公式 `vruntime += elapsed × 1024 × MFQ_VR_FIXED / weight`，`MFQ_VR_FIXED = 1024`，`elapsed` 为 `r_time()` 周期数 |
 | 运行时间来源 | 派发时记录 `p->run_start_time = r_time()`；`mfq_tick` 每个时钟滴答推进结算并刷新起始时间；离开 CPU 时 `scheduler()` 以剩余 `elapsed` 调用 `account()`；`setnice()` 先按旧权重结算再更新 `nice_value` |
 | 同级选择 | `mfq_pick_next` 在选中级别内扫描最小 `vruntime`，相同则选队列中先入队者（下标更小）；删除中间条目后保持其余条目相对顺序 |
-| 级别基准 | 每级维护单调递增 `mfq_vbase[level]`，取该级队列 + 运行集合中最小 `vruntime` 向上推进；新进程按目标级基准初始化；跨级迁移（降级/Aging/唤醒晋升）只补到目标级基准而不降低已有高 `vruntime`，保留低权重进程已累计的虚拟时间惩罚 |
+| 级别基准 | 每级维护单调递增 `mfq_vbase[level]`，取该级队列 + 运行集合中最小 `vruntime` 向上推进；仅用于新进程初始化和阻塞唤醒的最低信用限制；跨级升降级、Aging 晋升、`nice` 切换保留完整 `vruntime`，不重置、不抬升，确保权重惩罚完整参与同级比较 |
 | Aging 与权重兼容 | `mfq_age` 只晋升“等待超时且同级不存在更小 `vruntime`”的进程；若同级有更小 `vruntime` 进程，说明它正在按权重正常等待，不做晋升，避免把低权重进程周期性提升到上级队列而破坏权重份额 |
 | 睡眠信用 | 离开 CPU 进入 SLEEPING 时 `account()` 标记 `p->mfq_slept`；唤醒入队时限制低于目标级基准的落后量不超过 `quantum[level] × INTERVAL` 按标准权重折算的虚拟时间；I/O 唤醒晋升仍由 `wake_io` 完成 |
 | Nice 变更 | 同级别内保留已累计 `vruntime`，仅更新剩余时间片与权重；跨级别时定位到目标级基准，避免携带旧级信用 |
@@ -73,7 +73,9 @@
 - `mfqtest share`：nice 0 cpu=244、nice 10 cpu=79，约 3.09:1
 - `schedbench weight 0 10 300`：nice 0 cpu=228、nice 10 cpu=75，约 3.04:1
 
-跟踪日志显示，低权重进程在 Q3 等待满 32 tick 后被 `mfq_age` 周期性晋升到 Q2，获得额外 4 tick 时间片；同时降级时把 `vruntime` 直接重置到目标级基准，抹掉了它刚累计的虚拟时间惩罚。修正方案：Aging 仅晋升同级 `vruntime` 最小的超时进程；跨级降级/晋升只把 `vruntime` 提升到不低于目标级基准，保留已累计的高 `vruntime`。修正已通过 MFQ / RR 双模式编译（0 error，25 条既有告警），需在 QEMU 复跑 `mfqtest share` 与 `schedbench weight 0 10 300` 确认份额回到 9.31:1 附近，同时复核 `mfqtest aging`、`schedbench fair`。
+跟踪日志显示，低权重进程在 Q3 等待满 32 tick 后被 `mfq_age` 周期性晋升到 Q2，获得额外 4 tick 时间片；同时降级时把 `vruntime` 直接重置到目标级基准，抹掉了它刚累计的虚拟时间惩罚。修正方案：Aging 仅晋升同级 `vruntime` 最小的超时进程；跨级降级/晋升只把 `vruntime` 提升到不低于目标级基准，保留已累计的高 `vruntime`。修正已通过 MFQ / RR 双模式编译（0 error，25 条既有告警）。
+
+复跑后份额改善但仍未达标：`mfqtest share` cpu=284:39（约 7.28:1），`schedbench weight` cpu=268:35（约 7.66:1），`schedbench fair` 25/24/27/27 通过。跟踪日志显示，跨级降级/Aging 晋升时把 `vruntime` 抬到目标级 `mfq_vbase` 仍会抹掉权重欠账：低权重进程先进入 Q3 时把 `vbase[Q3]` 抬高，后到的 nice 0 进程 `vruntime` 被强制抬到同一水平，权重比较失效；同时低权重进程在 Q2 已累计的 `vruntime` 也在降级时被改写。进一步修正：去掉降级、Aging 晋升、唤醒晋升和 `nice` 切级时的 `vruntime` 重置/抬升，跨级始终保留完整 `vruntime`，仅新进程初始化与阻塞唤醒入队时的最低信用限制使用 `mfq_vbase`。修正后编译通过，需再次在 QEMU 复跑完整命令（`mfqtest nice / wake / aging / share /` 无参 `mfqtest / schedbench weight / fair / statcollect`）确认份额回到 9.31:1 附近。
 
 构建检查：MFQ（`scheduler=mfq mfq_trace=1`）与 RR（`scheduler=rr`）均已通过 `make clean && make build`（0 error，25 条已知告警：24 条既有告警 + `schedbench` 的用户程序 RWX 告警），日志见 `docs/test/A-权重Nice-编译-mfq.txt`、`docs/test/A-权重Nice-编译-rr.txt`。QEMU 运行时专项回归命令：
 
