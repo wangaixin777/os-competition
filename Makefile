@@ -265,6 +265,7 @@ UPROGS=\
 	$U/_mv\
 	$U/_schedtest\
 	$U/_mfqtest\
+	$U/_schedbench\
 	$U/_loadtest\
 	$U/_statcollect\
 	$U/_halt\

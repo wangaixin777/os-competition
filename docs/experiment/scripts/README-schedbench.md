@@ -67,13 +67,12 @@ run_qemu.sh /tmp/rr_cpu.txt 1 12 900 "SBENCH RESULT" "schedbench cpu 4 500"
 ## 4. 扩展预留（待 A/B 接口支持）
 
 - `yieldgame`：主动让出场景，需要内核侧暴露 `yield` 系统调用（或时钟让出接口）。
-- 权重份额的 vruntime 语义：当前内核 `nice` 只映射到 MFQ 队列层级（Q0~Q3），
-  真正的按权重（`1024×1.25^-nice`）CPU 份额待 B 组 vruntime 实现；`weight` 场景现记录「优先级份额」。
+- 权重份额的 vruntime 语义：A 已把按权重（`1024×1.25^-nice`）的 `vruntime` 结算集成到 `sched_mfq.c`；
+  `weight` 场景现可直接用于验证权重份额（两个持续运行的进程进入同级队列后资源分配应接近权重比）。
 
 ## 5. 对 A/B 的接口需求（不擅自修改 A/B 代码）
 
-1. `Makefile` 的 `UPROGS` 需注册 `$U/_schedbench`（当前用 `make xv6-user/_schedbench` 模式规则 +
-   `mcopy` 注入 `fs.img` 绕过，未改 Makefile）。
+1. `Makefile` 的 `UPROGS` 已注册 `$U/_schedbench`（A 集成），`make build` / `make fs` 会直接编入镜像。
 2. `yieldgame` 需要内核暴露 yield 系统调用。
 3. 权重份额实验依赖 B 组 vruntime / 权重 Nice 实现。
 

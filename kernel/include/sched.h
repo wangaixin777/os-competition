@@ -1,6 +1,8 @@
 #ifndef SCHED_H
 #define SCHED_H
 
+#include "types.h"
+
 struct proc;
 
 /*
@@ -29,6 +31,12 @@ struct sched_ops {
 
     // Optional snapshot of the four ready-queue lengths.
     void (*queue_stat)(int lengths[4]);
+
+    // Optional accounting hook: called with p->lock held when the process
+    // leaves the CPU (p->state is no longer RUNNING), or while it is still
+    // RUNNING right before its nice value changes. elapsed is the number of
+    // r_time() cycles since the previous settlement.
+    void (*account)(struct proc *p, uint64 elapsed);
 };
 
 // 全局当前调度器实例

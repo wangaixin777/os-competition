@@ -420,6 +420,11 @@ found:
   p->priority = 0;       // 默认最高优先级（数值越小越高），与教案一致
   p->timeslice = 0;
   p->nice_value = 0;
+  p->mfq_level = 0;
+  p->mfq_remaining = 0;
+  p->mfq_slept = 0;
+  p->vruntime = 0;
+  p->run_start_time = 0;
     // C组：初始化进程统计数据
   p->stat_create_time = 0;
   p->stat_first_run_time = 0;
@@ -485,6 +490,11 @@ freeproc(struct proc *p)
   p->xstate = 0;
   p->priority = 0;       // 清零，避免进程槽复用时残留
   p->timeslice = 0;
+  p->mfq_level = 0;
+  p->mfq_remaining = 0;
+  p->mfq_slept = 0;
+  p->vruntime = 0;
+  p->run_start_time = 0;
 
     // C组：清理统计数据，防止进程槽复用时残留
   p->stat_create_time = 0;
@@ -892,6 +902,7 @@ scheduler(void)
 
         p->state = RUNNING;
         c->proc = p;
+        p->run_start_time = r_time();
         if(current_scheduler->trace_run)
           current_scheduler->trace_run(p);
         w_satp(MAKE_SATP(p->kpagetable));
@@ -902,6 +913,12 @@ scheduler(void)
         // Process is done running for now.
 
         // 进程切换回来，累计本次 CPU 运行时间
+        if(current_scheduler->account && p->run_start_time != 0){
+          uint64 run_end_rt = r_time();
+          if(run_end_rt >= p->run_start_time)
+            current_scheduler->account(p, run_end_rt - p->run_start_time);
+          p->run_start_time = 0;
+        }
         uint64 run_end = stat_now();
         if(p->stat_initialized &&
    p->stat_dispatches > 0 &&
@@ -1008,6 +1025,14 @@ setnice(int value)
   struct proc *p = myproc();
   acquire(&p->lock);
   if(p->nice_value != value){
+    // 先按 old nice 的权重结算本次已运行时间，再切换权重。
+    if(current_scheduler->account && p->run_start_time != 0){
+      uint64 now = r_time();
+      if(now >= p->run_start_time){
+        current_scheduler->account(p, now - p->run_start_time);
+        p->run_start_time = now;
+      }
+    }
     p->nice_value = value;
     if(current_scheduler->set_nice){
       current_scheduler->set_nice(p);

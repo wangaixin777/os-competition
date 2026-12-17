@@ -84,10 +84,17 @@ struct proc {
   int tmask;                    // trace mask
     // lab3 调度算法字段（CP①②添加）
   int timeslice;                // CP① 时间片（RR 用）
+  int priority;                 // CP② 优先级（priority scheduling 用，数值越小越高）
+  int nice_value;               // 基础 nice 值，由子进程继承；p->lock 保护
+
+  // MFQ 策略字段（sched_mfq.c 内读写；持有 p->lock 时再获取 mfq_lock）
   int mfq_level;                // 当前 MFQ 队列级别
   int mfq_remaining;            // 当前级别剩余的 CPU tick
-  int priority;                 // CP② 优先级（priority scheduling 用，数值越小越高）
-  int nice_value;               // 基础 nice 值，由子进程继承
+  int mfq_slept;                // 阻塞休眠标记，唤醒入队时限制睡眠信用
+  uint64 vruntime;              // 加权虚拟运行时间（定点单位，mfq_lock 保护）
+
+  // 调度机制记录：本次运行段起始 r_time 周期，p->lock 保护
+  uint64 run_start_time;        // 派发时写入，离开 CPU 时由 account 结算
 
 };
 
