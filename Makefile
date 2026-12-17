@@ -48,6 +48,7 @@ OBJS += \
   $K/fat32.o \
   $K/plic.o \
   $K/console.o \
+  $K/sched.o \
   $K/sched_rr.o
 
 ifeq ($(platform), k210)
@@ -143,10 +144,10 @@ $T/kernel: $(OBJS) $(linker) $U/initcode
 
 build: $T/kernel userprogs
 
-# 切换调度模式时强制重新编译 proc.c
+# Rebuild files whose code depends on the scheduler mode or trace option.
 .PHONY: force-scheduler
-$K/proc.o: CFLAGS += $(MFQ_CFLAGS)
-$K/proc.o: force-scheduler
+$K/sched.o $K/sched_mfq.o $K/sysproc.o: force-scheduler
+$K/proc.o $K/sched.o $K/sched_rr.o $K/sched_mfq.o $K/trap.o: $K/include/sched.h
 
 # proc.h 修改后重新编译相关文件
 $(filter-out %entry_qemu.o %entry_k210.o %swtch.o %trampoline.o %kernelvec.o,$(OBJS)): $K/include/proc.h

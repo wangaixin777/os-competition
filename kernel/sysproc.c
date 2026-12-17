@@ -231,12 +231,6 @@ sys_nice(void)
     return -1;
 
 #ifdef SCHED_MFQ
-  // 范围校验：限制在合法优先级区间内，防止队列越界
-  // 约定：nice值范围 [-3, 3]，对应队列层级偏移，可根据实际参数调整
-  if(value < -3 || value > 3)
-    return -1;
-
-  // 调用内核调度层完成优先级修改与队列重入
   return setnice(value);
 #else
   // RR 模式不支持优先级调整，直接返回错误

@@ -26,9 +26,6 @@ struct proc *initproc;
 int nextpid = 1;
 struct spinlock pid_lock;
 
-// ========== 新增：全局当前调度器实例 ==========
-const struct sched_ops *current_scheduler;
-// ==========================================
 
 extern void forkret(void);
 extern void swtch(struct context*, struct context*);
@@ -36,21 +33,7 @@ static void wakeup1(struct proc *chan);
 static void freeproc(struct proc *p);
 
 
-#ifdef SCHED_MFQ
-#define MFQ_LEVELS 4
 
-static const int mfq_quantum[MFQ_LEVELS] = {1, 2, 4, 8};
-
-static void
-mfq_apply_nice(struct proc *p)
-{
-  int value = p->nice_value;
-  int level = (value > 0) + (value > 6) + (value > 13);
-  p->mfq_level = level;
-  p->mfq_remaining = mfq_quantum[level];
-}
-
-#endif
 
 extern char trampoline[]; // trampoline.S
 
@@ -448,9 +431,8 @@ found:
   p->stat_dispatches = 0;
   p->stat_initialized = 0;
 
-#ifdef SCHED_MFQ
-  mfq_apply_nice(p);
-#endif
+  if(current_scheduler->set_nice)
+    current_scheduler->set_nice(p);
 
   // Allocate a trapframe page.
   if((p->trapframe = (struct trapframe *)kalloc()) == NULL){
@@ -678,9 +660,8 @@ fork(void)
 
   np->parent = p;
   np->nice_value = p->nice_value;
-#ifdef SCHED_MFQ
-  mfq_apply_nice(np);
-#endif
+  if(current_scheduler->set_nice)
+    current_scheduler->set_nice(np);
 
   // copy tracing mask from parent.
   np->tmask = p->tmask;
@@ -701,9 +682,8 @@ fork(void)
 
   pid = np->pid;
 
-#ifdef MFQ_TRACE
-  printf("mfq fork pid=%d nice=%d Q%d\n", pid, np->nice_value, np->mfq_level);
-#endif
+  if(current_scheduler->trace_fork)
+    current_scheduler->trace_fork(np);
   make_runnable(np);
 
   release(&np->lock);
@@ -856,21 +836,6 @@ wait(uint64 addr)
   }
 }
 
-// ========== 新增：调度器初始化函数 ==========
-void
-scheduler_init(void)
-{
-#ifdef SCHED_MFQ
-    current_scheduler = &mfq_scheduler;
-    printf("[sched] Using scheduler: Multi-Level Feedback Queue (MFQ)\n");
-#else
-    current_scheduler = &rr_scheduler;
-    printf("[sched] Using scheduler: Round-Robin (RR)\n");
-#endif
-
-    current_scheduler->init();
-}
-// ==========================================
 
 // Per-CPU process scheduler.
 //   - picks one RUNNABLE process via the selected scheduler
@@ -927,10 +892,8 @@ scheduler(void)
 
         p->state = RUNNING;
         c->proc = p;
-#ifdef MFQ_TRACE
-        printf("mfq run pid=%d Q%d remaining=%d\n",
-               p->pid, p->mfq_level, p->mfq_remaining);
-#endif
+        if(current_scheduler->trace_run)
+          current_scheduler->trace_run(p);
         w_satp(MAKE_SATP(p->kpagetable));
         sfence_vma();
         swtch(&c->context, &p->context);
@@ -1017,32 +980,13 @@ yield_current(int from_timer)
 {
   struct proc *p = myproc();
   acquire(&p->lock);
-#ifdef SCHED_MFQ
-  if(from_timer){
-    if(--p->mfq_remaining > 0){
-      release(&p->lock);
-      return;
-    }
-#ifdef MFQ_TRACE
-    int previous_level = p->mfq_level;
-#endif
-    if(p->mfq_level < MFQ_LEVELS - 1)
-      p->mfq_level++;
-    p->mfq_remaining = mfq_quantum[p->mfq_level];
-#ifdef MFQ_TRACE
-    printf("mfq expire pid=%d Q%d->Q%d\n",
-           p->pid, previous_level, p->mfq_level);
-#endif
+  if(!from_timer || current_scheduler->tick(p)){
+    make_runnable(p);
+    sched();
   }
-#else
-  (void)from_timer;
-#endif
-  make_runnable(p);
-  sched();
   release(&p->lock);
 }
 
-// Voluntary yield retains the remaining time slice.
 void
 yield(void)
 {
@@ -1065,11 +1009,11 @@ setnice(int value)
   acquire(&p->lock);
   if(p->nice_value != value){
     p->nice_value = value;
-#ifdef SCHED_MFQ
-    mfq_apply_nice(p);
-    make_runnable(p);
-    sched();
-#endif
+    if(current_scheduler->set_nice){
+      current_scheduler->set_nice(p);
+      make_runnable(p);
+      sched();
+    }
   }
   release(&p->lock);
   return 0;
@@ -1143,18 +1087,8 @@ wakeup_channel(void *chan, int io)
   for(p = proc; p < &proc[NPROC]; p++) {
     acquire(&p->lock);
     if(p->state == SLEEPING && p->chan == chan) {
-#ifdef SCHED_MFQ
-      if(io && p->mfq_level > 0){
-        p->mfq_level--;
-        p->mfq_remaining = mfq_quantum[p->mfq_level];
-#ifdef MFQ_TRACE
-        printf("mfq wake pid=%d Q%d->Q%d\n",
-               p->pid, p->mfq_level + 1, p->mfq_level);
-#endif
-      }
-#else
-      (void)io;
-#endif
+      if(io && current_scheduler->wake_io)
+        current_scheduler->wake_io(p);
       make_runnable(p);
     }
     release(&p->lock);

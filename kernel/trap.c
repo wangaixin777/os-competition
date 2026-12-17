@@ -96,7 +96,7 @@ usertrap(void)
   
     // give up the CPU if this is a timer interrupt.
   if(which_dev == 2)
-    current_scheduler->time_tick();
+    sched_tick();
 
 
   usertrapret();
@@ -179,7 +179,7 @@ kerneltrap() {
   //}
     // give up the CPU if this is a timer interrupt.
   if(which_dev == 2 && myproc() != 0 && myproc()->state == RUNNING) {
-    current_scheduler->time_tick();
+    sched_tick();
   }
 
   // the yield() may have caused some traps to occur,

@@ -52,15 +52,16 @@ rr_enqueue(struct proc *p)
 /*
  * 每次时钟中断主动让出 CPU
  */
-static void
-rr_time_tick(void)
+static int
+rr_tick(struct proc *p)
 {
-    yield();
+    (void)p;
+    return 1;
 }
 
 const struct sched_ops rr_scheduler = {
     .init = rr_init,
     .pick_next = rr_pick_next,
     .enqueue = rr_enqueue,
-    .time_tick = rr_time_tick,
+    .tick = rr_tick,
 };

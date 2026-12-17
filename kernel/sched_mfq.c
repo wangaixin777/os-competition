@@ -9,6 +9,15 @@
 
 static const int mfq_quantum[MFQ_LEVELS] = {1, 2, 4, 8};
 
+static void
+mfq_apply_nice(struct proc *p)
+{
+  int value = p->nice_value;
+  int level = (value > 0) + (value > 6) + (value > 13);
+  p->mfq_level = level;
+  p->mfq_remaining = mfq_quantum[level];
+}
+
 struct mfq_entry {
   struct proc *proc;
   uint64 ready_at;
@@ -109,10 +118,62 @@ mfq_queue_stat(int lengths[4])
   release(&mfq_lock);
 }
 
+static int
+mfq_tick(struct proc *p)
+{
+  if(--p->mfq_remaining > 0)
+    return 0;
+#ifdef MFQ_TRACE
+  int previous_level = p->mfq_level;
+#endif
+  if(p->mfq_level < MFQ_LEVELS - 1)
+    p->mfq_level++;
+  p->mfq_remaining = mfq_quantum[p->mfq_level];
+#ifdef MFQ_TRACE
+  printf("mfq expire pid=%d Q%d->Q%d\n",
+         p->pid, previous_level, p->mfq_level);
+#endif
+  return 1;
+}
+
+static void
+mfq_wake_io(struct proc *p)
+{
+  if(p->mfq_level == 0)
+    return;
+  p->mfq_level--;
+  p->mfq_remaining = mfq_quantum[p->mfq_level];
+#ifdef MFQ_TRACE
+  printf("mfq wake pid=%d Q%d->Q%d\n",
+         p->pid, p->mfq_level + 1, p->mfq_level);
+#endif
+}
+
+#ifdef MFQ_TRACE
+static void
+mfq_trace_fork(struct proc *p)
+{
+  printf("mfq fork pid=%d nice=%d Q%d\n", p->pid, p->nice_value, p->mfq_level);
+}
+
+static void
+mfq_trace_run(struct proc *p)
+{
+  printf("mfq run pid=%d Q%d remaining=%d\n",
+         p->pid, p->mfq_level, p->mfq_remaining);
+}
+#endif
+
 const struct sched_ops mfq_scheduler = {
   .init = mfq_init,
   .pick_next = mfq_pick_next,
   .enqueue = mfq_enqueue,
-  .time_tick = sched_tick,
+  .tick = mfq_tick,
+  .set_nice = mfq_apply_nice,
+  .wake_io = mfq_wake_io,
+#ifdef MFQ_TRACE
+  .trace_fork = mfq_trace_fork,
+  .trace_run = mfq_trace_run,
+#endif
   .queue_stat = mfq_queue_stat,
 };

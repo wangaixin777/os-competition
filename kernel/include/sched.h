@@ -18,8 +18,14 @@ struct sched_ops {
     // 调用方持有进程锁，进程已经转为 RUNNABLE。
     void (*enqueue)(struct proc *p);
 
-    // 每个时钟滴答的处理（时间片递减、调度触发）
-    void (*time_tick)(void);
+    // Called with p->lock held. Return nonzero to requeue the current process.
+    int (*tick)(struct proc *p);
+
+    // Optional hooks called while the process is outside the ready queue.
+    void (*set_nice)(struct proc *p);
+    void (*wake_io)(struct proc *p);
+    void (*trace_fork)(struct proc *p);
+    void (*trace_run)(struct proc *p);
 
     // Optional snapshot of the four ready-queue lengths.
     void (*queue_stat)(int lengths[4]);
@@ -34,5 +40,6 @@ extern const struct sched_ops mfq_scheduler;
 
 // 调度器初始化入口
 void scheduler_init(void);
+void sched_tick(void);
 
 #endif
