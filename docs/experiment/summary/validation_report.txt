@@ -1,0 +1,25 @@
+操作系统调度器正式实验数据校验
+=============================================
+有效测试数量：18/18
+工作进程数据：72条
+
+PASS | RR | 第1轮 | CPU | workers=4
+PASS | RR | 第1轮 | IO | workers=4
+PASS | RR | 第1轮 | MIXED | workers=4
+PASS | MFQ | 第1轮 | CPU | workers=4
+PASS | MFQ | 第1轮 | IO | workers=4
+PASS | MFQ | 第1轮 | MIXED | workers=4
+PASS | RR | 第2轮 | MIXED | workers=4
+PASS | RR | 第2轮 | IO | workers=4
+PASS | RR | 第2轮 | CPU | workers=4
+PASS | RR | 第3轮 | MIXED | workers=4
+PASS | RR | 第3轮 | IO | workers=4
+PASS | RR | 第3轮 | CPU | workers=4
+PASS | MFQ | 第2轮 | MIXED | workers=4
+PASS | MFQ | 第2轮 | IO | workers=4
+PASS | MFQ | 第2轮 | CPU | workers=4
+PASS | MFQ | 第3轮 | MIXED | workers=4
+PASS | MFQ | 第3轮 | IO | workers=4
+PASS | MFQ | 第3轮 | CPU | workers=4
+
+最终结果：全部18项实验数据通过结构校验
