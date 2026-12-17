@@ -49,13 +49,15 @@
 
 ### 2.5 接口规范
 
-调度器统一实现 5 个标准接口，与 RR 模式完全对齐：
+P0 冻结后的调度接口以 `docs/design/06-调度接口冻结说明.md` 为准，MFQ 挂载的钩子为：
 
-- `init`：调度器初始化
-- `enqueue`：进程入队
-- `dequeue`：进程出队
-- `pick_next`：选择下一个运行进程
-- `time_tick`：时钟滴答处理
+- `init`：调度器初始化（`mfq_init`）
+- `pick_next`：选下一个运行进程，包含 Aging 与出队（`mfq_pick_next`）
+- `enqueue`：进程入队（`mfq_enqueue`）
+- `tick`：时钟滴答时间片记账与耗尽降级（`mfq_tick`）
+- `set_nice`：Nice 映射到初始队列与时间片（`mfq_apply_nice`）
+- `wake_io`：I/O 阻塞唤醒晋升（`mfq_wake_io`）
+- `queue_stat`：四级就绪队列长度快照（`mfq_queue_stat`）
 
 ## 3. 冻结约定
 
