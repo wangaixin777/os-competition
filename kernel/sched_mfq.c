@@ -52,15 +52,6 @@ mfq_push(int level, struct mfq_entry entry)
   q->count++;
 }
 
-static struct mfq_entry
-mfq_pop(struct mfq_queue *q)
-{
-  struct mfq_entry entry = q->entries[q->head];
-  q->head = (q->head + 1) % NPROC;
-  q->count--;
-  return entry;
-}
-
 // Remove one entry while preserving the relative order of the rest.
 static void
 mfq_remove_at(struct mfq_queue *q, int index)
@@ -187,22 +178,50 @@ mfq_apply_nice(struct proc *p)
   release(&mfq_lock);
 }
 
+static int
+mfq_has_lower_vruntime(struct proc *p, int level)
+{
+  struct mfq_queue *q = &mfq_queues[level];
+
+  for(int i = 0; i < q->count; i++){
+    struct proc *other = q->entries[(q->head + i) % NPROC].proc;
+    if(other != p && other->vruntime < p->vruntime)
+      return 1;
+  }
+  for(int i = 0; i < NPROC; i++){
+    struct proc *other = mfq_running[i];
+    if(other && other != p && other->mfq_level == level &&
+       other->vruntime < p->vruntime)
+      return 1;
+  }
+  return 0;
+}
+
 static void
 mfq_age(uint64 now)
 {
   // 队列内按入队时间排列，队首最早。按级别下标从 1 到 3（优先级由高到低）
   // 遍历：被晋升的进程进入已经检查过的更高级别，因此同一轮只晋升一次。
+  // 仅晋升该级中 vruntime 最小且等待超时的进程：若同级已有更小 vruntime
+  // 的进程，则当前进程只是在按权重等待，不应通过 Aging 破坏权重份额。
   for(int level = 1; level < MFQ_LEVELS; level++){
     struct mfq_queue *q = &mfq_queues[level];
-    while(q->count > 0){
-      uint64 waited = now - q->entries[q->head].ready_at;
-      if(waited < (uint64)MFQ_AGING_TICKS * INTERVAL)
-        break;
-      struct proc *p = mfq_pop(q).proc;
+    int i = 0;
+    while(i < q->count){
+      struct mfq_entry *e = &q->entries[(q->head + i) % NPROC];
+      struct proc *p = e->proc;
+      uint64 waited = now - e->ready_at;
+      if(waited < (uint64)MFQ_AGING_TICKS * INTERVAL ||
+         mfq_has_lower_vruntime(p, level)){
+        i++;
+        continue;
+      }
+      mfq_remove_at(q, i);
       p->mfq_level = level - 1;
       p->mfq_remaining = mfq_quantum[p->mfq_level];
-      // 跨级晋升后定位到目标级基准，避免携带旧级信用。
-      p->vruntime = mfq_vbase[p->mfq_level];
+      // 跨级晋升只提升到目标级基准，不抹掉已累计的高 vruntime 惩罚。
+      if(p->vruntime < mfq_vbase[p->mfq_level])
+        p->vruntime = mfq_vbase[p->mfq_level];
       mfq_push(p->mfq_level, (struct mfq_entry){p, now});
 #ifdef MFQ_TRACE
       printf("mfq aging pid=%d Q%d->Q%d waited=%d\n",
@@ -295,8 +314,9 @@ mfq_tick(struct proc *p)
     p->mfq_level++;
   p->mfq_remaining = mfq_quantum[p->mfq_level];
   if(p->mfq_level != previous_level){
-    // 跨级降级后定位到目标级基准。
-    p->vruntime = mfq_vbase[p->mfq_level];
+    // 跨级降级只补到目标级基准，保留本级运行累计的 vruntime 惩罚。
+    if(p->vruntime < mfq_vbase[p->mfq_level])
+      p->vruntime = mfq_vbase[p->mfq_level];
     mfq_refresh_base(previous_level);
     mfq_refresh_base(p->mfq_level);
   }
@@ -322,7 +342,8 @@ mfq_wake_io(struct proc *p)
   new_level = old_level - 1;
   p->mfq_level = new_level;
   p->mfq_remaining = mfq_quantum[new_level];
-  p->vruntime = mfq_vbase[new_level];
+  if(p->vruntime < mfq_vbase[new_level])
+    p->vruntime = mfq_vbase[new_level];
   mfq_refresh_base(old_level);
   mfq_refresh_base(new_level);
   release(&mfq_lock);
