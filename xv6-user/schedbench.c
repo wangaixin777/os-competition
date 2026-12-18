@@ -232,9 +232,8 @@ run_fair(int workers, int ticks, int nice_val)
   return failed;
 }
 
-// 权重份额：两个不同 nice 的进程同时 burn，测量 CPU 份额比。
-// 注意：当前内核 nice 只映射到 MFQ 队列层级（Q0~Q3），尚未实现 vruntime 权重，
-// 因此本场景记录的是「优先级份额」，真正的按权重(1.25^-nice)份额待 B 组实现。
+// 权重份额：两个不同 nice 的进程竞争 CPU。
+// CSTAT 覆盖进程全程，包含初始队列、暖机与结束阶段。
 static int
 run_weight(int nice_lo, int nice_hi, int ticks)
 {
@@ -306,7 +305,7 @@ usage(void)
   printf("  io <workers> <rounds>              IO 阻塞\n");
   printf("  mixed [long] [short]               1 长 + 3 短（默认 160/24）\n");
   printf("  fair <workers> <ticks> [nice]      同权公平性（默认 nice=0）\n");
-  printf("  weight <nice_lo> <nice_hi> <ticks> 权重/优先级份额（2 进程）\n");
+  printf("  weight <nice_lo> <nice_hi> <ticks> MFQ 权重份额（2 进程）\n");
   printf("  stat                               导出调度统计表\n");
   printf("  stress <workers> <ticks>           压力测试（预留，等价 cpu 大批量）\n");
   printf("  yieldgame                          （预留）主动让出，待接口支持\n");

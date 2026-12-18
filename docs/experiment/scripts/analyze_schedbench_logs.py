@@ -138,6 +138,23 @@ def parse_log(path, expect_cpus, errors, workers_rows, run_rows):
             vals = [r[key] for r in matched]
             return round(statistics.mean(vals), 2) if vals else ""
 
+        weight_ratio = ""
+        weight_theory = ""
+        if scenario == "weight":
+            by_role = {r["role"]: r for r in matched}
+            lo = by_role.get("nice_lo")
+            hi = by_role.get("nice_hi")
+            if len(matched) != 2 or lo is None or hi is None:
+                errors.append(f"{path.name}：{run_id} 缺少权重份额所需的两个角色")
+            elif not (-20 <= lo["nice"] <= 19 and -20 <= hi["nice"] <= 19):
+                errors.append(f"{path.name}：{run_id} Nice 值越界")
+            else:
+                lo_weight = round(1024 * 1.25 ** (-lo["nice"]))
+                hi_weight = round(1024 * 1.25 ** (-hi["nice"]))
+                weight_theory = round(lo_weight / hi_weight, 4)
+                if hi["cpu"] > 0:
+                    weight_ratio = round(lo["cpu"] / hi["cpu"], 4)
+
         run_rows.append({
             "scheduler": scheduler,
             "file": path.name,
@@ -151,6 +168,8 @@ def parse_log(path, expect_cpus, errors, workers_rows, run_rows):
             "mean_turnaround": avg("turnaround"),
             "mean_cpu": avg("cpu"),
             "mean_dispatches": avg("dispatches"),
+            "weight_cpu_ratio": weight_ratio,
+            "weight_theoretical_ratio": weight_theory,
         })
 
         if len(matched) != len(workers):
@@ -234,6 +253,7 @@ def main():
         "scheduler", "file", "run", "scenario", "workers",
         "expected_workers", "elapsed_ticks", "mean_wait", "mean_response",
         "mean_turnaround", "mean_cpu", "mean_dispatches",
+        "weight_cpu_ratio", "weight_theoretical_ratio",
     ])
 
     report = [
