@@ -23,6 +23,7 @@ import re
 import statistics
 from pathlib import Path
 from collections import defaultdict
+from schedbench_metrics import METRIC_FIELDS, summarize_metrics
 
 # 日志标记正则
 RE_SCHED = re.compile(r"\[sched\] Using scheduler:\s*(.*)")
@@ -79,6 +80,7 @@ def parse_log(path, expect_cpus, errors, workers_rows, run_rows):
         seq = run_counter[scenario]
         run_id = f"{scenario}#{seq}"
 
+        run_error_start = len(errors)
         # 结果行
         result = current.get("result")
         if result is None:
@@ -90,6 +92,27 @@ def parse_log(path, expect_cpus, errors, workers_rows, run_rows):
 
         if status != "PASS":
             errors.append(f"{path.name}：{run_id} 状态为 {status}（未通过）")
+
+        # 从START参数确定预期工作进程数量
+        try:
+            expected_workers = (
+                4 if scenario == "mixed" else
+                2 if scenario == "weight" else
+                int(params["workers"])
+            )
+        except (KeyError, ValueError):
+            expected_workers = 0
+
+        if expected_workers <= 0:
+            errors.append(f"{path.name}：{run_id} 工作进程参数无效")
+
+        if len(workers) != expected_workers:
+            errors.append(
+                f"{path.name}：{run_id} WORKER数量 "
+                f"{len(workers)}/{expected_workers}")
+
+        if result.group(1) != scenario:
+            errors.append(f"{path.name}：{run_id} START/RESULT场景不一致")
 
         # 工作进程 CSTAT 匹配
         seen_pid = set()
@@ -126,13 +149,6 @@ def parse_log(path, expect_cpus, errors, workers_rows, run_rows):
 
         for r in matched:
             r["cpu_share"] = round(r["cpu"] / total_cpu, 4) if total_cpu else ""
-            workers_rows.append({
-                "scheduler": scheduler,
-                "file": path.name,
-                "run": run_id,
-                "scenario": scenario,
-                **r,
-            })
 
         def avg(key):
             vals = [r[key] for r in matched]
@@ -155,13 +171,32 @@ def parse_log(path, expect_cpus, errors, workers_rows, run_rows):
                 if hi["cpu"] > 0:
                     weight_ratio = round(lo["cpu"] / hi["cpu"], 4)
 
+        if len(matched) != expected_workers:
+            errors.append(f"{path.name}：{run_id} CSTAT数量不完整")
+
+        if any(not -20 <= r["nice"] <= 19 for r in matched):
+            errors.append(f"{path.name}：{run_id} Nice值越界")
+
+        if len(errors) != run_error_start:
+            current = None
+            return
+
+        for r in matched:
+            workers_rows.append({
+                "scheduler": scheduler,
+                "file": path.name,
+                "run": run_id,
+                "scenario": scenario,
+                **r,
+            })
+
         run_rows.append({
             "scheduler": scheduler,
             "file": path.name,
             "run": run_id,
             "scenario": scenario,
             "workers": len(matched),
-            "expected_workers": len(workers),
+            "expected_workers": expected_workers,
             "elapsed_ticks": elapsed,
             "mean_wait": avg("wait"),
             "mean_response": avg("response"),
@@ -170,11 +205,9 @@ def parse_log(path, expect_cpus, errors, workers_rows, run_rows):
             "mean_dispatches": avg("dispatches"),
             "weight_cpu_ratio": weight_ratio,
             "weight_theoretical_ratio": weight_theory,
+            **summarize_metrics(matched, scenario, elapsed),
         })
 
-        if len(matched) != len(workers):
-            errors.append(
-                f"{path.name}：{run_id} 工作进程 {len(matched)}/{len(workers)} 有完整统计")
 
         current = None
 
@@ -254,6 +287,7 @@ def main():
         "expected_workers", "elapsed_ticks", "mean_wait", "mean_response",
         "mean_turnaround", "mean_cpu", "mean_dispatches",
         "weight_cpu_ratio", "weight_theoretical_ratio",
+        *METRIC_FIELDS,
     ])
 
     report = [
@@ -278,7 +312,8 @@ def main():
     for e in errors:
         print("ERROR:", e)
     print(f"输出目录：{args.out_dir}")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
