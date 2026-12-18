@@ -1,0 +1,3 @@
+﻿scheduler,file,run,scenario,workers,expected_workers,elapsed_ticks,mean_wait,mean_response,mean_turnaround,mean_cpu,mean_dispatches,weight_cpu_ratio,weight_theoretical_ratio,p95_response,throughput_workers_per_tick,jain_cpu,jain_weight_normalized,weight_lo_share,weight_hi_share,weight_lo_theory_share,weight_hi_theory_share,weight_lo_error_pp,weight_hi_error_pp,weight_ratio_error_pct
+Multi-Level Feedback Queue (MFQ),A-权重Nice-运行-mfq.txt,weight#1,weight,2,2,303,150,0.5,301.5,151.5,23,7.6571,9.3091,1,0.006601,0.628407,0.990609,0.884488,0.115512,0.902998,0.097002,-1.850979,1.850979,-17.745536
+Multi-Level Feedback Queue (MFQ),A-权重Nice-运行-mfq.txt,fair#1,fair,4,4,103,76.5,1.5,102.25,25.75,6.25,,,3,0.038835,0.986333,0.986333,,,,,,,

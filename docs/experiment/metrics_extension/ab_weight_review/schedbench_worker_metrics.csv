@@ -1,0 +1,7 @@
+﻿scheduler,file,run,scenario,role,nice,pid,name,wait,response,turnaround,cpu,cpu_share,dispatches
+Multi-Level Feedback Queue (MFQ),A-权重Nice-运行-mfq.txt,weight#1,weight,nice_lo,0,25,schedbench,32,0,300,268,0.8845,36
+Multi-Level Feedback Queue (MFQ),A-权重Nice-运行-mfq.txt,weight#1,weight,nice_hi,10,26,schedbench,268,1,303,35,0.1155,10
+Multi-Level Feedback Queue (MFQ),A-权重Nice-运行-mfq.txt,fair#1,fair,worker,0,28,schedbench,72,0,103,31,0.301,7
+Multi-Level Feedback Queue (MFQ),A-权重Nice-运行-mfq.txt,fair#1,fair,worker,0,29,schedbench,77,1,101,24,0.233,6
+Multi-Level Feedback Queue (MFQ),A-权重Nice-运行-mfq.txt,fair#1,fair,worker,0,30,schedbench,78,2,102,24,0.233,6
+Multi-Level Feedback Queue (MFQ),A-权重Nice-运行-mfq.txt,fair#1,fair,worker,0,31,schedbench,79,3,103,24,0.233,6
