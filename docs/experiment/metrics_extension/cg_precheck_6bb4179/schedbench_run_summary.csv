@@ -1,0 +1,4 @@
+﻿scheduler,file,run,scenario,workers,expected_workers,elapsed_ticks,mean_wait,mean_response,mean_turnaround,mean_cpu,mean_dispatches,weight_cpu_ratio,weight_theoretical_ratio,p95_response,throughput_workers_per_tick,jain_cpu,jain_weight_normalized,weight_lo_share,weight_hi_share,weight_lo_theory_share,weight_hi_theory_share,weight_lo_error_pp,weight_hi_error_pp,weight_ratio_error_pct
+Multi-Level Feedback Queue (MFQ),01_cpu_2_100.txt,cpu#1,cpu,2,2,101,50,0.5,100.5,50.5,9,,,1,0.019802,0.997555,,,,,,,,
+Multi-Level Feedback Queue (MFQ),02_fair_4_100_0.txt,fair#1,fair,4,4,103,76.75,1.5,102.5,25.75,6.25,,,3,0.038835,0.9856,0.9856,,,,,,,
+Multi-Level Feedback Queue (MFQ),03_weight_0_10_100.txt,weight#1,weight,2,2,103,50,0.5,101.5,51.5,9.5,5.8667,9.3091,1,0.019417,0.665642,0.951063,0.854369,0.145631,0.902998,0.097002,-4.86293,4.86293,-36.979167

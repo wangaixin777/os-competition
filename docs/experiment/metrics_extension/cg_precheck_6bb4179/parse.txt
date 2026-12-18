@@ -1,0 +1,28 @@
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/result_20261218_053441_088626/raw/01_cpu_2_100.txt --out-dir /mnt/cgshare/result_20261218_053441_088626/individual/01_cpu_2_100 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/result_20261218_053441_088626/individual/01_cpu_2_100
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/result_20261218_053441_088626/raw/02_fair_4_100_0.txt --out-dir /mnt/cgshare/result_20261218_053441_088626/individual/02_fair_4_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/result_20261218_053441_088626/individual/02_fair_4_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/result_20261218_053441_088626/raw/03_weight_0_10_100.txt --out-dir /mnt/cgshare/result_20261218_053441_088626/individual/03_weight_0_10_100 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/result_20261218_053441_088626/individual/03_weight_0_10_100
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/result_20261218_053441_088626/raw/01_cpu_2_100.txt /mnt/cgshare/result_20261218_053441_088626/raw/02_fair_4_100_0.txt /mnt/cgshare/result_20261218_053441_088626/raw/03_weight_0_10_100.txt --out-dir /mnt/cgshare/result_20261218_053441_088626/validated --cpus 1
+日志文件数：3
+有效 run 数：3
+工作进程记录：8 条
+问题数：0
+输出目录：/mnt/cgshare/result_20261218_053441_088626/validated
