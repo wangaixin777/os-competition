@@ -44,6 +44,20 @@ stat_now(void)
 {
   return ticks;
 }
+
+// Settle the current CPU interval under p->lock. The policy uses state
+// to distinguish a mid-run nice change from a departure from the CPU.
+static void
+account_current_run(struct proc *p)
+{
+  if(!current_scheduler->account || p->run_start_time == 0)
+    return;
+
+  uint64 now = r_time();
+  current_scheduler->account(p, now - p->run_start_time);
+  p->run_start_time = p->state == RUNNING ? now : 0;
+}
+
 // Caller holds p->lock and is publishing a new RUNNABLE transition.
 static void
 make_runnable(struct proc *p)
@@ -60,6 +74,7 @@ make_runnable(struct proc *p)
   p->stat_ready_since = now;
 
   p->state = RUNNABLE;
+  account_current_run(p);
   current_scheduler->enqueue(p);
 }
 
@@ -913,12 +928,6 @@ scheduler(void)
         // Process is done running for now.
 
         // 进程切换回来，累计本次 CPU 运行时间
-        if(current_scheduler->account && p->run_start_time != 0){
-          uint64 run_end_rt = r_time();
-          if(run_end_rt >= p->run_start_time)
-            current_scheduler->account(p, run_end_rt - p->run_start_time);
-          p->run_start_time = 0;
-        }
         uint64 run_end = stat_now();
         if(p->stat_initialized &&
    p->stat_dispatches > 0 &&
@@ -987,6 +996,7 @@ sched(void)
   if(intr_get())
     panic("sched interruptible");
 
+  account_current_run(p);
   intena = mycpu()->intena;
   swtch(&p->context, &mycpu()->context);
   mycpu()->intena = intena;
@@ -1026,13 +1036,7 @@ setnice(int value)
   acquire(&p->lock);
   if(p->nice_value != value){
     // 先按 old nice 的权重结算本次已运行时间，再切换权重。
-    if(current_scheduler->account && p->run_start_time != 0){
-      uint64 now = r_time();
-      if(now >= p->run_start_time){
-        current_scheduler->account(p, now - p->run_start_time);
-        p->run_start_time = now;
-      }
-    }
+    account_current_run(p);
     p->nice_value = value;
     if(current_scheduler->set_nice){
       current_scheduler->set_nice(p);
