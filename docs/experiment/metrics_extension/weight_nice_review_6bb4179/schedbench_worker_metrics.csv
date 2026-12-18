@@ -1,0 +1,13 @@
+﻿scheduler,file,run,scenario,role,nice,pid,name,wait,response,turnaround,cpu,cpu_share,dispatches
+Multi-Level Feedback Queue (MFQ),01_weight_0_10_300.txt,weight#1,weight,nice_lo,0,4,schedbench,32,0,300,268,0.8845,36
+Multi-Level Feedback Queue (MFQ),01_weight_0_10_300.txt,weight#1,weight,nice_hi,10,5,schedbench,268,1,303,35,0.1155,10
+Multi-Level Feedback Queue (MFQ),02_weight_0_10_300.txt,weight#1,weight,nice_lo,0,4,schedbench,32,0,300,268,0.8845,36
+Multi-Level Feedback Queue (MFQ),02_weight_0_10_300.txt,weight#1,weight,nice_hi,10,5,schedbench,268,1,303,35,0.1155,10
+Multi-Level Feedback Queue (MFQ),03_weight_0_10_300.txt,weight#1,weight,nice_lo,0,4,schedbench,32,0,300,268,0.8845,36
+Multi-Level Feedback Queue (MFQ),03_weight_0_10_300.txt,weight#1,weight,nice_hi,10,5,schedbench,268,1,303,35,0.1155,10
+Multi-Level Feedback Queue (MFQ),04_weight_0_10_1000.txt,weight#1,weight,nice_lo,0,4,schedbench,100,0,1000,900,0.8973,115
+Multi-Level Feedback Queue (MFQ),04_weight_0_10_1000.txt,weight#1,weight,nice_hi,10,5,schedbench,900,1,1003,103,0.1027,27
+Multi-Level Feedback Queue (MFQ),05_weight_0_10_1000.txt,weight#1,weight,nice_lo,0,4,schedbench,100,0,1000,900,0.8973,115
+Multi-Level Feedback Queue (MFQ),05_weight_0_10_1000.txt,weight#1,weight,nice_hi,10,5,schedbench,900,1,1003,103,0.1027,27
+Multi-Level Feedback Queue (MFQ),06_weight_0_10_1000.txt,weight#1,weight,nice_lo,0,4,schedbench,100,0,1000,900,0.8973,115
+Multi-Level Feedback Queue (MFQ),06_weight_0_10_1000.txt,weight#1,weight,nice_hi,10,5,schedbench,900,1,1003,103,0.1027,27

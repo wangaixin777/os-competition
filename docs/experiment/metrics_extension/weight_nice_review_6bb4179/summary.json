@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "case": "weight 0 10 300",
+      "state": "VALIDATED",
+      "wall_seconds": 59.56,
+      "log": "01_weight_0_10_300.txt"
+    },
+    {
+      "case": "weight 0 10 300",
+      "state": "VALIDATED",
+      "wall_seconds": 59.56,
+      "log": "02_weight_0_10_300.txt"
+    },
+    {
+      "case": "weight 0 10 300",
+      "state": "VALIDATED",
+      "wall_seconds": 59.56,
+      "log": "03_weight_0_10_300.txt"
+    },
+    {
+      "case": "weight 0 10 1000",
+      "state": "VALIDATED",
+      "wall_seconds": 196.31,
+      "log": "04_weight_0_10_1000.txt"
+    },
+    {
+      "case": "weight 0 10 1000",
+      "state": "VALIDATED",
+      "wall_seconds": 196.32,
+      "log": "05_weight_0_10_1000.txt"
+    },
+    {
+      "case": "weight 0 10 1000",
+      "state": "VALIDATED",
+      "wall_seconds": 196.34,
+      "log": "06_weight_0_10_1000.txt"
+    }
+  ],
+  "state": "PASS",
+  "manifest": {
+    "schema": 1,
+    "base_commit": "6bb4179a531bec7a2a3892acbaf5e134c1c2c123",
+    "branch": "dev-mfq-scheduler",
+    "scheduler": "mfq",
+    "cpus": 1,
+    "mfq_trace": 0,
+    "cases": [
+      "weight 0 10 300",
+      "weight 0 10 300",
+      "weight 0 10 300",
+      "weight 0 10 1000",
+      "weight 0 10 1000",
+      "weight 0 10 1000"
+    ],
+    "timeout": 600,
+    "overlay": [],
+    "sha256": {
+      "source.tar": "03149f4639b464fc0c7b988898ae61dd6121b71b7a65975cf78a01dd2bac96c1",
+      "__main__.py": "c9b4961af4e89a22df62928367073396e159fb4c56c6b9ee2877fa2400035617"
+    }
+  }
+}
