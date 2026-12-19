@@ -309,6 +309,8 @@ mfq_pick_next(void)
   struct proc *p = 0;
 
   acquire(&mfq_lock);
+  // Validate entries before selection or Aging can remove them.
+  mfq_check_locked();
   mfq_age(r_time());
   for(int level = 0; level < MFQ_LEVELS; level++){
     struct mfq_queue *q = &mfq_queues[level];
