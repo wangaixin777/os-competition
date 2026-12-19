@@ -9,6 +9,8 @@ scheduler ?= mfq
 
 # MFQ 调试日志：0 关闭，1 开启
 mfq_trace ?= 0
+# MFQ 队列不变量自检：0 关闭，1 开启
+mfq_check ?= 0
 
 K=kernel
 U=xv6-user
@@ -107,6 +109,10 @@ CFLAGS += -DSCHED_MFQ
 # MFQ 调试日志
 ifeq ($(mfq_trace),1)
 CFLAGS += -DMFQ_TRACE
+endif
+
+ifeq ($(mfq_check),1)
+CFLAGS += -DMFQ_CHECK
 endif
 
 else ifeq ($(scheduler),rr)

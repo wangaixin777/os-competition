@@ -79,9 +79,14 @@ static void
 mfq_running_remove(struct proc *p)
 {
   for(int i = 0; i < NPROC; i++){
-    if(mfq_running[i] == p)
+    if(mfq_running[i] == p){
       mfq_running[i] = 0;
+      return;
+    }
   }
+#ifdef MFQ_CHECK
+  panic("mfq check: missing reservation");
+#endif
 }
 
 static uint64
@@ -109,6 +114,56 @@ mfq_slice_budget(int level)
 {
   return (uint64)mfq_quantum[level] * INTERVAL;
 }
+
+#ifdef MFQ_CHECK
+extern struct proc proc[NPROC];
+
+static int
+mfq_proc_slot(struct proc *p)
+{
+  uintptr_t addr = (uintptr_t)p;
+  uintptr_t base = (uintptr_t)proc;
+  if(addr < base || addr - base >= sizeof(proc) ||
+     (addr - base) % sizeof(*p) != 0)
+    panic("mfq check: invalid proc");
+  return (addr - base) / sizeof(*p);
+}
+
+// Under mfq_lock, a queued process stays RUNNABLE until it is reserved.
+// Reservations can include state transitions under p->lock on another CPU.
+static void
+mfq_check_locked(void)
+{
+  uchar seen[NPROC] = {0};
+
+  for(int level = 0; level < MFQ_LEVELS; level++){
+    struct mfq_queue *q = &mfq_queues[level];
+    if(q->head < 0 || q->head >= NPROC || q->count < 0 || q->count > NPROC)
+      panic("mfq check: queue bounds");
+    uint64 previous = 0;
+    for(int i = 0; i < q->count; i++){
+      struct mfq_entry *e = &q->entries[(q->head + i) % NPROC];
+      struct proc *p = e->proc;
+      if(seen[mfq_proc_slot(p)]++)
+        panic("mfq check: duplicate");
+      if(p->state != RUNNABLE || p->mfq_level != level || p->mfq_slept)
+        panic("mfq check: queued proc");
+      if(p->mfq_budget == 0 || p->mfq_budget > mfq_slice_budget(level))
+        panic("mfq check: budget");
+      if(e->ready_at < previous)
+        panic("mfq check: queue order");
+      previous = e->ready_at;
+    }
+  }
+  for(int i = 0; i < NPROC; i++){
+    struct proc *p = mfq_running[i];
+    if(p && seen[mfq_proc_slot(p)]++)
+      panic("mfq check: duplicate reservation");
+  }
+}
+#else
+#define mfq_check_locked() ((void)0)
+#endif
 
 static int
 mfq_level_for_nice(int value)
@@ -151,6 +206,9 @@ mfq_init(void)
   initlock(&mfq_lock, "mfq");
   memset(mfq_queues, 0, sizeof(mfq_queues));
   memset(mfq_running, 0, sizeof(mfq_running));
+#ifdef MFQ_CHECK
+  printf("[sched] MFQ queue checks enabled\n");
+#endif
   for(int i = 0; i < MFQ_LEVELS; i++)
     mfq_vbase[i] = 0;
 }
@@ -193,8 +251,8 @@ mfq_has_lower_vruntime(struct proc *p, int level)
 static void
 mfq_age(uint64 now)
 {
-  // 队列内按入队时间排列，队首最早。按级别下标从 1 到 3（优先级由高到低）
-  // 遍历：被晋升的进程进入已经检查过的更高级别，因此同一轮只晋升一次。
+  // 同级虽按入队时间排列，但仍需逐个检查等待时间和 vruntime。
+  // 按级别下标从 1 到 3（优先级由高到低）遍历：被晋升的进程进入已经检查过的更高级别，因此同一轮只晋升一次。
   // 仅晋升该级中 vruntime 最小且等待超时的进程：若同级已有更小 vruntime
   // 的进程，则当前进程只是在按权重等待，不应通过 Aging 破坏权重份额。
   for(int level = 1; level < MFQ_LEVELS; level++){
@@ -212,7 +270,7 @@ mfq_age(uint64 now)
       mfq_remove_at(q, i);
       p->mfq_level = level - 1;
       p->mfq_budget = mfq_slice_budget(p->mfq_level);
-      // 跨级晋升保留完整 vruntime：已在同级等待期间按权重累积，重置会破坏份额。
+      // 保留此前运行累积的 vruntime，让晋升后的进程继续按权重竞争。
       mfq_push(p->mfq_level, (struct mfq_entry){p, now});
 #ifdef MFQ_TRACE
       printf("mfq aging pid=%d Q%d->Q%d waited=%d\n",
@@ -238,6 +296,7 @@ mfq_enqueue(struct proc *p)
       p->vruntime = floor;
   }
   mfq_push(p->mfq_level, (struct mfq_entry){p, r_time()});
+  mfq_check_locked();
   mfq_refresh_base(p->mfq_level);
   release(&mfq_lock);
 }
@@ -271,6 +330,7 @@ mfq_pick_next(void)
     mfq_refresh_base(level);
     break;
   }
+  mfq_check_locked();
   release(&mfq_lock);
   return p;
 }
@@ -355,8 +415,10 @@ static void
 mfq_account(struct proc *p, uint64 elapsed)
 {
   acquire(&mfq_lock);
-  if(p->state != RUNNING)
+  if(p->state != RUNNING){
     mfq_running_remove(p);
+    mfq_check_locked();
+  }
   if(elapsed > 0)
     p->vruntime += mfq_vr_add(elapsed, mfq_weight_of(p));
   if(p->state == SLEEPING)
