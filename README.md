@@ -6,21 +6,20 @@
 | --- | --- |
 | GitLab 项目名 | `OS2026-MFQ-VR` |
 | 项目名称 | MFQ-VR：基于 vruntime 的加权多级反馈队列调度器 |
-| 选题方向 | 操作系统原理赛道 / 进程管理与调度（Lab3 模块实验设计） |
+| 选题方向 | 2026“101”计划操作系统基础训练营 Lab3 / 进程管理与调度 |
 | 完整题目名称 | 基于 vruntime 的加权多级反馈队列调度器——面向 xv6-riscv 的机制与策略分离调度实验 |
 | 高校名称 | 上海电力大学 |
 | 队伍 ID | T2026102569912738 |
 | 队伍名 | 我与发际线作对 |
-| 仓库地址 | 待填写（比赛平台 GitLab HTTPS 仓库地址，提交时只填地址本身） |
+| 仓库地址 | https://gitlab.eduxiji.net/T2026102569912738/project3331746-420429.git |
 
-**题目内容**：在 xv6-riscv 原生 Lab3 调度实验基础上，构建机制与策略分离的可插拔调度框架，提供 RR 基线调度与四级 MFQ（多级反馈队列）两套策略；在 MFQ 中实现时间片降级、Aging 晋升、I/O 唤醒晋升、基于虚拟运行时间 `vruntime` 的权重 Nice、主动 `yield()` 防让出操控与队列/预约表不变量自检，并配套 `mfqtest`、`schedbench`、`statcollect` 与自动化日志解析工具完成功能、性能和可靠性验证。
+**题目内容**：本实验源自 2026“101”计划操作系统基础训练营 Lab3 实验。在 xv6-riscv 原生 Lab3 调度实验基础上，构建机制与策略分离的可插拔调度框架，提供 RR 基线调度与四级 MFQ（多级反馈队列）两套策略；在 MFQ 中实现时间片降级、Aging 晋升、I/O 唤醒晋升、基于虚拟运行时间 `vruntime` 的权重 Nice、主动 `yield()` 防让出操控与队列/预约表不变量自检，并配套 `mfqtest`、`schedbench`、`statcollect` 与自动化日志解析工具完成功能、性能和可靠性验证。
 
 基于 xv6-riscv 的调度模块实验与比赛工程：保留并扩展原生 Lab3 的机制与策略分离思路，在同一套内核机制上提供 RR 与 MFQ 两套可切换调度策略，并在 MFQ 中实现四级反馈队列、Aging 晋升、I/O 唤醒晋升、基于虚拟运行时间 `vruntime` 的权重 Nice、主动让出防操控、可选队列不变量自检，以及进程级 / 队列级调度统计导出。
 
-## 文档导航与实验指导书
+## 文档导航
 
-- **实验指导书**：[Lab3 调度模块实验指导书.docx](docs/release/Lab3%20调度模块实验指导书.docx)（本赛题实验原理、实现指导、测试方法与预期输出）
-- **原课程实验指导书**：[lab3-实验指导书-v2.md](lab3-实验指导书-v2.md)
+- **赛题实验指导书**：[Lab3 调度模块实验指导书.docx](docs/release/Lab3%20调度模块实验指导书.docx)（本赛题实验原理、实现指导、测试方法与预期输出）
 - **设计文档总览**：[docs/design/](docs/design/)（接口、MFQ 参数、权重 `vruntime`、PCB/锁顺序与 `leave` 钩子）
 - **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)
 - **复现与环境**：[实验复现操作指南](docs/release/实验复现操作指南.md)、[实验环境与构建配置说明](docs/release/实验环境与构建配置说明.md)
@@ -216,7 +215,7 @@ make run CPUS=1 scheduler=rr
 
 ## 参考文档
 
-- **课程与实验**：[原 Lab3 实验指导书](lab3-实验指导书-v2.md)、[Lab3 调度模块实验指导书](docs/release/Lab3%20调度模块实验指导书.docx)
+- **训练营与实验**：2026“101”计划操作系统基础训练营 Lab3 实验、[Lab3 调度模块实验指导书](docs/release/Lab3%20调度模块实验指导书.docx)
 - **xv6-riscv**：[MIT xv6-riscv 源码仓库](https://github.com/mit-pdos/xv6-riscv)、[MIT 6.1810 课程与 xv6 教材页面](https://pdos.csail.mit.edu/6.1810/)
 - **RISC-V**：[RISC-V 指令集规范](https://riscv.org/technical/specifications/)
 - **Linux 调度资料**：[CFS 调度器设计文档](https://docs.kernel.org/scheduler/sched-design-CFS.html)、[EEVDF 调度器文档](https://docs.kernel.org/scheduler/sched-eevdf.html)
