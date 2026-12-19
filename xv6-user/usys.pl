@@ -47,4 +47,5 @@ entry("set_priority");
 entry("nice");
 entry("yield");
 entry("sched_stat");
+entry("yield");
 entry("halt");

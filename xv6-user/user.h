@@ -39,6 +39,7 @@ int set_priority(int p);
 int nice(int value);
 int yield(void);
 int sched_stat(char *buf, int maxlen);
+int yield(void);
 
 // ulib.c
 int stat(const char*, struct stat*);

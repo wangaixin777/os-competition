@@ -77,6 +77,13 @@ sys_getpid(void)
 }
 
 uint64
+sys_yield(void)
+{
+  yield();
+  return 0;
+}
+
+uint64
 sys_fork(void)
 {
   return fork();
