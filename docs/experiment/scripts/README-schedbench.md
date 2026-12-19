@@ -5,7 +5,7 @@
 
 ## 1. 测试程序 `xv6-user/schedbench.c`
 
-一个统一入口覆盖五类场景，复用 loadtest/mfqtest 的 fork+pipe 同步模式与内核 CSTAT 统计接口。
+一个统一入口覆盖多类场景，复用 loadtest/mfqtest 的 fork+pipe 同步模式与内核 CSTAT 统计接口。
 
 | 场景 | 命令 | 说明 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 | 权重份额 | `schedbench weight <nice_lo> <nice_hi> <ticks>` | 2 进程不同 nice，测份额比 |
 | 统计导出 | `schedbench stat` | 复用 `sched_stat`，等价 statcollect 核心 |
 | 压力（预留） | `schedbench stress <workers> <ticks>` | 等价 CPU 密集大批量 |
-| 主动让出（预留） | `schedbench yieldgame` | 返回 BLOCKED，待内核暴露 yield 接口 |
+| 主动让出 | `schedbench yieldgame [ticks]` | 两个同权进程竞争，一个频繁 `yield()`，另一个持续计算，默认 100 ticks |
 
 输出格式（自描述，供解析）：
 
@@ -64,17 +64,16 @@ run_qemu.sh <logfile> <cpus> <boot_delay> <max_cmd_wait> <marker> <cmd>
 run_qemu.sh /tmp/rr_cpu.txt 1 12 900 "SBENCH RESULT" "schedbench cpu 4 500"
 ```
 
-## 4. 扩展预留（待 A/B 接口支持）
+## 4. 主动让出与权重份额验证
 
-- `yieldgame`：主动让出场景，需要内核侧暴露 `yield` 系统调用（或时钟让出接口）。
+- 用 `make run scheduler=mfq mfq_check=1 CPUS=1` 启动已更新文件系统镜像的测试副本。启动日志应有 `[sched] MFQ queue checks enabled`。在 xv6 运行 `schedbench yieldgame 300`，按 `SBENCH WORKER` 的 `yielder` 和 `cpu` 角色匹配 `CSTAT cpu`，比较两者份额。`PASS` 表示工作进程正常结束，公平性需根据两条 `CSTAT` 单独判定。可再用 `CPUS=2` 和 `mfqtest wake`、`mfqtest aging` 覆盖并发及晋升路径。
 - 权重份额的 vruntime 语义：A 已把按权重（`1024×1.25^-nice`）的 `vruntime` 结算集成到 `sched_mfq.c`；
   `weight` 场景现可直接用于验证权重份额（两个持续运行的进程进入同级队列后资源分配应接近权重比）。
 
 ## 5. 对 A/B 的接口需求（不擅自修改 A/B 代码）
 
 1. `Makefile` 的 `UPROGS` 已注册 `$U/_schedbench`（A 集成），`make build` / `make fs` 会直接编入镜像。
-2. `yieldgame` 需要内核暴露 yield 系统调用。
-3. 权重份额实验依赖 B 组 vruntime / 权重 Nice 实现。
+2. 权重份额实验依赖 B 组 vruntime / 权重 Nice 实现。
 
 
 ## 6. 基线采集结果

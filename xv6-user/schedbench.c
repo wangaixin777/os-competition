@@ -5,7 +5,7 @@
 //   2. 复用 loadtest / mfqtest 的 fork+pipe 同步模式与内核 CSTAT 统计接口；
 //   3. 每轮输出可解析的 SBENCH 标记（START / WORKER / RESULT），
 //      记录工作进程 PID、测试参数、运行窗口、完成情况；
-//   4. 为后续 yieldgame（主动让出）与 stress（压力测试）预留扩展位。
+//   4. 支持 yieldgame（主动让出），为 stress（压力测试）预留扩展位。
 //
 // 统计口径：本程序不自行计算调度指标，全部依赖内核在进程退出时输出的
 //   CSTAT pid=<pid> name=<name> wait=.. response=.. turnaround=.. cpu=.. dispatches=..
@@ -18,15 +18,24 @@
 // 基础工具
 // ---------------------------------------------------------------------------
 
-static void
-cpu_burn(int ticks)
+static int
+burn_with_yield(int ticks, int voluntary)
 {
   int start = uptime();
   volatile uint64 work = 0;
   while (uptime() - start < ticks) {
     for (int i = 0; i < 10000; i++)
       work += i;
+    if (voluntary && yield() != 0)
+      return 1;
   }
+  return 0;
+}
+
+static void
+cpu_burn(int ticks)
+{
+  burn_with_yield(ticks, 0);
 }
 
 // 记录一个工作进程的元信息（供日志解析）
@@ -188,16 +197,17 @@ run_mixed(int long_dur, int short_dur)
 
 // 同权公平：workers 个相同 nice 的进程同时开跑 burn，测量 CPU 份额是否均匀
 static int
-run_fair(int workers, int ticks, int nice_val)
+run_fair(int workers, int ticks, int nice_val, int yieldgame)
 {
+  const char *scenario = yieldgame ? "yieldgame" : "fair";
   int gate[2];
   int started = 0, failed = 0;
   int begin = uptime();
 
   if (pipe(gate) < 0) return 1;
 
-  printf("SBENCH START scenario=fair workers=%d ticks=%d nice=%d window=%d\n",
-         workers, ticks, nice_val, begin);
+  printf("SBENCH START scenario=%s workers=%d ticks=%d nice=%d window=%d\n",
+         scenario, workers, ticks, nice_val, begin);
 
   for (int i = 0; i < workers; i++) {
     int pid = fork();
@@ -207,12 +217,11 @@ run_fair(int workers, int ticks, int nice_val)
       char token;
       if (read(gate[0], &token, 1) != 1) exit(1);
       close(gate[0]);
-      if (nice(nice_val) != 0) exit(2);   // 设置同权 nice
-      cpu_burn(ticks);
-      exit(0);
+      if (nice(nice_val) != 0) exit(2);
+      exit(burn_with_yield(ticks, yieldgame && i == 0));
     }
     started++;
-    sbench_worker(pid, "worker", nice_val);
+    sbench_worker(pid, yieldgame ? (i == 0 ? "yielder" : "cpu") : "worker", nice_val);
   }
 
   close(gate[0]);
@@ -227,8 +236,8 @@ run_fair(int workers, int ticks, int nice_val)
     if (wait(&status) < 0 || status != 0) failed = 1;
   }
 
-  printf("SBENCH RESULT scenario=fair workers=%d status=%s elapsed_ticks=%d\n",
-         started, failed ? "FAIL" : "PASS", uptime() - begin);
+  printf("SBENCH RESULT scenario=%s workers=%d status=%s elapsed_ticks=%d\n",
+         scenario, started, failed ? "FAIL" : "PASS", uptime() - begin);
   return failed;
 }
 
@@ -308,7 +317,7 @@ usage(void)
   printf("  weight <nice_lo> <nice_hi> <ticks> MFQ 权重份额（2 进程）\n");
   printf("  stat                               导出调度统计表\n");
   printf("  stress <workers> <ticks>           压力测试（预留，等价 cpu 大批量）\n");
-  printf("  yieldgame                          （预留）主动让出，待接口支持\n");
+  printf("  yieldgame [ticks]                   同权对比主动让出与 CPU 密集（默认 100）\n");
 }
 
 int
@@ -337,7 +346,7 @@ main(int argc, char **argv)
   if (strcmp(sc, "fair") == 0) {
     if (argc < 4) { usage(); exit(1); }
     int n = argc >= 5 ? atoi(argv[4]) : 0;
-    exit(run_fair(atoi(argv[2]), atoi(argv[3]), n));
+    exit(run_fair(atoi(argv[2]), atoi(argv[3]), n, 0));
   }
 
   if (strcmp(sc, "weight") == 0) {
@@ -355,11 +364,9 @@ main(int argc, char **argv)
   }
 
   if (strcmp(sc, "yieldgame") == 0) {
-    // 预留：主动让出场景。需要内核侧暴露 yield 系统调用或时钟让出接口，
-    // 待 A/B 组提供接口支持后再实现具体博弈负载。
-    printf("SBENCH START scenario=yieldgame window=%d\n", uptime());
-    printf("SBENCH RESULT scenario=yieldgame status=BLOCKED reason=needs-yield-syscall\n");
-    exit(1);
+    int ticks = argc >= 3 ? atoi(argv[2]) : 100;
+    if (ticks <= 0) { usage(); exit(1); }
+    exit(run_fair(2, ticks, 0, 1));
   }
 
   usage();
