@@ -20,7 +20,7 @@
 | 阻塞路径是否受影响 | PASS。`SCHED_LEAVE_BLOCK` 在 `mfq_leave` 中不记账，`sleep()` 仍由 `sched() → mfq_account` 标记 `mfq_slept` |
 | 唤醒晋升路径 | PASS。`mfq_wake_io` 增加 `!p->mfq_slept` 保护，只对真实已标记阻塞的进程降级晋升 |
 | `mfq_running` 预约表 | PASS。`mfq_running_remove` 未找到条目时仅在 `MFQ_CHECK` 下 panic；正常运行路径 `picker` 添加、离开 CPU 时移除，单次匹配 |
-| 队列不变量 | PASS（需 VM 开 `mfq_check=1` 实测）。检查队列边界、pid 不重复、状态/级别/预算、入队时间和 running 预约表不重叠 |
+| 队列不变量 | PASS（第 6 节 `CPUS=1/2` 实测无 `mfq check` panic）。检查队列边界、pid 不重复、状态/级别/预算、入队时间和 running 预约表不重叠 |
 | `mfq_check_locked` 的只读假设 | 有条件成立。它在仅持 `mfq_lock` 时读取队内 `p->state`，依赖“排队进程直到被预约前不会离开 RUNNABLE”的约定；现有入队/唤醒/退出路径满足，需要在 `CPUS=2` 压力下验证 |
 | `sys_yield` 系统调用 | PASS。号码 32 已注册，MFQ/RR 均可用，`sys_yield` 返回 0，用户态声明与 `usys.pl` 桩一致 |
 
@@ -29,7 +29,7 @@
 1. **短 `sleep()` 仍可获得睡眠信用**：`mfq_account` 在 `p->state == SLEEPING` 时无条件置 `mfq_slept = 1`，`mfq_enqueue` 据此给予信用。当前“防让出操控”只约束显式 `yield()`；如果评审或 `yieldgame` 扩展用例包含 `sleep(1)` 反复唤醒，需要 B 进一步区分真实阻塞（如仅 `wake_io` 或超过阈值的阻塞才给信用）。
 2. **`yieldgame` 的 PASS 只代表进程正常结束**：README 已注明公平性需比较 `yielder` 与 `cpu` 两个 `SBENCH WORKER` 对应的 `CSTAT cpu`；验收时必须按两条 CSTAT 计算份额，不能只看 `status=PASS`。
 3. **`mfq_check_locked` 的调试开销**：默认 `mfq_check=0` 时不编译；开启时每次入队/结算/调度都遍历 4 级队列与 50 个进程，仅用于验证，不用于性能数据采集。
-4. **需要实测的关键项**：`CPUS=2` 下的 `mfq_check=1` 压力运行、`yieldgame` 份额是否回到公平区间、`mfqtest wake/aging/share` 是否回归。
+4. **实测验证（已完成）**：`CPUS=1/2` 下 `mfq_check=1` 无 panic，`yieldgame` 份额回到公平区间，`mfqtest wake/aging/share` 回归通过，详见第 6 节。
 
 ## 4. 编译验证
 
