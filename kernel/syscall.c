@@ -121,6 +121,7 @@ extern uint64 sys_set_priority(void);
 extern uint64 sys_nice(void);
 extern uint64 sys_halt(void);
 extern uint64 sys_sched_stat(void);
+extern uint64 sys_yield(void);
 
 static uint64 (*syscalls[])(void) = {
   [SYS_fork]        sys_fork,
@@ -154,6 +155,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_halt]         sys_halt,
   [SYS_nice]         sys_nice,
   [SYS_sched_stat]   sys_sched_stat,
+  [SYS_yield]        sys_yield,
 };
 
 static char *sysnames[] = {
@@ -185,6 +187,7 @@ static char *sysnames[] = {
   [SYS_rename]      "rename",
   [SYS_nice]        "nice",
   [SYS_sched_stat]  "sched_stat",
+  [SYS_yield]       "yield",
 };
 
 void

@@ -1008,6 +1008,8 @@ yield_current(int from_timer)
   struct proc *p = myproc();
   acquire(&p->lock);
   if(!from_timer || current_scheduler->tick(p)){
+    if(!from_timer && current_scheduler->leave)
+      current_scheduler->leave(p, SCHED_LEAVE_YIELD);
     make_runnable(p);
     sched();
   }
@@ -1093,6 +1095,8 @@ sleep(void *chan, struct spinlock *lk)
   // Go to sleep.
   p->chan = chan;
   p->state = SLEEPING;
+  if(current_scheduler->leave)
+    current_scheduler->leave(p, SCHED_LEAVE_BLOCK);
 
   sched();
 

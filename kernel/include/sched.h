@@ -10,6 +10,11 @@ struct proc;
  * 所有调度算法（RR / MFQ）都实现这套函数，上层统一调用
  * 对应实验指导书「机制与策略分离」：上层机制不变，下层策略可替换
  */
+enum sched_leave_reason {
+  SCHED_LEAVE_YIELD = 1,  // 主动 yield()，未阻塞，仍携带剩余时间片
+  SCHED_LEAVE_BLOCK = 2   // 阻塞 sleep()，进程状态将保持 SLEEPING 直到被唤醒
+};
+
 struct sched_ops {
     // 初始化调度器（系统启动时调用一次）
     void (*init)(void);
@@ -28,6 +33,16 @@ struct sched_ops {
     void (*wake_io)(struct proc *p);
     void (*trace_fork)(struct proc *p);
     void (*trace_run)(struct proc *p);
+
+    // Optional distinction hook for anti-yield accounting. Called with
+    // p->lock held exactly once before the process leaves the CPU:
+    //   SCHED_LEAVE_YIELD: voluntary yield(), p->state == RUNNING and
+    //     run_start_time still valid; policy may charge/degrade on yield.
+    //   SCHED_LEAVE_BLOCK: blocking sleep(), p->state == SLEEPING and
+    //     run_start_time still valid; policy may mark a real block.
+    // Must not block, sleep, allocate, or release p->lock. Lock order is
+    // p->lock -> policy lock.
+    void (*leave)(struct proc *p, int reason);
 
     // Optional snapshot of the four ready-queue lengths.
     void (*queue_stat)(int lengths[4]);

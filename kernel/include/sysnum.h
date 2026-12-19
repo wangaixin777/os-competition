@@ -35,5 +35,6 @@
 #define SYS_halt          29
 #define SYS_nice          30
 #define SYS_sched_stat    31
+#define SYS_yield         32
 
 #endif

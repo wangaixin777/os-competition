@@ -46,4 +46,5 @@ entry("set_timeslice");
 entry("set_priority");
 entry("nice");
 entry("sched_stat");
+entry("yield");
 entry("halt");
