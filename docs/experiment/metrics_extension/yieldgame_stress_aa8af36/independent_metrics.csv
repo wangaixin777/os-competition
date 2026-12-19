@@ -1,0 +1,12 @@
+﻿suite,case,file,configured_harts,initialized_harts,mfq_check,workers,elapsed_ticks,cpu_ticks_total,cpu_ticks_min,cpu_ticks_max,yielder_ticks,cpu_worker_ticks,yielder_share,yielder_dispatches,cpu_worker_dispatches,jain_cpu,status
+01_performance_cpus1,yieldgame 100,01_yieldgame_100.txt,1,0,0,2,100,84,34,50,34,50,0.4047619,75161,8,0.96498906,PASS
+01_performance_cpus1,yieldgame 300,02_yieldgame_300.txt,1,0,0,2,300,265,117,148,117,148,0.44150943,230977,19,0.98650015,PASS
+01_performance_cpus1,yieldgame 300,03_yieldgame_300.txt,1,0,0,2,300,264,117,147,117,147,0.44318182,232829,19,0.9872514,PASS
+01_performance_cpus1,yieldgame 300,04_yieldgame_300.txt,1,0,0,2,300,271,124,147,124,147,0.45756458,232426,19,0.99284845,PASS
+01_performance_cpus1,fair 2 300 0,05_fair_2_300_0.txt,1,0,0,2,302,302,149,153,,,,,,0.9998246,PASS
+02_correctness_cpus1,yieldgame 300,01_yieldgame_300.txt,1,0,1,2,300,253,109,144,109,144,0.43083004,227570,19,0.98122145,PASS
+02_correctness_cpus1,fair 44 100 0,02_fair_44_100_0.txt,1,0,1,44,144,144,2,6,,,,,,0.91331924,PASS
+02_correctness_cpus1,fair 47 150 0,03_fair_47_150_0.txt,1,0,1,47,197,197,3,8,,,,,,0.92882273,PASS
+03_correctness_cpus2,yieldgame 300,01_yieldgame_300.txt,2,0,1,2,300,265,121,144,121,144,0.45660377,225341,18,0.99252339,PASS
+03_correctness_cpus2,fair 44 100 0,02_fair_44_100_0.txt,2,0,1,44,144,144,2,6,,,,,,0.89937543,PASS
+03_correctness_cpus2,fair 47 150 0,03_fair_47_150_0.txt,2,0,1,47,197,197,3,8,,,,,,0.93938954,PASS
