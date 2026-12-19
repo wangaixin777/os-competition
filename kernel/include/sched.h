@@ -28,9 +28,6 @@ struct sched_ops {
     // Called with p->lock held. Return nonzero to requeue the current process.
     int (*tick)(struct proc *p);
 
-    // Optional accounting before a voluntary yield, with p->lock held.
-    void (*yield)(struct proc *p);
-
     // Optional hooks called while the process is outside the ready queue.
     void (*set_nice)(struct proc *p);
     void (*wake_io)(struct proc *p);

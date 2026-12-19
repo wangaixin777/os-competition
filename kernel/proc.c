@@ -1007,8 +1007,6 @@ yield_current(int from_timer)
 {
   struct proc *p = myproc();
   acquire(&p->lock);
-  if(!from_timer && current_scheduler->yield)
-    current_scheduler->yield(p);
   if(!from_timer || current_scheduler->tick(p)){
     if(!from_timer && current_scheduler->leave)
       current_scheduler->leave(p, SCHED_LEAVE_YIELD);

@@ -383,9 +383,10 @@ mfq_charge_slice(struct proc *p)
 }
 
 static void
-mfq_yield(struct proc *p)
+mfq_leave(struct proc *p, int reason)
 {
-  mfq_charge_slice(p);
+  if(reason == SCHED_LEAVE_YIELD)
+    mfq_charge_slice(p);
 }
 
 static void
@@ -449,7 +450,7 @@ const struct sched_ops mfq_scheduler = {
   .pick_next = mfq_pick_next,
   .enqueue = mfq_enqueue,
   .tick = mfq_charge_slice,
-  .yield = mfq_yield,
+  .leave = mfq_leave,
   .set_nice = mfq_apply_nice,
   .wake_io = mfq_wake_io,
 #ifdef MFQ_TRACE
