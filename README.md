@@ -215,7 +215,7 @@ make run CPUS=1 scheduler=rr
 
 ## 参考文档
 
-- **训练营与实验**：2026“101”计划操作系统基础训练营 Lab3 实验、[Lab3 调度模块实验指导书](docs/release/Lab3%20调度模块实验指导书.docx)
+- **训练营与实验**：[2026“101”计划操作系统基础训练营 Lab3 实验（`main-baseline` 分支，含原实验代码与指导书）](https://gitlab.eduxiji.net/T2026102569912738/project3331746-420429/-/tree/main-baseline)、[Lab3 调度模块实验指导书](docs/release/Lab3%20调度模块实验指导书.docx)
 - **xv6-riscv**：[MIT xv6-riscv 源码仓库](https://github.com/mit-pdos/xv6-riscv)、[MIT 6.1810 课程与 xv6 教材页面](https://pdos.csail.mit.edu/6.1810/)
 - **RISC-V**：[RISC-V 指令集规范](https://riscv.org/technical/specifications/)
 - **Linux 调度资料**：[CFS 调度器设计文档](https://docs.kernel.org/scheduler/sched-design-CFS.html)、[EEVDF 调度器文档](https://docs.kernel.org/scheduler/sched-eevdf.html)
