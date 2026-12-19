@@ -12,6 +12,7 @@
 | 队伍 ID | T2026102569912738 |
 | 队伍名 | 我与发际线作对 |
 | 仓库地址 | https://gitlab.eduxiji.net/T2026102569912738/project3331746-420429.git |
+| 冻结版本 | v1.1（源码提交 `5fe96b9`，见 [v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)） |
 
 **题目内容**：本实验源自 2026“101”计划操作系统基础训练营 Lab3 实验。在 xv6-riscv 原生 Lab3 调度实验基础上，构建机制与策略分离的可插拔调度框架，提供 RR 基线调度与四级 MFQ（多级反馈队列）两套策略；在 MFQ 中实现时间片降级、Aging 晋升、I/O 唤醒晋升、基于虚拟运行时间 `vruntime` 的权重 Nice、主动 `yield()` 防让出操控与队列/预约表不变量自检，并配套 `mfqtest`、`schedbench`、`statcollect` 与自动化日志解析工具完成功能、性能和可靠性验证。
 
@@ -20,10 +21,11 @@
 ## 文档导航
 
 - **赛题实验指导书**：[Lab3 调度模块实验指导书.docx](docs/release/Lab3%20调度模块实验指导书.docx)（本赛题实验原理、实现指导、测试方法与预期输出）
+- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)
 - **设计文档总览**：[docs/design/](docs/design/)（接口、MFQ 参数、权重 `vruntime`、PCB/锁顺序与 `leave` 钩子）
-- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)
+- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)
 - **复现与环境**：[实验复现操作指南](docs/release/实验复现操作指南.md)、[实验环境与构建配置说明](docs/release/实验环境与构建配置说明.md)
-- **回归与复核记录**：[A-防让出操控复核](docs/test/A-防让出操控复核.md)、[A-权重Nice-回归记录](docs/test/A-权重Nice-回归记录.md)
+- **回归与复核记录**：[A-防让出操控复核](docs/test/A-防让出操控复核.md)、[A-权重Nice-回归记录](docs/test/A-权重Nice-回归记录.md)、[B-权重Nice-份额复核](docs/test/B-权重Nice-份额复核.md)
 
 ## 项目简介
 
@@ -213,6 +215,26 @@ make run CPUS=1 scheduler=rr
 - 防让出操控/队列不变量复核：`docs/test/A-防让出操控复核.md`（含 `CPUS=1/2` 日志）
 - 历史正式实验数据与报告：`docs/experiment/`、`docs/release/`
 
+## 开发日志
+
+按里程碑整理（不含具体日期，提交号对应线上 Git 历史；完整列表见 [Git 提交记录汇总](docs/release/Git提交记录汇总.md)）：
+
+| 阶段 | 代表提交 | 完成内容 |
+| --- | --- | --- |
+| 基线梳理 | `a40a2c0`、`0d47e5c`、`08511d4` | 原生 Lab3 基线代码入库，梳理 RR 调度流程并记录 MFQ 初始参数 |
+| MFQ 基础能力 | `0c98296`、`04b003d`、`08bc635` | 四级 FIFO、时间片降级、阻塞唤醒晋升、Aging、Nice 映射与专项用例 |
+| 调度抽象层 | `a057f54`、`9a4b62b`、`bb75a20` | `sched_ops` 统一接口，RR/MFQ 编译期切换，机制与策略分离 |
+| 统计与基准 | `e51d535`、`62fa65f`、`cab600e`、`7ef7dba` | `sched_stat`、`statcollect`、`schedbench` 与日志解析/指标脚本 |
+| v1.0 冻结 | `eb73361`、`1600a05` | v1.0-stable 冻结，正式三轮实验、数据归档与复现指南 |
+| 权重 Nice 与 `vruntime` | `e408007`、`23dedff`、`6c973db`、`49da056` | 权重 Nice、跨级保留 `vruntime`、同级最小 `vruntime` 与睡眠信用限制 |
+| 防让出操控与自检 | `21a9b1c`、`c5b0ef3`、`33b87c9`、`16eda4a`、`3d3a13f` | `leave` 钩子区分 `yield`/阻塞，主动让出预算累计，`MFQ_CHECK` 队列不变量自检，`SYS_yield` |
+| 交付与专项验证 | `a4a5767`、`d47514c`、`b64200f`、`41df683`、`5fe96b9` | 赛题实验指导书、防让出操控/压力专项复核、双工程交付说明与 v1.1 冻结材料 |
+
+## 作品演示视频
+
+- 视频链接：待上传（录制并发布后在此更新）
+- 录制内容：双模式启动、MFQ 降级/晋升、权重 Nice 份额、防让出操控与队列自检
+
 ## 参考文档
 
 - **训练营与实验**：[2026“101”计划操作系统基础训练营 Lab3 实验（`main-baseline` 分支，含原实验代码与指导书）](https://gitlab.eduxiji.net/T2026102569912738/project3331746-420429/-/tree/main-baseline)、[Lab3 调度模块实验指导书](docs/release/Lab3%20调度模块实验指导书.docx)
@@ -225,4 +247,5 @@ make run CPUS=1 scheduler=rr
 
 - 防让出操控目前只覆盖显式 `yield()`；短时间 `sleep()` 仍会在 `mfq_account` 中标记 `mfq_slept` 并按阻塞唤醒给予信用，后续可作为扩展改进项。
 - `mfq_check=1` 只用于正确性验证，会带来额外遍历开销，性能数据采集应保持 `mfq_check=0`。
+- `CPUS=2` 回归目前确认双核配置启动、用例通过与自检无异常；原始日志中未记录 hart 1 `init done`，真实双核并发证据仍需补充核查，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)。
 - `set_timeslice` / `set_priority` 仍为原 Lab3 教学占位接口。

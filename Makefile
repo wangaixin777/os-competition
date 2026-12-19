@@ -298,7 +298,8 @@ fs: $(UPROGS)
 		mkfs.vfat -F 32 fs.img; fi
 	@sudo mount fs.img $(dst)
 	@if [ ! -d "$(dst)/bin" ]; then sudo mkdir $(dst)/bin; fi
-	@sudo cp README $(dst)/README
+	@sudo cp README.md $(dst)/README
+	@sudo cp README.md $(dst)/README.md
 	@for file in $$( ls $U/_* ); do \
 		sudo cp $$file $(dst)/$${file#$U/_};\
 		sudo cp $$file $(dst)/bin/$${file#$U/_}; done
@@ -312,7 +313,8 @@ sdcard: userprogs
 		sudo cp $$file $(dst)/bin/$${file#$U/_}; done
 	@sudo cp $U/_init $(dst)/init
 	@sudo cp $U/_sh $(dst)/sh
-	@sudo cp README $(dst)/README
+	@sudo cp README.md $(dst)/README
+	@sudo cp README.md $(dst)/README.md
 
 # ================= 清理 =================
 
