@@ -223,6 +223,13 @@ sys_halt(void){sbi_shutdown();return 0;}
 
 
 uint64
+sys_yield(void)
+{
+  yield();
+  return 0;
+}
+
+uint64
 sys_nice(void)
 {
   int value;

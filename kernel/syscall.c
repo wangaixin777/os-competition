@@ -119,6 +119,7 @@ extern uint64 sys_rename(void);
 extern uint64 sys_set_timeslice(void);
 extern uint64 sys_set_priority(void);
 extern uint64 sys_nice(void);
+extern uint64 sys_yield(void);
 extern uint64 sys_halt(void);
 extern uint64 sys_sched_stat(void);
 
@@ -153,6 +154,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_set_priority]  sys_set_priority,
   [SYS_halt]         sys_halt,
   [SYS_nice]         sys_nice,
+  [SYS_yield]        sys_yield,
   [SYS_sched_stat]   sys_sched_stat,
 };
 
@@ -184,6 +186,7 @@ static char *sysnames[] = {
   [SYS_sysinfo]     "sysinfo",
   [SYS_rename]      "rename",
   [SYS_nice]        "nice",
+  [SYS_yield]       "yield",
   [SYS_sched_stat]  "sched_stat",
 };
 
@@ -197,7 +200,7 @@ syscall(void)
   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
     p->trapframe->a0 = syscalls[num]();
         // trace
-    if ((p->tmask & (1 << num)) != 0) {
+    if (num < 8 * sizeof(p->tmask) && ((uint)p->tmask & (1U << num)) != 0) {
       printf("pid %d: %s -> %d\n", p->pid, sysnames[num], p->trapframe->a0);
     }
   } else {

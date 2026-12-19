@@ -436,7 +436,7 @@ found:
   p->timeslice = 0;
   p->nice_value = 0;
   p->mfq_level = 0;
-  p->mfq_remaining = 0;
+  p->mfq_budget = 0;
   p->mfq_slept = 0;
   p->vruntime = 0;
   p->run_start_time = 0;
@@ -506,7 +506,7 @@ freeproc(struct proc *p)
   p->priority = 0;       // 清零，避免进程槽复用时残留
   p->timeslice = 0;
   p->mfq_level = 0;
-  p->mfq_remaining = 0;
+  p->mfq_budget = 0;
   p->mfq_slept = 0;
   p->vruntime = 0;
   p->run_start_time = 0;
@@ -1007,6 +1007,8 @@ yield_current(int from_timer)
 {
   struct proc *p = myproc();
   acquire(&p->lock);
+  if(!from_timer && current_scheduler->yield)
+    current_scheduler->yield(p);
   if(!from_timer || current_scheduler->tick(p)){
     make_runnable(p);
     sched();

@@ -104,11 +104,10 @@ mfq_vr_add(uint64 elapsed, uint64 weight)
   return (elapsed * 1024ULL * MFQ_VR_FIXED) / weight;
 }
 
-// Virtual time granted by one timeslice at standard weight (nice 0).
 static uint64
-mfq_slice_credit(int level)
+mfq_slice_budget(int level)
 {
-  return (uint64)mfq_quantum[level] * (uint64)INTERVAL * MFQ_VR_FIXED;
+  return (uint64)mfq_quantum[level] * INTERVAL;
 }
 
 static int
@@ -164,7 +163,7 @@ mfq_apply_nice(struct proc *p)
   acquire(&mfq_lock);
   int is_new = (p->state == UNUSED);
   p->mfq_level = new_level;
-  p->mfq_remaining = mfq_quantum[new_level];
+  p->mfq_budget = mfq_slice_budget(new_level);
   if(is_new){
     p->vruntime = mfq_vbase[new_level];
     p->mfq_slept = 0;
@@ -212,7 +211,7 @@ mfq_age(uint64 now)
       }
       mfq_remove_at(q, i);
       p->mfq_level = level - 1;
-      p->mfq_remaining = mfq_quantum[p->mfq_level];
+      p->mfq_budget = mfq_slice_budget(p->mfq_level);
       // 跨级晋升保留完整 vruntime：已在同级等待期间按权重累积，重置会破坏份额。
       mfq_push(p->mfq_level, (struct mfq_entry){p, now});
 #ifdef MFQ_TRACE
@@ -232,7 +231,7 @@ mfq_enqueue(struct proc *p)
   if(p->mfq_slept){
     // 真实阻塞唤醒：允许落后目标级基准最多一个标准权重时间片。
     p->mfq_slept = 0;
-    uint64 credit = mfq_slice_credit(p->mfq_level);
+    uint64 credit = mfq_slice_budget(p->mfq_level) * MFQ_VR_FIXED;
     uint64 base = mfq_vbase[p->mfq_level];
     uint64 floor = base > credit ? base - credit : 0;
     if(p->vruntime < floor)
@@ -286,25 +285,28 @@ mfq_queue_stat(int lengths[4])
 }
 
 static int
-mfq_tick(struct proc *p)
+mfq_charge_slice(struct proc *p)
 {
   uint64 now = r_time();
-  int previous_level;
+  uint64 elapsed = 0;
 
   acquire(&mfq_lock);
   if(p->run_start_time != 0 && now > p->run_start_time){
-    p->vruntime += mfq_vr_add(now - p->run_start_time, mfq_weight_of(p));
+    elapsed = now - p->run_start_time;
+    p->vruntime += mfq_vr_add(elapsed, mfq_weight_of(p));
     p->run_start_time = now;
     mfq_refresh_base(p->mfq_level);
   }
-  previous_level = p->mfq_level;
-  if(--p->mfq_remaining > 0){
+  int previous_level = p->mfq_level;
+  // Keep the unused budget across voluntary yields, including sub-tick runs.
+  if(elapsed < p->mfq_budget){
+    p->mfq_budget -= elapsed;
     release(&mfq_lock);
     return 0;
   }
   if(p->mfq_level < MFQ_LEVELS - 1)
     p->mfq_level++;
-  p->mfq_remaining = mfq_quantum[p->mfq_level];
+  p->mfq_budget = mfq_slice_budget(p->mfq_level);
   if(p->mfq_level != previous_level){
     // 跨级降级保留完整 vruntime：本级运行累计的权重惩罚必须参与同级比较。
     mfq_refresh_base(previous_level);
@@ -319,19 +321,25 @@ mfq_tick(struct proc *p)
 }
 
 static void
+mfq_yield(struct proc *p)
+{
+  mfq_charge_slice(p);
+}
+
+static void
 mfq_wake_io(struct proc *p)
 {
   int old_level, new_level;
 
   acquire(&mfq_lock);
   old_level = p->mfq_level;
-  if(old_level == 0){
+  if(!p->mfq_slept || old_level == 0){
     release(&mfq_lock);
     return;
   }
   new_level = old_level - 1;
   p->mfq_level = new_level;
-  p->mfq_remaining = mfq_quantum[new_level];
+  p->mfq_budget = mfq_slice_budget(new_level);
   mfq_refresh_base(old_level);
   mfq_refresh_base(new_level);
   release(&mfq_lock);
@@ -368,7 +376,7 @@ static void
 mfq_trace_run(struct proc *p)
 {
   printf("mfq run pid=%d Q%d remaining=%d\n",
-         p->pid, p->mfq_level, p->mfq_remaining);
+         p->pid, p->mfq_level, (int)((p->mfq_budget + INTERVAL - 1) / INTERVAL));
 }
 #endif
 
@@ -376,7 +384,8 @@ const struct sched_ops mfq_scheduler = {
   .init = mfq_init,
   .pick_next = mfq_pick_next,
   .enqueue = mfq_enqueue,
-  .tick = mfq_tick,
+  .tick = mfq_charge_slice,
+  .yield = mfq_yield,
   .set_nice = mfq_apply_nice,
   .wake_io = mfq_wake_io,
 #ifdef MFQ_TRACE

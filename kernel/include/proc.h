@@ -89,7 +89,7 @@ struct proc {
 
   // MFQ 策略字段（sched_mfq.c 内读写；持有 p->lock 时再获取 mfq_lock）
   int mfq_level;                // 当前 MFQ 队列级别
-  int mfq_remaining;            // 当前级别剩余的 CPU tick
+  uint64 mfq_budget;            // 当前级别剩余的 CPU 时钟周期
   int mfq_slept;                // 阻塞休眠标记，唤醒入队时限制睡眠信用
   uint64 vruntime;              // 加权虚拟运行时间（定点单位，mfq_lock 保护）
 
