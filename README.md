@@ -1,6 +1,30 @@
-# xv6-riscv 调度算法实验：RR / MFQ / 权重 Nice
+# OS2026-MFQ-VR：基于 vruntime 的加权多级反馈队列调度器
+
+## 项目基本信息
+
+| 项目 | 内容 |
+| --- | --- |
+| GitLab 项目名 | `OS2026-MFQ-VR` |
+| 项目名称 | MFQ-VR：基于 vruntime 的加权多级反馈队列调度器 |
+| 选题方向 | 操作系统原理赛道 / 进程管理与调度（Lab3 模块实验设计） |
+| 完整题目名称 | 基于 vruntime 的加权多级反馈队列调度器——面向 xv6-riscv 的机制与策略分离调度实验 |
+| 高校名称 | 上海电力大学 |
+| 队伍 ID | T2026102569912738 |
+| 队伍名 | 我与发际线作对 |
+| 仓库地址 | 待填写（比赛平台 GitLab HTTPS 仓库地址，提交时只填地址本身） |
+
+**题目内容**：在 xv6-riscv 原生 Lab3 调度实验基础上，构建机制与策略分离的可插拔调度框架，提供 RR 基线调度与四级 MFQ（多级反馈队列）两套策略；在 MFQ 中实现时间片降级、Aging 晋升、I/O 唤醒晋升、基于虚拟运行时间 `vruntime` 的权重 Nice、主动 `yield()` 防让出操控与队列/预约表不变量自检，并配套 `mfqtest`、`schedbench`、`statcollect` 与自动化日志解析工具完成功能、性能和可靠性验证。
 
 基于 xv6-riscv 的调度模块实验与比赛工程：保留并扩展原生 Lab3 的机制与策略分离思路，在同一套内核机制上提供 RR 与 MFQ 两套可切换调度策略，并在 MFQ 中实现四级反馈队列、Aging 晋升、I/O 唤醒晋升、基于虚拟运行时间 `vruntime` 的权重 Nice、主动让出防操控、可选队列不变量自检，以及进程级 / 队列级调度统计导出。
+
+## 文档导航与实验指导书
+
+- **实验指导书**：[Lab3 调度模块实验指导书.docx](docs/release/Lab3%20调度模块实验指导书.docx)（本赛题实验原理、实现指导、测试方法与预期输出）
+- **原课程实验指导书**：[lab3-实验指导书-v2.md](lab3-实验指导书-v2.md)
+- **设计文档总览**：[docs/design/](docs/design/)（接口、MFQ 参数、权重 `vruntime`、PCB/锁顺序与 `leave` 钩子）
+- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)
+- **复现与环境**：[实验复现操作指南](docs/release/实验复现操作指南.md)、[实验环境与构建配置说明](docs/release/实验环境与构建配置说明.md)
+- **回归与复核记录**：[A-防让出操控复核](docs/test/A-防让出操控复核.md)、[A-权重Nice-回归记录](docs/test/A-权重Nice-回归记录.md)
 
 ## 项目简介
 
@@ -9,7 +33,7 @@
 - **机制与策略分离**：`kernel/proc.c` 只保留通用进程机制与 `sched_ops` 调用，不再出现具体算法分支；策略通过 `kernel/include/sched.h` 中的统一接口注册。
 - **RR 基线调度**：`kernel/sched_rr.c` 复现原生轮转调度，作为回归基线；`schedtest` 中原教学占位接口行为保持不变。
 - **MFQ 多级反馈队列**：`kernel/sched_mfq.c` 实现 Q0~Q3 四级队列，时间片 1 / 2 / 4 / 8 tick；时间片耗尽降级；队列等待 32 tick 触发 Aging 晋升；真实 I/O 唤醒晋升一级。
-- **权重 Nice / vruntime**：同级队列按最小加权 `vruntime` 选择；按 `round(1024 × 1.25^(-nice))` 权重结算实际 CPU 时间；新进程与跨级迁移定位到目标级基准；阻塞唤醒限制睡眠信用，避免长期休眠后抢占或饿死。
+- **权重 Nice / vruntime**：同级队列按最小加权 `vruntime` 选择；按 `round(1024 × 1.25^(-nice))` 权重结算实际 CPU 时间；新进程以目标级基准初始化，跨级迁移保留完整 `vruntime`，阻塞唤醒限制睡眠信用，避免长期休眠后抢占或饿死。
 - **主动让出防操控**：`sched_ops.leave` 区分主动 `yield()` 与阻塞 `sleep()`；主动让出按实际运行周期扣除 `mfq_budget`，累计耗尽才降级，避免反复让出保留高队列资格。新增 `SYS_yield`（32）用户接口。
 - **可观测性与自检**：`nice` 调整优先级，`sched_stat` 导出 `CSTAT` 进程统计与 `QUEUE,Q0..Q3` 队列快照；`mfq_trace=1` 输出调度跟踪，`mfq_check=1` 开启队列/预约表不变量自检。
 - **测试与压测程序**：`mfqtest`（基础并发 / `nice` / `wake` / `aging` / `mixed` / `share`）、`schedbench`（`cpu/io/mixed/fair/weight/yieldgame/stat` 统一基准入口）、`schedtest`、`statcollect`、`loadtest` 等。
@@ -189,6 +213,14 @@ make run CPUS=1 scheduler=rr
 - 权重 Nice 专项回归：`docs/test/A-权重Nice-回归记录.md`
 - 防让出操控/队列不变量复核：`docs/test/A-防让出操控复核.md`（含 `CPUS=1/2` 日志）
 - 历史正式实验数据与报告：`docs/experiment/`、`docs/release/`
+
+## 参考文档
+
+- **课程与实验**：[原 Lab3 实验指导书](lab3-实验指导书-v2.md)、[Lab3 调度模块实验指导书](docs/release/Lab3%20调度模块实验指导书.docx)
+- **xv6-riscv**：[MIT xv6-riscv 源码仓库](https://github.com/mit-pdos/xv6-riscv)、[MIT 6.1810 课程与 xv6 教材页面](https://pdos.csail.mit.edu/6.1810/)
+- **RISC-V**：[RISC-V 指令集规范](https://riscv.org/technical/specifications/)
+- **Linux 调度资料**：[CFS 调度器设计文档](https://docs.kernel.org/scheduler/sched-design-CFS.html)、[EEVDF 调度器文档](https://docs.kernel.org/scheduler/sched-eevdf.html)
+- **项目内部设计与验证**：[调度器抽象层设计](docs/design/01-调度器抽象层设计说明.md)、[MFQ 核心参数冻结说明](docs/design/04-MFQ%20核心参数冻结说明.md)、[调度接口冻结说明](docs/design/06-调度接口冻结说明.md)、[PCB 字段与锁顺序复核](docs/design/07-PCB字段与锁顺序复核.md)、[让出与阻塞区分钩子设计](docs/design/08-让出与阻塞区分钩子设计.md)
 
 ## 已知边界
 
