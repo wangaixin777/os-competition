@@ -1,0 +1,11 @@
+﻿scheduler,file,run,scenario,role,nice,pid,name,wait,response,turnaround,cpu,cpu_share,dispatches
+Multi-Level Feedback Queue (MFQ),01_yieldgame_100.txt,yieldgame#1,yieldgame,yielder,0,4,schedbench,66,0,100,34,0.4048,75161
+Multi-Level Feedback Queue (MFQ),01_yieldgame_100.txt,yieldgame#1,yieldgame,cpu,0,5,schedbench,50,0,100,50,0.5952,8
+Multi-Level Feedback Queue (MFQ),02_yieldgame_300.txt,yieldgame#1,yieldgame,yielder,0,4,schedbench,183,0,300,117,0.4415,230977
+Multi-Level Feedback Queue (MFQ),02_yieldgame_300.txt,yieldgame#1,yieldgame,cpu,0,5,schedbench,152,0,300,148,0.5585,19
+Multi-Level Feedback Queue (MFQ),03_yieldgame_300.txt,yieldgame#1,yieldgame,yielder,0,4,schedbench,183,0,300,117,0.4432,232829
+Multi-Level Feedback Queue (MFQ),03_yieldgame_300.txt,yieldgame#1,yieldgame,cpu,0,5,schedbench,153,0,300,147,0.5568,19
+Multi-Level Feedback Queue (MFQ),04_yieldgame_300.txt,yieldgame#1,yieldgame,yielder,0,4,schedbench,176,0,300,124,0.4576,232426
+Multi-Level Feedback Queue (MFQ),04_yieldgame_300.txt,yieldgame#1,yieldgame,cpu,0,5,schedbench,153,0,300,147,0.5424,19
+Multi-Level Feedback Queue (MFQ),05_fair_2_300_0.txt,fair#1,fair,worker,0,4,schedbench,151,0,300,149,0.4934,21
+Multi-Level Feedback Queue (MFQ),05_fair_2_300_0.txt,fair#1,fair,worker,0,5,schedbench,149,2,302,153,0.5066,22

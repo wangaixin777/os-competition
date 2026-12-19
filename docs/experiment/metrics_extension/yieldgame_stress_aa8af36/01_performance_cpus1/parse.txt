@@ -1,0 +1,42 @@
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/01_yieldgame_100.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/01_yieldgame_100 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/01_yieldgame_100
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/02_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/02_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/02_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/03_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/03_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/03_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/04_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/04_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/04_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/05_fair_2_300_0.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/05_fair_2_300_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/individual/05_fair_2_300_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/01_yieldgame_100.txt /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/02_yieldgame_300.txt /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/03_yieldgame_300.txt /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/04_yieldgame_300.txt /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/raw/05_fair_2_300_0.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/validated --cpus 1
+日志文件数：5
+有效 run 数：5
+工作进程记录：10 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/01_performance_cpus1/result_20261219_091611_060999/validated

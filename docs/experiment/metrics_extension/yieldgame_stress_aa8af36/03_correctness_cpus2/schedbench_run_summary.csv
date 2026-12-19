@@ -1,0 +1,4 @@
+﻿scheduler,file,run,scenario,workers,expected_workers,elapsed_ticks,mean_wait,mean_response,mean_turnaround,mean_cpu,mean_dispatches,weight_cpu_ratio,weight_theoretical_ratio,p95_response,throughput_workers_per_tick,jain_cpu,jain_weight_normalized,weight_lo_share,weight_hi_share,weight_lo_theory_share,weight_hi_theory_share,weight_lo_error_pp,weight_hi_error_pp,weight_ratio_error_pct
+Multi-Level Feedback Queue (MFQ),01_yieldgame_300.txt,yieldgame#1,yieldgame,2,2,300,167.5,0,300,132.5,112679.5,,,0,0.006667,,,,,,,,,
+Multi-Level Feedback Queue (MFQ),02_fair_44_100_0.txt,fair#1,fair,44,44,144,130.34,22.48,133.61,3.27,3.73,,,42,0.305556,0.899375,0.899375,,,,,,,
+Multi-Level Feedback Queue (MFQ),03_fair_47_150_0.txt,fair#1,fair,47,47,197,184.83,23.98,189.02,4.19,4.68,,,45,0.238579,0.93939,0.93939,,,,,,,

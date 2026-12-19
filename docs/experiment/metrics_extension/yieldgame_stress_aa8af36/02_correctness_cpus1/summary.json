@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "case": "yieldgame 300",
+      "state": "VALIDATED",
+      "wall_seconds": 58.98,
+      "log": "01_yieldgame_300.txt"
+    },
+    {
+      "case": "fair 44 100 0",
+      "state": "VALIDATED",
+      "wall_seconds": 28.5,
+      "log": "02_fair_44_100_0.txt"
+    },
+    {
+      "case": "fair 47 150 0",
+      "state": "VALIDATED",
+      "wall_seconds": 38.85,
+      "log": "03_fair_47_150_0.txt"
+    }
+  ],
+  "state": "PASS",
+  "manifest": {
+    "schema": 1,
+    "base_commit": "aa8af36002fb19b88e4bfb28ffa97d215d5e2869",
+    "overlay": [],
+    "scheduler": "mfq",
+    "mfq_trace": 0,
+    "timeout": 1200,
+    "name": "02_correctness_cpus1",
+    "cpus": 1,
+    "mfq_check": 1,
+    "cases": [
+      "yieldgame 300",
+      "fair 44 100 0",
+      "fair 47 150 0"
+    ],
+    "sha256": {
+      "source.tar": "064414f518ece74b383208b70da503b62103a5951ed2746c4efa82b1f943e83f",
+      "__main__.py": "2db10e95d227a074f8acd2639a6232525cbff1d5c3a12734c5a4bf8331ed3e22"
+    }
+  }
+}

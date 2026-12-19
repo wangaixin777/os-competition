@@ -1,0 +1,28 @@
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/raw/01_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/individual/01_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/individual/01_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/raw/02_fair_44_100_0.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/individual/02_fair_44_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：44 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/individual/02_fair_44_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/raw/03_fair_47_150_0.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/individual/03_fair_47_150_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：47 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/individual/03_fair_47_150_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/raw/01_yieldgame_300.txt /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/raw/02_fair_44_100_0.txt /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/raw/03_fair_47_150_0.txt --out-dir /mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/validated --cpus 1
+日志文件数：3
+有效 run 数：3
+工作进程记录：93 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1219_20261219_091610_983515/02_correctness_cpus1/result_20261219_092035_426041/validated

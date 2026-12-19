@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "base_commit": "aa8af36002fb19b88e4bfb28ffa97d215d5e2869",
+  "overlay": [],
+  "scheduler": "mfq",
+  "mfq_trace": 0,
+  "timeout": 1200,
+  "name": "01_performance_cpus1",
+  "cpus": 1,
+  "mfq_check": 0,
+  "cases": [
+    "yieldgame 100",
+    "yieldgame 300",
+    "yieldgame 300",
+    "yieldgame 300",
+    "fair 2 300 0"
+  ],
+  "sha256": {
+    "source.tar": "064414f518ece74b383208b70da503b62103a5951ed2746c4efa82b1f943e83f",
+    "__main__.py": "2db10e95d227a074f8acd2639a6232525cbff1d5c3a12734c5a4bf8331ed3e22"
+  }
+}

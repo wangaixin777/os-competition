@@ -1,0 +1,23 @@
+[
+  {
+    "suite": "01_performance_cpus1",
+    "returncode": 0,
+    "result_files": [
+      "result_20261219_091611_060999.zip"
+    ]
+  },
+  {
+    "suite": "02_correctness_cpus1",
+    "returncode": 0,
+    "result_files": [
+      "result_20261219_092035_426041.zip"
+    ]
+  },
+  {
+    "suite": "03_correctness_cpus2",
+    "returncode": 0,
+    "result_files": [
+      "result_20261219_092249_044817.zip"
+    ]
+  }
+]
