@@ -1,0 +1,616 @@
+﻿suite,scheduler,case,round,file,pid,role,nice,wait,response,turnaround,cpu,dispatches,cpu_share
+01_rr_formal,rr,cpu 4 500,1,01_cpu_4_500.txt,4,worker,0,375,0,500,125,126,0.2485089463220676
+01_rr_formal,rr,cpu 4 500,1,01_cpu_4_500.txt,5,worker,0,377,1,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,1,01_cpu_4_500.txt,6,worker,0,377,2,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,1,01_cpu_4_500.txt,7,worker,0,377,3,503,126,127,0.2504970178926441
+01_rr_formal,rr,io 4 8,1,02_io_4_8.txt,4,worker,0,0,0,29,0,9,
+01_rr_formal,rr,io 4 8,1,02_io_4_8.txt,5,worker,0,0,0,30,0,9,
+01_rr_formal,rr,io 4 8,1,02_io_4_8.txt,6,worker,0,0,0,31,0,9,
+01_rr_formal,rr,io 4 8,1,02_io_4_8.txt,7,worker,0,0,0,32,0,9,
+01_rr_formal,rr,mixed 160 24,1,03_mixed_160_24.txt,4,long,0,20,0,160,140,141,0.875
+01_rr_formal,rr,mixed 160 24,1,03_mixed_160_24.txt,5,short,0,19,1,25,6,7,0.0375
+01_rr_formal,rr,mixed 160 24,1,03_mixed_160_24.txt,6,short,0,21,2,28,7,8,0.04375
+01_rr_formal,rr,mixed 160 24,1,03_mixed_160_24.txt,7,short,0,21,3,28,7,8,0.04375
+01_rr_formal,rr,cpu 4 500,2,04_cpu_4_500.txt,4,worker,0,375,0,500,125,126,0.2485089463220676
+01_rr_formal,rr,cpu 4 500,2,04_cpu_4_500.txt,5,worker,0,377,1,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,2,04_cpu_4_500.txt,6,worker,0,377,2,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,2,04_cpu_4_500.txt,7,worker,0,377,3,503,126,127,0.2504970178926441
+01_rr_formal,rr,io 4 8,2,05_io_4_8.txt,4,worker,0,0,0,29,0,9,
+01_rr_formal,rr,io 4 8,2,05_io_4_8.txt,5,worker,0,0,0,30,0,9,
+01_rr_formal,rr,io 4 8,2,05_io_4_8.txt,6,worker,0,0,0,31,0,9,
+01_rr_formal,rr,io 4 8,2,05_io_4_8.txt,7,worker,0,0,0,32,0,9,
+01_rr_formal,rr,mixed 160 24,2,06_mixed_160_24.txt,4,long,0,20,0,160,140,141,0.875
+01_rr_formal,rr,mixed 160 24,2,06_mixed_160_24.txt,5,short,0,19,1,25,6,7,0.0375
+01_rr_formal,rr,mixed 160 24,2,06_mixed_160_24.txt,6,short,0,21,2,28,7,8,0.04375
+01_rr_formal,rr,mixed 160 24,2,06_mixed_160_24.txt,7,short,0,21,3,28,7,8,0.04375
+01_rr_formal,rr,cpu 4 500,3,07_cpu_4_500.txt,4,worker,0,375,0,500,125,126,0.2485089463220676
+01_rr_formal,rr,cpu 4 500,3,07_cpu_4_500.txt,5,worker,0,377,1,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,3,07_cpu_4_500.txt,6,worker,0,377,2,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,3,07_cpu_4_500.txt,7,worker,0,377,3,503,126,127,0.2504970178926441
+01_rr_formal,rr,io 4 8,3,08_io_4_8.txt,4,worker,0,0,0,29,0,9,
+01_rr_formal,rr,io 4 8,3,08_io_4_8.txt,5,worker,0,0,0,30,0,9,
+01_rr_formal,rr,io 4 8,3,08_io_4_8.txt,6,worker,0,0,0,31,0,9,
+01_rr_formal,rr,io 4 8,3,08_io_4_8.txt,7,worker,0,0,0,32,0,9,
+01_rr_formal,rr,mixed 160 24,3,09_mixed_160_24.txt,4,long,0,20,0,160,140,141,0.875
+01_rr_formal,rr,mixed 160 24,3,09_mixed_160_24.txt,5,short,0,19,1,25,6,7,0.0375
+01_rr_formal,rr,mixed 160 24,3,09_mixed_160_24.txt,6,short,0,21,2,28,7,8,0.04375
+01_rr_formal,rr,mixed 160 24,3,09_mixed_160_24.txt,7,short,0,21,3,28,7,8,0.04375
+01_rr_formal,rr,cpu 4 500,4,10_cpu_4_500.txt,4,worker,0,375,0,500,125,126,0.2485089463220676
+01_rr_formal,rr,cpu 4 500,4,10_cpu_4_500.txt,5,worker,0,377,1,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,4,10_cpu_4_500.txt,6,worker,0,377,2,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,4,10_cpu_4_500.txt,7,worker,0,377,3,503,126,127,0.2504970178926441
+01_rr_formal,rr,io 4 8,4,11_io_4_8.txt,4,worker,0,0,0,29,0,9,
+01_rr_formal,rr,io 4 8,4,11_io_4_8.txt,5,worker,0,0,0,30,0,9,
+01_rr_formal,rr,io 4 8,4,11_io_4_8.txt,6,worker,0,0,0,31,0,9,
+01_rr_formal,rr,io 4 8,4,11_io_4_8.txt,7,worker,0,0,0,32,0,9,
+01_rr_formal,rr,mixed 160 24,4,12_mixed_160_24.txt,4,long,0,20,0,160,140,141,0.875
+01_rr_formal,rr,mixed 160 24,4,12_mixed_160_24.txt,5,short,0,19,1,25,6,7,0.0375
+01_rr_formal,rr,mixed 160 24,4,12_mixed_160_24.txt,6,short,0,21,2,28,7,8,0.04375
+01_rr_formal,rr,mixed 160 24,4,12_mixed_160_24.txt,7,short,0,21,3,28,7,8,0.04375
+01_rr_formal,rr,cpu 4 500,5,13_cpu_4_500.txt,4,worker,0,375,0,500,125,126,0.2485089463220676
+01_rr_formal,rr,cpu 4 500,5,13_cpu_4_500.txt,5,worker,0,377,1,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,5,13_cpu_4_500.txt,6,worker,0,377,2,503,126,127,0.2504970178926441
+01_rr_formal,rr,cpu 4 500,5,13_cpu_4_500.txt,7,worker,0,377,3,503,126,127,0.2504970178926441
+01_rr_formal,rr,io 4 8,5,14_io_4_8.txt,4,worker,0,0,0,29,0,9,
+01_rr_formal,rr,io 4 8,5,14_io_4_8.txt,5,worker,0,0,0,30,0,9,
+01_rr_formal,rr,io 4 8,5,14_io_4_8.txt,6,worker,0,0,0,31,0,9,
+01_rr_formal,rr,io 4 8,5,14_io_4_8.txt,7,worker,0,0,0,32,0,9,
+01_rr_formal,rr,mixed 160 24,5,15_mixed_160_24.txt,4,long,0,20,0,160,140,141,0.875
+01_rr_formal,rr,mixed 160 24,5,15_mixed_160_24.txt,5,short,0,19,1,25,6,7,0.0375
+01_rr_formal,rr,mixed 160 24,5,15_mixed_160_24.txt,6,short,0,21,2,28,7,8,0.04375
+01_rr_formal,rr,mixed 160 24,5,15_mixed_160_24.txt,7,short,0,21,3,28,7,8,0.04375
+02_mfq_formal,mfq,cpu 4 500,1,01_cpu_4_500.txt,4,worker,0,373,0,500,127,18,0.251984126984127
+02_mfq_formal,mfq,cpu 4 500,1,01_cpu_4_500.txt,5,worker,0,377,2,502,125,19,0.24801587301587302
+02_mfq_formal,mfq,cpu 4 500,1,01_cpu_4_500.txt,6,worker,0,377,3,504,127,20,0.251984126984127
+02_mfq_formal,mfq,cpu 4 500,1,01_cpu_4_500.txt,7,worker,0,379,4,504,125,19,0.24801587301587302
+02_mfq_formal,mfq,io 4 8,1,02_io_4_8.txt,4,worker,0,0,0,29,0,9,
+02_mfq_formal,mfq,io 4 8,1,02_io_4_8.txt,5,worker,0,0,0,30,0,9,
+02_mfq_formal,mfq,io 4 8,1,02_io_4_8.txt,6,worker,0,0,0,31,0,9,
+02_mfq_formal,mfq,io 4 8,1,02_io_4_8.txt,7,worker,0,0,0,32,0,9,
+02_mfq_formal,mfq,mixed 160 24,1,03_mixed_160_24.txt,4,long,0,21,0,160,139,20,0.86875
+02_mfq_formal,mfq,mixed 160 24,1,03_mixed_160_24.txt,5,short,0,22,2,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,1,03_mixed_160_24.txt,6,short,0,22,3,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,1,03_mixed_160_24.txt,7,short,0,22,4,29,7,4,0.04375
+02_mfq_formal,mfq,cpu 4 500,2,04_cpu_4_500.txt,4,worker,0,377,0,500,123,18,0.24404761904761904
+02_mfq_formal,mfq,cpu 4 500,2,04_cpu_4_500.txt,5,worker,0,376,2,503,127,20,0.251984126984127
+02_mfq_formal,mfq,cpu 4 500,2,04_cpu_4_500.txt,6,worker,0,377,3,503,126,19,0.25
+02_mfq_formal,mfq,cpu 4 500,2,04_cpu_4_500.txt,7,worker,0,376,4,504,128,19,0.25396825396825395
+02_mfq_formal,mfq,io 4 8,2,05_io_4_8.txt,4,worker,0,0,0,29,0,9,
+02_mfq_formal,mfq,io 4 8,2,05_io_4_8.txt,5,worker,0,0,0,30,0,9,
+02_mfq_formal,mfq,io 4 8,2,05_io_4_8.txt,6,worker,0,0,0,31,0,9,
+02_mfq_formal,mfq,io 4 8,2,05_io_4_8.txt,7,worker,0,0,0,32,0,9,
+02_mfq_formal,mfq,mixed 160 24,2,06_mixed_160_24.txt,4,long,0,21,0,160,139,20,0.86875
+02_mfq_formal,mfq,mixed 160 24,2,06_mixed_160_24.txt,5,short,0,22,2,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,2,06_mixed_160_24.txt,6,short,0,22,3,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,2,06_mixed_160_24.txt,7,short,0,22,4,29,7,4,0.04375
+02_mfq_formal,mfq,cpu 4 500,3,07_cpu_4_500.txt,4,worker,0,377,0,500,123,18,0.24404761904761904
+02_mfq_formal,mfq,cpu 4 500,3,07_cpu_4_500.txt,5,worker,0,376,2,503,127,19,0.251984126984127
+02_mfq_formal,mfq,cpu 4 500,3,07_cpu_4_500.txt,6,worker,0,377,3,503,126,19,0.25
+02_mfq_formal,mfq,cpu 4 500,3,07_cpu_4_500.txt,7,worker,0,376,4,504,128,19,0.25396825396825395
+02_mfq_formal,mfq,io 4 8,3,08_io_4_8.txt,4,worker,0,0,0,29,0,9,
+02_mfq_formal,mfq,io 4 8,3,08_io_4_8.txt,5,worker,0,0,0,30,0,9,
+02_mfq_formal,mfq,io 4 8,3,08_io_4_8.txt,6,worker,0,0,0,31,0,9,
+02_mfq_formal,mfq,io 4 8,3,08_io_4_8.txt,7,worker,0,0,0,32,0,9,
+02_mfq_formal,mfq,mixed 160 24,3,09_mixed_160_24.txt,4,long,0,21,0,160,139,20,0.86875
+02_mfq_formal,mfq,mixed 160 24,3,09_mixed_160_24.txt,5,short,0,22,2,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,3,09_mixed_160_24.txt,6,short,0,22,3,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,3,09_mixed_160_24.txt,7,short,0,22,4,29,7,4,0.04375
+02_mfq_formal,mfq,cpu 4 500,4,10_cpu_4_500.txt,4,worker,0,377,0,500,123,18,0.24404761904761904
+02_mfq_formal,mfq,cpu 4 500,4,10_cpu_4_500.txt,5,worker,0,377,2,502,125,19,0.24801587301587302
+02_mfq_formal,mfq,cpu 4 500,4,10_cpu_4_500.txt,6,worker,0,375,3,503,128,19,0.25396825396825395
+02_mfq_formal,mfq,cpu 4 500,4,10_cpu_4_500.txt,7,worker,0,376,4,504,128,19,0.25396825396825395
+02_mfq_formal,mfq,io 4 8,4,11_io_4_8.txt,4,worker,0,0,0,29,0,9,
+02_mfq_formal,mfq,io 4 8,4,11_io_4_8.txt,5,worker,0,0,0,30,0,9,
+02_mfq_formal,mfq,io 4 8,4,11_io_4_8.txt,6,worker,0,0,0,31,0,9,
+02_mfq_formal,mfq,io 4 8,4,11_io_4_8.txt,7,worker,0,0,0,32,0,9,
+02_mfq_formal,mfq,mixed 160 24,4,12_mixed_160_24.txt,4,long,0,21,0,160,139,20,0.86875
+02_mfq_formal,mfq,mixed 160 24,4,12_mixed_160_24.txt,5,short,0,22,2,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,4,12_mixed_160_24.txt,6,short,0,22,3,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,4,12_mixed_160_24.txt,7,short,0,22,4,29,7,4,0.04375
+02_mfq_formal,mfq,cpu 4 500,5,13_cpu_4_500.txt,4,worker,0,381,0,501,120,18,0.23809523809523808
+02_mfq_formal,mfq,cpu 4 500,5,13_cpu_4_500.txt,5,worker,0,374,2,502,128,19,0.25396825396825395
+02_mfq_formal,mfq,cpu 4 500,5,13_cpu_4_500.txt,6,worker,0,375,3,503,128,19,0.25396825396825395
+02_mfq_formal,mfq,cpu 4 500,5,13_cpu_4_500.txt,7,worker,0,376,4,504,128,19,0.25396825396825395
+02_mfq_formal,mfq,io 4 8,5,14_io_4_8.txt,4,worker,0,0,0,29,0,9,
+02_mfq_formal,mfq,io 4 8,5,14_io_4_8.txt,5,worker,0,0,0,30,0,9,
+02_mfq_formal,mfq,io 4 8,5,14_io_4_8.txt,6,worker,0,0,0,31,0,9,
+02_mfq_formal,mfq,io 4 8,5,14_io_4_8.txt,7,worker,0,0,0,32,0,9,
+02_mfq_formal,mfq,mixed 160 24,5,15_mixed_160_24.txt,4,long,0,21,0,160,139,20,0.86875
+02_mfq_formal,mfq,mixed 160 24,5,15_mixed_160_24.txt,5,short,0,22,2,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,5,15_mixed_160_24.txt,6,short,0,22,3,29,7,4,0.04375
+02_mfq_formal,mfq,mixed 160 24,5,15_mixed_160_24.txt,7,short,0,22,4,29,7,4,0.04375
+03_mfq_innovation,mfq,fair 4 100 0,1,01_fair_4_100_0.txt,4,worker,0,80,0,104,24,6,0.23076923076923078
+03_mfq_innovation,mfq,fair 4 100 0,1,01_fair_4_100_0.txt,5,worker,0,73,2,104,31,7,0.2980769230769231
+03_mfq_innovation,mfq,fair 4 100 0,1,01_fair_4_100_0.txt,6,worker,0,78,3,103,25,6,0.2403846153846154
+03_mfq_innovation,mfq,fair 4 100 0,1,01_fair_4_100_0.txt,7,worker,0,80,4,104,24,6,0.23076923076923078
+03_mfq_innovation,mfq,weight 0 10 1000,1,02_weight_0_10_1000.txt,4,nice_lo,0,100,0,1000,900,115,0.8955223880597015
+03_mfq_innovation,mfq,weight 0 10 1000,1,02_weight_0_10_1000.txt,5,nice_hi,10,900,2,1005,105,27,0.1044776119402985
+03_mfq_innovation,mfq,yieldgame 300,1,03_yieldgame_300.txt,4,yielder,0,170,0,300,130,230235,0.4727272727272727
+03_mfq_innovation,mfq,yieldgame 300,1,03_yieldgame_300.txt,5,cpu,0,155,0,300,145,19,0.5272727272727272
+03_mfq_innovation,mfq,fair 4 100 0,2,04_fair_4_100_0.txt,4,worker,0,80,0,104,24,6,0.23076923076923078
+03_mfq_innovation,mfq,fair 4 100 0,2,04_fair_4_100_0.txt,5,worker,0,74,2,102,28,6,0.2692307692307692
+03_mfq_innovation,mfq,fair 4 100 0,2,04_fair_4_100_0.txt,6,worker,0,77,3,104,27,7,0.25961538461538464
+03_mfq_innovation,mfq,fair 4 100 0,2,04_fair_4_100_0.txt,7,worker,0,79,4,104,25,6,0.2403846153846154
+03_mfq_innovation,mfq,weight 0 10 1000,2,05_weight_0_10_1000.txt,4,nice_lo,0,100,0,1000,900,115,0.8955223880597015
+03_mfq_innovation,mfq,weight 0 10 1000,2,05_weight_0_10_1000.txt,5,nice_hi,10,900,2,1005,105,27,0.1044776119402985
+03_mfq_innovation,mfq,yieldgame 300,2,06_yieldgame_300.txt,4,yielder,0,182,0,300,118,232616,0.44528301886792454
+03_mfq_innovation,mfq,yieldgame 300,2,06_yieldgame_300.txt,5,cpu,0,153,0,300,147,19,0.5547169811320755
+03_mfq_innovation,mfq,fair 4 100 0,3,07_fair_4_100_0.txt,4,worker,0,79,0,103,24,6,0.23076923076923078
+03_mfq_innovation,mfq,fair 4 100 0,3,07_fair_4_100_0.txt,5,worker,0,74,2,102,28,6,0.2692307692307692
+03_mfq_innovation,mfq,fair 4 100 0,3,07_fair_4_100_0.txt,6,worker,0,79,3,103,24,6,0.23076923076923078
+03_mfq_innovation,mfq,fair 4 100 0,3,07_fair_4_100_0.txt,7,worker,0,76,4,104,28,7,0.2692307692307692
+03_mfq_innovation,mfq,weight 0 10 1000,3,08_weight_0_10_1000.txt,4,nice_lo,0,100,0,1000,900,115,0.8955223880597015
+03_mfq_innovation,mfq,weight 0 10 1000,3,08_weight_0_10_1000.txt,5,nice_hi,10,900,2,1005,105,27,0.1044776119402985
+03_mfq_innovation,mfq,yieldgame 300,3,09_yieldgame_300.txt,4,yielder,0,175,0,300,125,233086,0.4646840148698885
+03_mfq_innovation,mfq,yieldgame 300,3,09_yieldgame_300.txt,5,cpu,0,156,0,300,144,19,0.5353159851301115
+03_mfq_innovation,mfq,fair 4 100 0,4,10_fair_4_100_0.txt,4,worker,0,80,0,104,24,6,0.23076923076923078
+03_mfq_innovation,mfq,fair 4 100 0,4,10_fair_4_100_0.txt,5,worker,0,74,2,102,28,6,0.2692307692307692
+03_mfq_innovation,mfq,fair 4 100 0,4,10_fair_4_100_0.txt,6,worker,0,77,3,104,27,7,0.25961538461538464
+03_mfq_innovation,mfq,fair 4 100 0,4,10_fair_4_100_0.txt,7,worker,0,79,4,104,25,6,0.2403846153846154
+03_mfq_innovation,mfq,weight 0 10 1000,4,11_weight_0_10_1000.txt,4,nice_lo,0,100,0,1000,900,115,0.8955223880597015
+03_mfq_innovation,mfq,weight 0 10 1000,4,11_weight_0_10_1000.txt,5,nice_hi,10,900,2,1005,105,27,0.1044776119402985
+03_mfq_innovation,mfq,yieldgame 300,4,12_yieldgame_300.txt,4,yielder,0,180,0,300,120,232455,0.45112781954887216
+03_mfq_innovation,mfq,yieldgame 300,4,12_yieldgame_300.txt,5,cpu,0,154,0,300,146,19,0.5488721804511278
+03_mfq_innovation,mfq,fair 4 100 0,5,13_fair_4_100_0.txt,4,worker,0,80,0,104,24,6,0.23076923076923078
+03_mfq_innovation,mfq,fair 4 100 0,5,13_fair_4_100_0.txt,5,worker,0,78,2,102,24,6,0.23076923076923078
+03_mfq_innovation,mfq,fair 4 100 0,5,13_fair_4_100_0.txt,6,worker,0,73,3,104,31,7,0.2980769230769231
+03_mfq_innovation,mfq,fair 4 100 0,5,13_fair_4_100_0.txt,7,worker,0,79,4,104,25,6,0.2403846153846154
+03_mfq_innovation,mfq,weight 0 10 1000,5,14_weight_0_10_1000.txt,4,nice_lo,0,100,0,1000,900,115,0.8955223880597015
+03_mfq_innovation,mfq,weight 0 10 1000,5,14_weight_0_10_1000.txt,5,nice_hi,10,900,2,1005,105,27,0.1044776119402985
+03_mfq_innovation,mfq,yieldgame 300,5,15_yieldgame_300.txt,4,yielder,0,178,0,300,122,232975,0.4552238805970149
+03_mfq_innovation,mfq,yieldgame 300,5,15_yieldgame_300.txt,5,cpu,0,154,0,300,146,19,0.5447761194029851
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,4,worker,0,127,0,130,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,5,worker,0,127,2,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,6,worker,0,111,3,113,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,7,worker,0,126,4,128,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,8,worker,0,117,5,119,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,9,worker,0,114,6,116,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,10,worker,0,140,7,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,11,worker,0,123,8,125,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,12,worker,0,126,9,128,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,13,worker,0,127,10,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,14,worker,0,140,11,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,15,worker,0,117,12,119,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,16,worker,0,114,13,116,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,17,worker,0,127,14,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,18,worker,0,119,15,121,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,19,worker,0,128,16,130,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,20,worker,0,131,17,134,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,21,worker,0,140,18,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,22,worker,0,127,19,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,23,worker,0,132,20,135,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,24,worker,0,140,21,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,25,worker,0,131,22,134,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,26,worker,0,126,23,128,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,27,worker,0,127,24,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,28,worker,0,123,25,125,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,29,worker,0,140,26,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,30,worker,0,140,27,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,31,worker,0,127,28,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,32,worker,0,134,29,137,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,33,worker,0,137,30,140,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,34,worker,0,140,31,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,35,worker,0,139,32,142,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,36,worker,0,140,33,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,37,worker,0,137,34,140,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,38,worker,0,131,35,135,4,3,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,39,worker,0,139,36,142,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,40,worker,0,139,37,144,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,41,worker,0,140,38,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,42,worker,0,138,39,144,6,5,0.041666666666666664
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,43,worker,0,138,40,144,6,5,0.041666666666666664
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,44,worker,0,140,41,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,45,worker,0,139,42,144,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,46,worker,0,140,43,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,1,01_fair_44_100_0.txt,47,worker,0,139,44,144,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,4,worker,0,180,0,184,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,5,worker,0,180,2,184,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,6,worker,0,165,3,168,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,7,worker,0,181,4,184,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,8,worker,0,156,5,159,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,9,worker,0,174,6,177,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,10,worker,0,186,7,190,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,11,worker,0,186,8,190,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,12,worker,0,177,9,180,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,13,worker,0,186,10,190,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,14,worker,0,189,11,193,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,15,worker,0,170,12,173,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,16,worker,0,186,13,190,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,17,worker,0,186,14,190,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,18,worker,0,183,15,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,19,worker,0,181,16,184,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,20,worker,0,189,17,193,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,21,worker,0,170,18,173,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,22,worker,0,181,19,185,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,23,worker,0,191,20,196,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,24,worker,0,176,21,179,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,25,worker,0,181,22,184,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,26,worker,0,189,23,193,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,27,worker,0,177,24,180,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,28,worker,0,188,25,193,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,29,worker,0,186,26,190,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,30,worker,0,190,27,196,6,5,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,31,worker,0,181,28,185,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,32,worker,0,186,29,190,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,33,worker,0,176,30,180,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,34,worker,0,179,31,182,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,35,worker,0,189,32,193,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,36,worker,0,189,33,193,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,37,worker,0,183,34,187,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,38,worker,0,180,35,185,5,4,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,39,worker,0,188,36,193,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,40,worker,0,189,37,193,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,41,worker,0,189,38,193,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,42,worker,0,188,39,193,5,4,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,43,worker,0,191,40,196,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,44,worker,0,189,41,193,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,45,worker,0,189,42,193,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,46,worker,0,189,43,193,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,47,worker,0,190,44,197,7,6,0.03553299492385787
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,48,worker,0,190,45,196,6,5,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,49,worker,0,189,46,197,8,6,0.04060913705583756
+04_mfq_checked_stress,mfq,fair 47 150 0,1,02_fair_47_150_0.txt,50,worker,0,189,47,197,8,5,0.04060913705583756
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,4,worker,0,125,0,128,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,5,worker,0,125,2,128,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,6,worker,0,103,3,105,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,7,worker,0,126,4,128,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,8,worker,0,127,5,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,9,worker,0,107,6,109,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,10,worker,0,125,7,128,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,11,worker,0,127,8,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,12,worker,0,126,9,128,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,13,worker,0,127,10,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,14,worker,0,116,11,118,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,15,worker,0,116,12,118,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,16,worker,0,117,13,119,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,17,worker,0,121,14,123,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,18,worker,0,138,15,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,19,worker,0,126,16,128,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,20,worker,0,127,17,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,21,worker,0,117,18,119,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,22,worker,0,116,19,119,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,23,worker,0,138,20,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,24,worker,0,138,21,143,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,25,worker,0,126,22,128,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,26,worker,0,121,23,123,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,27,worker,0,127,24,130,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,28,worker,0,138,25,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,29,worker,0,138,26,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,30,worker,0,132,27,135,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,31,worker,0,132,28,135,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,32,worker,0,132,29,135,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,33,worker,0,130,30,133,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,34,worker,0,132,31,135,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,35,worker,0,138,32,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,36,worker,0,137,33,140,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,37,worker,0,137,34,142,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,38,worker,0,137,35,142,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,39,worker,0,139,36,142,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,40,worker,0,137,37,142,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,41,worker,0,139,38,142,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,42,worker,0,137,39,140,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,43,worker,0,137,40,143,6,5,0.041666666666666664
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,44,worker,0,137,41,141,4,3,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,45,worker,0,138,42,142,4,3,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,46,worker,0,138,43,143,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,2,03_fair_44_100_0.txt,47,worker,0,137,44,144,7,5,0.04861111111111111
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,4,worker,0,179,0,183,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,5,worker,0,179,2,183,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,6,worker,0,180,4,183,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,7,worker,0,181,5,185,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,8,worker,0,181,6,185,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,9,worker,0,161,7,164,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,10,worker,0,192,8,197,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,11,worker,0,180,9,183,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,12,worker,0,181,10,185,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,13,worker,0,163,11,166,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,14,worker,0,181,12,185,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,15,worker,0,174,13,177,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,16,worker,0,180,14,183,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,17,worker,0,163,15,166,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,18,worker,0,180,16,183,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,19,worker,0,187,17,191,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,20,worker,0,188,18,192,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,21,worker,0,188,19,192,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,22,worker,0,190,20,195,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,23,worker,0,184,21,188,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,24,worker,0,180,22,183,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,25,worker,0,188,23,192,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,26,worker,0,184,24,188,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,27,worker,0,176,25,179,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,28,worker,0,181,26,185,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,29,worker,0,192,27,197,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,30,worker,0,190,28,195,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,31,worker,0,188,29,192,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,32,worker,0,181,30,185,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,33,worker,0,180,31,183,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,34,worker,0,184,32,188,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,35,worker,0,187,33,191,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,36,worker,0,181,34,185,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,37,worker,0,181,35,185,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,38,worker,0,188,36,192,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,39,worker,0,190,37,195,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,40,worker,0,188,38,192,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,41,worker,0,188,39,192,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,42,worker,0,188,40,192,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,43,worker,0,188,41,192,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,44,worker,0,187,42,192,5,4,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,45,worker,0,191,43,197,6,5,0.030303030303030304
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,46,worker,0,190,44,197,7,6,0.03535353535353535
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,47,worker,0,191,45,195,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,48,worker,0,190,46,197,7,5,0.03535353535353535
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,49,worker,0,190,47,197,7,4,0.03535353535353535
+04_mfq_checked_stress,mfq,fair 47 150 0,2,04_fair_47_150_0.txt,50,worker,0,190,48,198,8,5,0.04040404040404041
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,4,worker,0,128,0,131,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,5,worker,0,128,2,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,6,worker,0,125,3,127,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,7,worker,0,129,4,131,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,8,worker,0,128,5,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,9,worker,0,128,6,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,10,worker,0,131,7,134,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,11,worker,0,128,8,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,12,worker,0,129,9,131,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,13,worker,0,128,10,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,14,worker,0,114,11,116,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,15,worker,0,122,12,124,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,16,worker,0,112,13,114,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,17,worker,0,134,14,137,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,18,worker,0,128,15,131,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,19,worker,0,129,16,131,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,20,worker,0,122,17,124,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,21,worker,0,134,18,137,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,22,worker,0,131,19,134,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,23,worker,0,139,20,142,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,24,worker,0,128,21,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,25,worker,0,119,22,122,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,26,worker,0,139,23,142,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,27,worker,0,127,24,129,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,28,worker,0,138,25,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,29,worker,0,138,26,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,30,worker,0,125,27,127,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,31,worker,0,139,28,142,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,32,worker,0,131,29,134,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,33,worker,0,134,30,137,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,34,worker,0,138,31,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,35,worker,0,139,32,142,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,36,worker,0,139,33,142,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,37,worker,0,139,34,142,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,38,worker,0,138,35,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,39,worker,0,138,36,144,6,5,0.041666666666666664
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,40,worker,0,138,37,144,6,5,0.041666666666666664
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,41,worker,0,138,38,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,42,worker,0,138,39,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,43,worker,0,137,40,142,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,44,worker,0,138,41,142,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,45,worker,0,139,42,142,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,46,worker,0,138,43,144,6,5,0.041666666666666664
+04_mfq_checked_stress,mfq,fair 44 100 0,3,05_fair_44_100_0.txt,47,worker,0,137,44,144,7,4,0.04861111111111111
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,4,worker,0,180,0,184,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,5,worker,0,181,2,184,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,6,worker,0,150,3,153,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,7,worker,0,181,4,184,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,8,worker,0,180,5,184,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,9,worker,0,155,7,158,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,10,worker,0,168,8,171,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,11,worker,0,178,9,181,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,12,worker,0,180,10,184,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,13,worker,0,192,11,197,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,14,worker,0,168,12,171,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,15,worker,0,192,13,197,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,16,worker,0,166,14,169,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,17,worker,0,183,15,187,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,18,worker,0,181,16,184,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,19,worker,0,170,17,173,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,20,worker,0,166,18,169,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,21,worker,0,173,19,176,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,22,worker,0,192,20,198,6,5,0.030303030303030304
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,23,worker,0,183,21,187,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,24,worker,0,181,22,184,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,25,worker,0,183,23,187,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,26,worker,0,192,24,197,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,27,worker,0,188,25,192,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,28,worker,0,183,26,187,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,29,worker,0,183,27,187,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,30,worker,0,191,28,195,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,31,worker,0,185,29,189,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,32,worker,0,192,30,197,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,33,worker,0,181,31,184,3,4,0.015151515151515152
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,34,worker,0,191,32,195,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,35,worker,0,192,33,197,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,36,worker,0,180,34,184,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,37,worker,0,183,35,187,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,38,worker,0,192,36,197,5,4,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,39,worker,0,191,37,195,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,40,worker,0,183,38,188,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,41,worker,0,184,39,189,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,42,worker,0,191,40,195,4,5,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,43,worker,0,191,41,195,4,4,0.020202020202020204
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,44,worker,0,192,42,197,5,4,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,45,worker,0,191,43,198,7,5,0.03535353535353535
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,46,worker,0,188,44,194,6,5,0.030303030303030304
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,47,worker,0,190,45,195,5,4,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,48,worker,0,192,46,197,5,5,0.025252525252525252
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,49,worker,0,191,47,198,7,6,0.03535353535353535
+04_mfq_checked_stress,mfq,fair 47 150 0,3,06_fair_47_150_0.txt,50,worker,0,191,48,198,7,5,0.03535353535353535
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,4,worker,0,126,0,129,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,5,worker,0,126,2,129,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,6,worker,0,101,3,103,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,7,worker,0,127,4,129,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,8,worker,0,114,5,116,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,9,worker,0,126,6,129,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,10,worker,0,114,7,116,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,11,worker,0,119,8,121,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,12,worker,0,125,9,127,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,13,worker,0,126,10,129,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,14,worker,0,111,11,113,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,15,worker,0,137,12,140,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,16,worker,0,114,13,116,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,17,worker,0,116,14,118,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,18,worker,0,116,15,118,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,19,worker,0,122,16,124,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,20,worker,0,119,17,121,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,21,worker,0,137,18,140,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,22,worker,0,139,19,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,23,worker,0,122,20,124,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,24,worker,0,130,21,133,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,25,worker,0,122,22,124,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,26,worker,0,122,23,124,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,27,worker,0,126,24,129,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,28,worker,0,136,25,140,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,29,worker,0,138,26,143,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,30,worker,0,137,27,140,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,31,worker,0,130,28,133,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,32,worker,0,129,29,132,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,33,worker,0,130,30,133,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,34,worker,0,138,31,143,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,35,worker,0,137,32,140,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,36,worker,0,129,33,133,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,37,worker,0,139,34,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,38,worker,0,139,35,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,39,worker,0,136,36,140,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,40,worker,0,138,37,143,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,41,worker,0,138,38,143,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,42,worker,0,138,39,143,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,43,worker,0,139,40,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,44,worker,0,139,41,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,45,worker,0,139,42,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,46,worker,0,137,43,144,7,5,0.04861111111111111
+04_mfq_checked_stress,mfq,fair 44 100 0,4,07_fair_44_100_0.txt,47,worker,0,137,44,144,7,4,0.04861111111111111
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,4,worker,0,178,0,182,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,5,worker,0,180,2,184,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,6,worker,0,183,3,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,7,worker,0,179,4,182,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,8,worker,0,179,5,182,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,9,worker,0,178,6,182,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,10,worker,0,164,7,167,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,11,worker,0,157,8,160,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,12,worker,0,179,9,182,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,13,worker,0,182,10,186,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,14,worker,0,183,11,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,15,worker,0,162,12,165,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,16,worker,0,191,13,196,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,17,worker,0,174,14,177,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,18,worker,0,183,15,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,19,worker,0,179,16,182,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,20,worker,0,183,17,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,21,worker,0,183,18,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,22,worker,0,183,19,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,23,worker,0,179,20,182,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,24,worker,0,191,21,196,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,25,worker,0,170,22,173,3,3,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,26,worker,0,183,23,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,27,worker,0,174,24,177,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,28,worker,0,183,25,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,29,worker,0,183,26,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,30,worker,0,191,27,196,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,31,worker,0,191,28,196,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,32,worker,0,183,29,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,33,worker,0,190,30,194,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,34,worker,0,179,31,182,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,35,worker,0,192,32,196,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,36,worker,0,183,33,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,37,worker,0,183,34,187,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,38,worker,0,183,35,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,39,worker,0,191,36,196,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,40,worker,0,182,37,187,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,41,worker,0,190,38,194,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,42,worker,0,191,39,197,6,5,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,43,worker,0,192,40,196,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,44,worker,0,190,41,194,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,45,worker,0,191,42,196,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,46,worker,0,191,43,197,6,6,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,47,worker,0,190,44,197,7,6,0.03553299492385787
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,48,worker,0,191,45,197,6,6,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,49,worker,0,191,46,197,6,5,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,4,08_fair_47_150_0.txt,50,worker,0,190,47,197,7,5,0.03553299492385787
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,4,worker,0,126,0,129,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,5,worker,0,127,2,129,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,6,worker,0,126,3,129,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,7,worker,0,125,4,127,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,8,worker,0,109,5,111,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,9,worker,0,119,6,121,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,10,worker,0,128,7,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,11,worker,0,109,8,111,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,12,worker,0,125,9,127,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,13,worker,0,127,10,129,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,14,worker,0,139,11,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,15,worker,0,114,12,116,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,16,worker,0,139,13,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,17,worker,0,126,14,129,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,18,worker,0,131,15,134,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,19,worker,0,125,16,127,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,20,worker,0,114,17,117,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,21,worker,0,126,18,129,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,22,worker,0,139,19,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,23,worker,0,128,20,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,24,worker,0,121,21,123,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,25,worker,0,125,22,127,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,26,worker,0,136,23,139,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,27,worker,0,121,24,124,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,28,worker,0,127,25,129,2,3,0.013888888888888888
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,29,worker,0,128,26,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,30,worker,0,136,27,140,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,31,worker,0,131,28,134,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,32,worker,0,126,29,129,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,33,worker,0,128,30,131,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,34,worker,0,136,31,140,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,35,worker,0,131,32,134,3,4,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,36,worker,0,136,33,140,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,37,worker,0,139,34,144,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,38,worker,0,137,35,140,3,3,0.020833333333333332
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,39,worker,0,136,36,140,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,40,worker,0,139,37,144,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,41,worker,0,136,38,140,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,42,worker,0,138,39,144,6,5,0.041666666666666664
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,43,worker,0,136,40,140,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,44,worker,0,140,41,144,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,45,worker,0,139,42,143,4,4,0.027777777777777776
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,46,worker,0,137,43,144,7,5,0.04861111111111111
+04_mfq_checked_stress,mfq,fair 44 100 0,5,09_fair_44_100_0.txt,47,worker,0,139,44,144,5,4,0.034722222222222224
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,4,worker,0,183,0,187,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,5,worker,0,183,2,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,6,worker,0,152,3,155,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,7,worker,0,184,4,187,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,8,worker,0,185,5,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,9,worker,0,185,6,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,10,worker,0,174,7,177,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,11,worker,0,182,8,185,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,12,worker,0,184,9,187,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,13,worker,0,185,10,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,14,worker,0,183,11,187,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,15,worker,0,189,12,193,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,16,worker,0,166,13,169,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,17,worker,0,189,14,193,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,18,worker,0,174,15,177,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,19,worker,0,184,16,187,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,20,worker,0,189,17,193,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,21,worker,0,185,18,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,22,worker,0,185,19,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,23,worker,0,172,20,175,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,24,worker,0,169,21,172,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,25,worker,0,184,22,187,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,26,worker,0,185,23,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,27,worker,0,185,24,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,28,worker,0,185,25,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,29,worker,0,192,26,197,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,30,worker,0,185,27,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,31,worker,0,176,28,179,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,32,worker,0,185,29,189,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,33,worker,0,180,30,183,3,4,0.015228426395939087
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,34,worker,0,185,31,189,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,35,worker,0,185,32,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,36,worker,0,191,33,197,6,5,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,37,worker,0,189,34,194,5,4,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,38,worker,0,185,35,189,4,4,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,39,worker,0,189,36,194,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,40,worker,0,185,37,189,4,5,0.02030456852791878
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,41,worker,0,189,38,194,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,42,worker,0,189,39,194,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,43,worker,0,192,40,197,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,44,worker,0,191,41,197,6,5,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,45,worker,0,192,42,197,5,5,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,46,worker,0,188,43,193,5,4,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,47,worker,0,188,44,194,6,4,0.030456852791878174
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,48,worker,0,192,45,197,5,4,0.025380710659898477
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,49,worker,0,190,46,197,7,5,0.03553299492385787
+04_mfq_checked_stress,mfq,fair 47 150 0,5,10_fair_47_150_0.txt,50,worker,0,189,47,197,8,5,0.04060913705583756
