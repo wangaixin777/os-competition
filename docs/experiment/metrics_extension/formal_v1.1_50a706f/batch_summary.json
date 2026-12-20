@@ -1,0 +1,30 @@
+[
+  {
+    "suite": "01_rr_formal",
+    "returncode": 0,
+    "result_files": [
+      "result_20261220_065124_759335.zip"
+    ]
+  },
+  {
+    "suite": "02_mfq_formal",
+    "returncode": 0,
+    "result_files": [
+      "result_20261220_070301_306612.zip"
+    ]
+  },
+  {
+    "suite": "03_mfq_innovation",
+    "returncode": 0,
+    "result_files": [
+      "result_20261220_071439_488552.zip"
+    ]
+  },
+  {
+    "suite": "04_mfq_checked_stress",
+    "returncode": 0,
+    "result_files": [
+      "result_20261220_073754_035319.zip"
+    ]
+  }
+]

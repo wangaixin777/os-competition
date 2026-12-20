@@ -1,0 +1,112 @@
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/01_cpu_4_500.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/01_cpu_4_500 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/01_cpu_4_500
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/02_io_4_8.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/02_io_4_8 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/02_io_4_8
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/03_mixed_160_24.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/03_mixed_160_24 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/03_mixed_160_24
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/04_cpu_4_500.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/04_cpu_4_500 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/04_cpu_4_500
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/05_io_4_8.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/05_io_4_8 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/05_io_4_8
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/06_mixed_160_24.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/06_mixed_160_24 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/06_mixed_160_24
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/07_cpu_4_500.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/07_cpu_4_500 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/07_cpu_4_500
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/08_io_4_8.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/08_io_4_8 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/08_io_4_8
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/09_mixed_160_24.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/09_mixed_160_24 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/09_mixed_160_24
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/10_cpu_4_500.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/10_cpu_4_500 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/10_cpu_4_500
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/11_io_4_8.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/11_io_4_8 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/11_io_4_8
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/12_mixed_160_24.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/12_mixed_160_24 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/12_mixed_160_24
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/13_cpu_4_500.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/13_cpu_4_500 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/13_cpu_4_500
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/14_io_4_8.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/14_io_4_8 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/14_io_4_8
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/15_mixed_160_24.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/15_mixed_160_24 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/individual/15_mixed_160_24
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/01_cpu_4_500.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/02_io_4_8.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/03_mixed_160_24.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/04_cpu_4_500.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/05_io_4_8.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/06_mixed_160_24.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/07_cpu_4_500.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/08_io_4_8.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/09_mixed_160_24.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/10_cpu_4_500.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/11_io_4_8.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/12_mixed_160_24.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/13_cpu_4_500.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/14_io_4_8.txt /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/raw/15_mixed_160_24.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/validated --cpus 1
+日志文件数：15
+有效 run 数：15
+工作进程记录：60 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/01_rr_formal/result_20261220_065124_759335/validated

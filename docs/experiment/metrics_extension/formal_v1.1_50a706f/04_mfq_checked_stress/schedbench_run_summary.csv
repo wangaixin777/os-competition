@@ -1,0 +1,11 @@
+﻿scheduler,file,run,scenario,workers,expected_workers,elapsed_ticks,mean_wait,mean_response,mean_turnaround,mean_cpu,mean_dispatches,weight_cpu_ratio,weight_theoretical_ratio,p95_response,throughput_workers_per_tick,jain_cpu,jain_weight_normalized,weight_lo_share,weight_hi_share,weight_lo_theory_share,weight_hi_theory_share,weight_lo_error_pp,weight_hi_error_pp,weight_ratio_error_pct
+Multi-Level Feedback Queue (MFQ),01_fair_44_100_0.txt,fair#1,fair,44,44,144,131.3,22.48,134.57,3.27,3.66,,,42,0.305556,0.902821,0.902821,,,,,,,
+Multi-Level Feedback Queue (MFQ),02_fair_47_150_0.txt,fair#1,fair,47,47,197,183.34,23.98,187.53,4.19,4.55,,,45,0.238579,0.926738,0.926738,,,,,,,
+Multi-Level Feedback Queue (MFQ),03_fair_44_100_0.txt,fair#1,fair,44,44,144,129.18,22.48,132.45,3.27,3.64,,,42,0.305556,0.885851,0.885851,,,,,,,
+Multi-Level Feedback Queue (MFQ),04_fair_47_150_0.txt,fair#1,fair,47,47,198,183.49,24.94,187.7,4.21,4.55,,,46,0.237374,0.930946,0.930946,,,,,,,
+Multi-Level Feedback Queue (MFQ),05_fair_44_100_0.txt,fair#1,fair,44,44,144,131.8,22.48,135.07,3.27,3.64,,,42,0.305556,0.885851,0.885851,,,,,,,
+Multi-Level Feedback Queue (MFQ),06_fair_47_150_0.txt,fair#1,fair,47,47,198,182.79,24.87,187,4.21,4.49,,,46,0.237374,0.935121,0.935121,,,,,,,
+Multi-Level Feedback Queue (MFQ),07_fair_44_100_0.txt,fair#1,fair,44,44,144,128.64,22.48,131.91,3.27,3.61,,,42,0.305556,0.86631,0.86631,,,,,,,
+Multi-Level Feedback Queue (MFQ),08_fair_47_150_0.txt,fair#1,fair,47,47,197,182.94,23.98,187.13,4.19,4.68,,,45,0.238579,0.941532,0.941532,,,,,,,
+Multi-Level Feedback Queue (MFQ),09_fair_44_100_0.txt,fair#1,fair,44,44,144,129.55,22.48,132.82,3.27,3.66,,,42,0.305556,0.892562,0.892562,,,,,,,
+Multi-Level Feedback Queue (MFQ),10_fair_47_150_0.txt,fair#1,fair,47,47,197,184,23.98,188.19,4.19,4.49,,,45,0.238579,0.935134,0.935134,,,,,,,

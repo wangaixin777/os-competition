@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "case": "cpu 4 500",
+      "state": "VALIDATED",
+      "wall_seconds": 98.65,
+      "log": "01_cpu_4_500.txt"
+    },
+    {
+      "case": "io 4 8",
+      "state": "VALIDATED",
+      "wall_seconds": 6.64,
+      "log": "02_io_4_8.txt"
+    },
+    {
+      "case": "mixed 160 24",
+      "state": "VALIDATED",
+      "wall_seconds": 31.63,
+      "log": "03_mixed_160_24.txt"
+    },
+    {
+      "case": "cpu 4 500",
+      "state": "VALIDATED",
+      "wall_seconds": 98.65,
+      "log": "04_cpu_4_500.txt"
+    },
+    {
+      "case": "io 4 8",
+      "state": "VALIDATED",
+      "wall_seconds": 6.63,
+      "log": "05_io_4_8.txt"
+    },
+    {
+      "case": "mixed 160 24",
+      "state": "VALIDATED",
+      "wall_seconds": 31.63,
+      "log": "06_mixed_160_24.txt"
+    },
+    {
+      "case": "cpu 4 500",
+      "state": "VALIDATED",
+      "wall_seconds": 98.64,
+      "log": "07_cpu_4_500.txt"
+    },
+    {
+      "case": "io 4 8",
+      "state": "VALIDATED",
+      "wall_seconds": 6.64,
+      "log": "08_io_4_8.txt"
+    },
+    {
+      "case": "mixed 160 24",
+      "state": "VALIDATED",
+      "wall_seconds": 31.63,
+      "log": "09_mixed_160_24.txt"
+    },
+    {
+      "case": "cpu 4 500",
+      "state": "VALIDATED",
+      "wall_seconds": 98.65,
+      "log": "10_cpu_4_500.txt"
+    },
+    {
+      "case": "io 4 8",
+      "state": "VALIDATED",
+      "wall_seconds": 6.64,
+      "log": "11_io_4_8.txt"
+    },
+    {
+      "case": "mixed 160 24",
+      "state": "VALIDATED",
+      "wall_seconds": 31.63,
+      "log": "12_mixed_160_24.txt"
+    },
+    {
+      "case": "cpu 4 500",
+      "state": "VALIDATED",
+      "wall_seconds": 98.65,
+      "log": "13_cpu_4_500.txt"
+    },
+    {
+      "case": "io 4 8",
+      "state": "VALIDATED",
+      "wall_seconds": 6.64,
+      "log": "14_io_4_8.txt"
+    },
+    {
+      "case": "mixed 160 24",
+      "state": "VALIDATED",
+      "wall_seconds": 31.62,
+      "log": "15_mixed_160_24.txt"
+    }
+  ],
+  "state": "PASS",
+  "manifest": {
+    "schema": 1,
+    "base_commit": "50a706f05f364459bce8ec29e02aeaf5265e851b",
+    "frozen_source_commit": "5fe96b93d46482ca403578c80e006c8e3ef46b3b",
+    "overlay": [],
+    "mfq_trace": 0,
+    "timeout": 900,
+    "rounds": 5,
+    "name": "01_rr_formal",
+    "scheduler": "rr",
+    "cpus": 1,
+    "mfq_check": 0,
+    "cases": [
+      "cpu 4 500",
+      "io 4 8",
+      "mixed 160 24",
+      "cpu 4 500",
+      "io 4 8",
+      "mixed 160 24",
+      "cpu 4 500",
+      "io 4 8",
+      "mixed 160 24",
+      "cpu 4 500",
+      "io 4 8",
+      "mixed 160 24",
+      "cpu 4 500",
+      "io 4 8",
+      "mixed 160 24"
+    ],
+    "sha256": {
+      "source.tar": "6a70decb80cbf2b4368d62dcb8bab5a342ca82c3f4a536df37ffebf69fdbd180",
+      "__main__.py": "dbce4c6263121a15a93694e2d0ed13a0d8d50c50421205e53f9e55b2d4decd1b"
+    }
+  }
+}

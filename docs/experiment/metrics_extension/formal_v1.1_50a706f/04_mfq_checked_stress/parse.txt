@@ -1,0 +1,77 @@
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/01_fair_44_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/01_fair_44_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：44 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/01_fair_44_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/02_fair_47_150_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/02_fair_47_150_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：47 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/02_fair_47_150_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/03_fair_44_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/03_fair_44_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：44 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/03_fair_44_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/04_fair_47_150_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/04_fair_47_150_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：47 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/04_fair_47_150_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/05_fair_44_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/05_fair_44_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：44 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/05_fair_44_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/06_fair_47_150_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/06_fair_47_150_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：47 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/06_fair_47_150_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/07_fair_44_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/07_fair_44_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：44 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/07_fair_44_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/08_fair_47_150_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/08_fair_47_150_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：47 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/08_fair_47_150_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/09_fair_44_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/09_fair_44_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：44 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/09_fair_44_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/10_fair_47_150_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/10_fair_47_150_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：47 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/individual/10_fair_47_150_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/01_fair_44_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/02_fair_47_150_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/03_fair_44_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/04_fair_47_150_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/05_fair_44_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/06_fair_47_150_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/07_fair_44_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/08_fair_47_150_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/09_fair_44_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/raw/10_fair_47_150_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/validated --cpus 1
+日志文件数：10
+有效 run 数：10
+工作进程记录：455 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/04_mfq_checked_stress/result_20261220_073754_035319/validated

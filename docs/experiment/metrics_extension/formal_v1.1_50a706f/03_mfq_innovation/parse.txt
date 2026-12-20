@@ -1,0 +1,112 @@
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/01_fair_4_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/01_fair_4_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/01_fair_4_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/02_weight_0_10_1000.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/02_weight_0_10_1000 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/02_weight_0_10_1000
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/03_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/03_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/03_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/04_fair_4_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/04_fair_4_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/04_fair_4_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/05_weight_0_10_1000.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/05_weight_0_10_1000 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/05_weight_0_10_1000
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/06_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/06_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/06_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/07_fair_4_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/07_fair_4_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/07_fair_4_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/08_weight_0_10_1000.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/08_weight_0_10_1000 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/08_weight_0_10_1000
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/09_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/09_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/09_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/10_fair_4_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/10_fair_4_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/10_fair_4_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/11_weight_0_10_1000.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/11_weight_0_10_1000 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/11_weight_0_10_1000
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/12_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/12_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/12_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/13_fair_4_100_0.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/13_fair_4_100_0 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：4 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/13_fair_4_100_0
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/14_weight_0_10_1000.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/14_weight_0_10_1000 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/14_weight_0_10_1000
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/15_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/15_yieldgame_300 --cpus 1
+日志文件数：1
+有效 run 数：1
+工作进程记录：2 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/individual/15_yieldgame_300
+
+$ python3 -B docs/experiment/scripts/analyze_schedbench_logs.py --logs /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/01_fair_4_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/02_weight_0_10_1000.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/03_yieldgame_300.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/04_fair_4_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/05_weight_0_10_1000.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/06_yieldgame_300.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/07_fair_4_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/08_weight_0_10_1000.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/09_yieldgame_300.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/10_fair_4_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/11_weight_0_10_1000.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/12_yieldgame_300.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/13_fair_4_100_0.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/14_weight_0_10_1000.txt /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/raw/15_yieldgame_300.txt --out-dir /mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/validated --cpus 1
+日志文件数：15
+有效 run 数：15
+工作进程记录：40 条
+问题数：0
+输出目录：/mnt/cgshare/batch_1220_20261220_065124_662330/03_mfq_innovation/result_20261220_071439_488552/validated

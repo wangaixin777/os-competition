@@ -1,0 +1,101 @@
+
+$ mkfs.vfat -F 32 /tmp/xv6-exchange-0hh4bvq8/fs.img
+mkfs.fat 4.2 (2021-01-31)
+
+$ mmd -i /tmp/xv6-exchange-0hh4bvq8/fs.img ::/bin
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img README.md ::/README
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img README.md ::/README.md
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_cat ::/cat
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_cat ::/bin/cat
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_echo ::/echo
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_echo ::/bin/echo
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_find ::/find
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_find ::/bin/find
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_grep ::/grep
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_grep ::/bin/grep
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_halt ::/halt
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_halt ::/bin/halt
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_init ::/init
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_init ::/bin/init
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_kill ::/kill
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_kill ::/bin/kill
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_loadtest ::/loadtest
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_loadtest ::/bin/loadtest
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_ls ::/ls
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_ls ::/bin/ls
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_mfqtest ::/mfqtest
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_mfqtest ::/bin/mfqtest
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_mkdir ::/mkdir
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_mkdir ::/bin/mkdir
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_mv ::/mv
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_mv ::/bin/mv
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_rm ::/rm
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_rm ::/bin/rm
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_schedbench ::/schedbench
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_schedbench ::/bin/schedbench
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_schedtest ::/schedtest
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_schedtest ::/bin/schedtest
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_sh ::/sh
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_sh ::/bin/sh
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_sleep ::/sleep
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_sleep ::/bin/sleep
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_statcollect ::/statcollect
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_statcollect ::/bin/statcollect
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_strace ::/strace
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_strace ::/bin/strace
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_test ::/test
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_test ::/bin/test
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_usertests ::/usertests
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_usertests ::/bin/usertests
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_wc ::/wc
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_wc ::/bin/wc
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_xargs ::/xargs
+
+$ mcopy -i /tmp/xv6-exchange-0hh4bvq8/fs.img /tmp/xv6-exchange-0hh4bvq8/xv6-user/_xargs ::/bin/xargs

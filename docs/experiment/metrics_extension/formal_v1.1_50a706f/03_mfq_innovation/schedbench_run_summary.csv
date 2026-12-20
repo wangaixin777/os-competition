@@ -1,0 +1,16 @@
+﻿scheduler,file,run,scenario,workers,expected_workers,elapsed_ticks,mean_wait,mean_response,mean_turnaround,mean_cpu,mean_dispatches,weight_cpu_ratio,weight_theoretical_ratio,p95_response,throughput_workers_per_tick,jain_cpu,jain_weight_normalized,weight_lo_share,weight_hi_share,weight_lo_theory_share,weight_hi_theory_share,weight_lo_error_pp,weight_hi_error_pp,weight_ratio_error_pct
+Multi-Level Feedback Queue (MFQ),01_fair_4_100_0.txt,fair#1,fair,4,4,104,77.75,2.25,103.75,26,6.25,,,4,0.038462,0.987582,0.987582,,,,,,,
+Multi-Level Feedback Queue (MFQ),02_weight_0_10_1000.txt,weight#1,weight,2,2,1005,500,1,1002.5,502.5,71,8.5714,9.3091,2,0.00199,0.6151,0.998301,0.895522,0.104478,0.902998,0.097002,-0.747585,0.747585,-7.924107
+Multi-Level Feedback Queue (MFQ),03_yieldgame_300.txt,yieldgame#1,yieldgame,2,2,300,162.5,0,300,137.5,115127,,,0,0.006667,,,,,,,,,
+Multi-Level Feedback Queue (MFQ),04_fair_4_100_0.txt,fair#1,fair,4,4,104,77.5,2.25,103.5,26,6.25,,,4,0.038462,0.996315,0.996315,,,,,,,
+Multi-Level Feedback Queue (MFQ),05_weight_0_10_1000.txt,weight#1,weight,2,2,1005,500,1,1002.5,502.5,71,8.5714,9.3091,2,0.00199,0.6151,0.998301,0.895522,0.104478,0.902998,0.097002,-0.747585,0.747585,-7.924107
+Multi-Level Feedback Queue (MFQ),06_yieldgame_300.txt,yieldgame#1,yieldgame,2,2,300,167.5,0,300,132.5,116317.5,,,0,0.006667,,,,,,,,,
+Multi-Level Feedback Queue (MFQ),07_fair_4_100_0.txt,fair#1,fair,4,4,104,77,2.25,103,26,6.25,,,4,0.038462,0.994118,0.994118,,,,,,,
+Multi-Level Feedback Queue (MFQ),08_weight_0_10_1000.txt,weight#1,weight,2,2,1005,500,1,1002.5,502.5,71,8.5714,9.3091,2,0.00199,0.6151,0.998301,0.895522,0.104478,0.902998,0.097002,-0.747585,0.747585,-7.924107
+Multi-Level Feedback Queue (MFQ),09_yieldgame_300.txt,yieldgame#1,yieldgame,2,2,300,165.5,0,300,134.5,116552.5,,,0,0.006667,,,,,,,,,
+Multi-Level Feedback Queue (MFQ),10_fair_4_100_0.txt,fair#1,fair,4,4,104,77.5,2.25,103.5,26,6.25,,,4,0.038462,0.996315,0.996315,,,,,,,
+Multi-Level Feedback Queue (MFQ),11_weight_0_10_1000.txt,weight#1,weight,2,2,1005,500,1,1002.5,502.5,71,8.5714,9.3091,2,0.00199,0.6151,0.998301,0.895522,0.104478,0.902998,0.097002,-0.747585,0.747585,-7.924107
+Multi-Level Feedback Queue (MFQ),12_yieldgame_300.txt,yieldgame#1,yieldgame,2,2,300,167,0,300,133,116237,,,0,0.006667,,,,,,,,,
+Multi-Level Feedback Queue (MFQ),13_fair_4_100_0.txt,fair#1,fair,4,4,104,77.5,2.25,103.5,26,6.25,,,4,0.038462,0.987582,0.987582,,,,,,,
+Multi-Level Feedback Queue (MFQ),14_weight_0_10_1000.txt,weight#1,weight,2,2,1005,500,1,1002.5,502.5,71,8.5714,9.3091,2,0.00199,0.6151,0.998301,0.895522,0.104478,0.902998,0.097002,-0.747585,0.747585,-7.924107
+Multi-Level Feedback Queue (MFQ),15_yieldgame_300.txt,yieldgame#1,yieldgame,2,2,300,166,0,300,134,116497,,,0,0.006667,,,,,,,,,

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "base_commit": "50a706f05f364459bce8ec29e02aeaf5265e851b",
+  "frozen_source_commit": "5fe96b93d46482ca403578c80e006c8e3ef46b3b",
+  "overlay": [],
+  "mfq_trace": 0,
+  "timeout": 900,
+  "rounds": 5,
+  "name": "03_mfq_innovation",
+  "scheduler": "mfq",
+  "cpus": 1,
+  "mfq_check": 0,
+  "cases": [
+    "fair 4 100 0",
+    "weight 0 10 1000",
+    "yieldgame 300",
+    "fair 4 100 0",
+    "weight 0 10 1000",
+    "yieldgame 300",
+    "fair 4 100 0",
+    "weight 0 10 1000",
+    "yieldgame 300",
+    "fair 4 100 0",
+    "weight 0 10 1000",
+    "yieldgame 300",
+    "fair 4 100 0",
+    "weight 0 10 1000",
+    "yieldgame 300"
+  ],
+  "sha256": {
+    "source.tar": "6a70decb80cbf2b4368d62dcb8bab5a342ca82c3f4a536df37ffebf69fdbd180",
+    "__main__.py": "dbce4c6263121a15a93694e2d0ed13a0d8d50c50421205e53f9e55b2d4decd1b"
+  }
+}
