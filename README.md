@@ -12,7 +12,7 @@
 | 队伍 ID | T2026102569912738 |
 | 队伍名 | 我与发际线作对 |
 | 仓库地址 | https://gitlab.eduxiji.net/T2026102569912738/project3331746-420429.git |
-| 冻结版本 | v1.1（源码提交 `5fe96b9`，见 [v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)） |
+| 冻结版本 | v1.1（标签 `v1.1`；源码冻结 `5fe96b9`，交付修复 `ab12478`，五轮实验采集 `50a706f`，见 [v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)） |
 
 **题目内容**：本实验源自 2026“101”计划操作系统基础训练营 Lab3 实验。在 xv6-riscv 原生 Lab3 调度实验基础上，构建机制与策略分离的可插拔调度框架，提供 RR 基线调度与四级 MFQ（多级反馈队列）两套策略；在 MFQ 中实现时间片降级、Aging 晋升、I/O 唤醒晋升、基于虚拟运行时间 `vruntime` 的权重 Nice、主动 `yield()` 防让出操控与队列/预约表不变量自检，并配套 `mfqtest`、`schedbench`、`statcollect` 与自动化日志解析工具完成功能、性能和可靠性验证。
 
@@ -21,9 +21,9 @@
 ## 文档导航
 
 - **赛题实验指导书**：[Lab3 调度模块实验指导书.docx](docs/release/Lab3%20调度模块实验指导书.docx)（本赛题实验原理、实现指导、测试方法与预期输出）
-- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)
+- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)、[A 组 AI 辅助使用记录](docs/release/A组-AI辅助使用记录.md)、[B 组 AI 辅助使用记录](docs/release/B组-AI辅助使用记录.md)
 - **设计文档总览**：[docs/design/](docs/design/)（接口、MFQ 参数、权重 `vruntime`、PCB/锁顺序与 `leave` 钩子）
-- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)
+- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[v1.1 五轮正式实验报告](docs/experiment/metrics_extension/formal_v1.1_50a706f/v1.1五轮正式实验报告.md)、[冻结版本与交付一致性核对](docs/experiment/metrics_extension/formal_v1.1_50a706f/冻结版本与交付一致性核对.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)
 - **复现与环境**：[实验复现操作指南](docs/release/实验复现操作指南.md)、[实验环境与构建配置说明](docs/release/实验环境与构建配置说明.md)
 - **回归与复核记录**：[A-防让出操控复核](docs/test/A-防让出操控复核.md)、[A-权重Nice-回归记录](docs/test/A-权重Nice-回归记录.md)、[B-权重Nice-份额复核](docs/test/B-权重Nice-份额复核.md)
 
@@ -50,6 +50,14 @@
 - `07-PCB字段与锁顺序复核.md`：PCB 字段、锁顺序与权重 Nice 复核
 - `08-让出与阻塞区分钩子设计.md`：`leave` 钩子、`yield` 系统调用与防让出操控契约
 - [09-冻结版算法设计与局限性](docs/design/09-冻结版算法设计与局限性.md)：v1.1 算法设计、创新点与局限性
+
+## 实验创新点
+
+1. **机制与策略分离的可对照实验框架**：将入队、选取、时钟与离开 CPU 的操作统一到 `sched_ops` 接口，在同一套进程机制下通过编译开关切换 RR 基线与 MFQ，保留原教学占位接口行为，便于对同一负载与同一 PID 做策略对照。
+2. **多级反馈与权重份额分层处理**：I/O 唤醒晋升、时间片降级与 Aging 决定进程所在的队列层级；同级按加权 `vruntime` 选择，权重按 `round(1024 × 1.25^(-nice))` 结算；跨级迁移保留完整 `vruntime`，配合单调基准与睡眠信用上限约束新进程初始值与长时间睡眠后的优先机会。
+3. **Aging 与权重公平兼容**：Aging 仅晋升等待达到 32 tick 且同级队列及运行预约表中均无更小 `vruntime` 的进程，避免把按权重正常等待的低权重进程错误抬升，保持权重份额。
+4. **主动让出防操控**：通过 `sched_ops.leave` 区分主动 `yield()` 与阻塞 `sleep()`，并新增 `yield()`/`SYS_yield`（32）；主动让出按实际运行时间累计扣减 `mfq_budget`，未耗尽预算结转下次，累计耗尽才降级，防止频繁让出保留高优先级队列资格；真实阻塞唤醒保留晋升与睡眠信用限制。
+5. **可观测、可自检、可复算**：`sched_stat`/`statcollect` 导出 `CSTAT` 与队列快照，`mfq_trace`/`mfq_check` 可按需开关；`mfqtest`、`schedbench` 与日志解析/可视化脚本形成完整验收链；v1.1 冻结版 55 项五轮正式实验（615 条 worker）已独立复算并归档，覆盖权重份额（实测约 8.57:1，理论 9.31:1）、防让出（让出者平均约 45.78%）、同权公平与接近进程表上限的队列自检压力验证。
 
 ## 系统逻辑图
 
@@ -230,6 +238,7 @@ make run CPUS=1 scheduler=rr
 | 权重 Nice 与 `vruntime` | `e408007`、`23dedff`、`6c973db`、`49da056` | 权重 Nice、跨级保留 `vruntime`、同级最小 `vruntime` 与睡眠信用限制 |
 | 防让出操控与自检 | `21a9b1c`、`c5b0ef3`、`33b87c9`、`16eda4a`、`3d3a13f` | `leave` 钩子区分 `yield`/阻塞，主动让出预算累计，`MFQ_CHECK` 队列不变量自检，`SYS_yield` |
 | 交付与专项验证 | `a4a5767`、`d47514c`、`b64200f`、`41df683`、`5fe96b9` | 赛题实验指导书、防让出操控/压力专项复核、双工程交付说明与 v1.1 冻结材料 |
+| v1.1 交付冻结 | `ab12478`、`6ca39f6`、`50a706f`、`517a294`、`5377433`、`8386305`、`601e458` | `Makefile` 的 `README.md` 修复、算法创新/局限定稿、B 组 AI 记录、v1.1 五轮正式实验（55 项/615 worker）、复算图表与版本一致性核对 |
 
 ## 作品演示视频
 
