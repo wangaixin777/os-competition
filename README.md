@@ -21,34 +21,34 @@
 ## 文档导航
 
 - **赛题实验指导书**：[Lab3 调度模块实验指导书.docx](docs/release/Lab3%20调度模块实验指导书.docx)（本赛题实验原理、实现指导、测试方法与预期输出）
-- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)、[A 组 AI 辅助使用记录](docs/release/A组-AI辅助使用记录.md)、[B 组 AI 辅助使用记录](docs/release/B组-AI辅助使用记录.md)
+- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[工程整理与交付说明](docs/release/工程整理与交付说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)、[A 组 AI 辅助使用记录](docs/release/A组-AI辅助使用记录.md)、[B 组 AI 辅助使用记录](docs/release/B组-AI辅助使用记录.md)、[C 组 AI 辅助使用记录](docs/release/C组-AI辅助使用记录.md)、[C 组最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/C组_12.21最终运行验收报告.md)
 - **设计文档总览**：[docs/design/](docs/design/)（接口、MFQ 参数、权重 `vruntime`、PCB/锁顺序与 `leave` 钩子）
-- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[v1.1 五轮正式实验报告](docs/experiment/metrics_extension/formal_v1.1_50a706f/v1.1五轮正式实验报告.md)、[冻结版本与交付一致性核对](docs/experiment/metrics_extension/formal_v1.1_50a706f/冻结版本与交付一致性核对.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)
-- **复现与环境**：[实验复现操作指南](docs/release/实验复现操作指南.md)、[实验环境与构建配置说明](docs/release/实验环境与构建配置说明.md)
-- **回归与复核记录**：[A-防让出操控复核](docs/test/A-防让出操控复核.md)、[A-权重Nice-回归记录](docs/test/A-权重Nice-回归记录.md)、[B-权重Nice-份额复核](docs/test/B-权重Nice-份额复核.md)
+- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[v1.1 五轮正式实验报告](docs/experiment/metrics_extension/formal_v1.1_50a706f/v1.1五轮正式实验报告.md)、[冻结版本与交付一致性核对](docs/experiment/metrics_extension/formal_v1.1_50a706f/冻结版本与交付一致性核对.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[C 组最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/C组_12.21最终运行验收报告.md)
+- **复现与环境**：[实验复现操作指南](docs/release/实验复现操作指南.md)、[实验环境与构建配置说明](docs/release/实验环境与构建配置说明.md)、[环境依赖检查.sh](docs/release/环境依赖检查.sh)
+- **回归与复核记录**：[A-防让出操控复核](docs/test/A-防让出操控复核.md)、[A-权重Nice-回归记录](docs/test/A-权重Nice-回归记录.md)、[B-权重Nice-份额复核](docs/test/B-权重Nice-份额复核.md)、[A-v1.1-RR-fs-run](docs/test/A-v1.1-RR-fs-run.txt)、[A-v1.1-MFQ-cpu2-check](docs/test/A-v1.1-MFQ-cpu2-check.txt)
 
 ## 项目简介
 
 核心目标是在不改变进程状态机、上下文切换与锁机制的前提下，将调度算法做成可插拔的策略模块：
 
-- **机制与策略分离**：`kernel/proc.c` 只保留通用进程机制与 `sched_ops` 调用，不再出现具体算法分支；策略通过 `kernel/include/sched.h` 中的统一接口注册。
-- **RR 基线调度**：`kernel/sched_rr.c` 复现原生轮转调度，作为回归基线；`schedtest` 中原教学占位接口行为保持不变。
-- **MFQ 多级反馈队列**：`kernel/sched_mfq.c` 实现 Q0~Q3 四级队列，时间片 1 / 2 / 4 / 8 tick；时间片耗尽降级；队列等待 32 tick 触发 Aging 晋升；真实 I/O 唤醒晋升一级。
+- **机制与策略分离**：[`kernel/proc.c`](kernel/proc.c) 只保留通用进程机制与 `sched_ops` 调用，不再出现具体算法分支；策略通过 [`kernel/include/sched.h`](kernel/include/sched.h) 中的统一接口注册。
+- **RR 基线调度**：[`kernel/sched_rr.c`](kernel/sched_rr.c) 复现原生轮转调度，作为回归基线；`schedtest` 中原教学占位接口行为保持不变。
+- **MFQ 多级反馈队列**：[`kernel/sched_mfq.c`](kernel/sched_mfq.c) 实现 Q0~Q3 四级队列，时间片 1 / 2 / 4 / 8 tick；时间片耗尽降级；队列等待 32 tick 触发 Aging 晋升；真实 I/O 唤醒晋升一级。
 - **权重 Nice / vruntime**：同级队列按最小加权 `vruntime` 选择；按 `round(1024 × 1.25^(-nice))` 权重结算实际 CPU 时间；新进程以目标级基准初始化，跨级迁移保留完整 `vruntime`，阻塞唤醒限制睡眠信用，避免长期休眠后抢占或饿死。
 - **主动让出防操控**：`sched_ops.leave` 区分主动 `yield()` 与阻塞 `sleep()`；主动让出按实际运行周期扣除 `mfq_budget`，累计耗尽才降级，避免反复让出保留高队列资格。新增 `SYS_yield`（32）用户接口。
 - **可观测性与自检**：`nice` 调整优先级，`sched_stat` 导出 `CSTAT` 进程统计与 `QUEUE,Q0..Q3` 队列快照；`mfq_trace=1` 输出调度跟踪，`mfq_check=1` 开启队列/预约表不变量自检。
 - **测试与压测程序**：`mfqtest`（基础并发 / `nice` / `wake` / `aging` / `mixed` / `share`）、`schedbench`（`cpu/io/mixed/fair/weight/yieldgame/stat` 统一基准入口）、`schedtest`、`statcollect`、`loadtest` 等。
 
-程序设计细节与接口约定见 `docs/design/`：
+程序设计细节与接口约定见 [docs/design/](docs/design/)：
 
-- `01-调度器抽象层设计说明.md`：抽象层结构与文件职责
-- `02-调度抽象层接口对齐说明.md`：接口与双实现对齐状态
-- `03-编译启动与模式切换说明.md`：模式切换与启动行为
-- `04-MFQ 核心参数冻结说明.md`：队列、时间片、Aging、Nice 参数
-- `05-权重Nice与vruntime设计草案.md`：权重 Nice 设计
-- `06-调度接口冻结说明.md`：`sched_ops` 冻结契约、调用上下文与锁规则
-- `07-PCB字段与锁顺序复核.md`：PCB 字段、锁顺序与权重 Nice 复核
-- `08-让出与阻塞区分钩子设计.md`：`leave` 钩子、`yield` 系统调用与防让出操控契约
+- [01-调度器抽象层设计说明.md](docs/design/01-调度器抽象层设计说明.md)：抽象层结构与文件职责
+- [02-调度抽象层接口对齐说明.md](docs/design/02-调度抽象层接口对齐说明.md)：接口与双实现对齐状态
+- [03-编译启动与模式切换说明.md](docs/design/03-编译启动与模式切换说明.md)：模式切换与启动行为
+- [04-MFQ 核心参数冻结说明.md](docs/design/04-MFQ%20核心参数冻结说明.md)：队列、时间片、Aging、Nice 参数
+- [05-权重Nice与vruntime设计草案.md](docs/design/05-权重Nice与vruntime设计草案.md)：权重 Nice 设计
+- [06-调度接口冻结说明.md](docs/design/06-调度接口冻结说明.md)：`sched_ops` 冻结契约、调用上下文与锁规则
+- [07-PCB字段与锁顺序复核.md](docs/design/07-PCB字段与锁顺序复核.md)：PCB 字段、锁顺序与权重 Nice 复核
+- [08-让出与阻塞区分钩子设计.md](docs/design/08-让出与阻塞区分钩子设计.md)：`leave` 钩子、`yield` 系统调用与防让出操控契约
 - [09-冻结版算法设计与局限性](docs/design/09-冻结版算法设计与局限性.md)：v1.1 算法设计、创新点与局限性
 
 ## 实验创新点
@@ -175,7 +175,7 @@ make run CPUS=1 scheduler=mfq mfq_trace=1
 -> / $ statcollect
 ```
 
-`schedbench` 串口日志可交给 `docs/experiment/scripts/analyze_schedbench_logs.py` 解析出每个 worker 的 `cpu_share`；批量运行时也可使用 `docs/experiment/scripts/run_qemu.sh` 配合完成标记自动退出 QEMU。
+`schedbench` 串口日志可交给 [`analyze_schedbench_logs.py`](docs/experiment/scripts/analyze_schedbench_logs.py) 解析出每个 worker 的 `cpu_share`；批量运行时也可使用 [`run_qemu.sh`](docs/experiment/scripts/run_qemu.sh) 配合完成标记自动退出 QEMU。
 
 RR 基线：
 
@@ -189,21 +189,21 @@ make run CPUS=1 scheduler=rr
 
 | 路径 | 说明 |
 | --- | --- |
-| `kernel/include/sched.h` | 调度器统一接口 `struct sched_ops`、`sched_leave_reason`、`sched_tick()` 声明 |
-| `kernel/sched.c` | `current_scheduler` 定义、编译期模式选择与启动标识打印 |
-| `kernel/sched_rr.c` | RR 轮转基线实现 |
-| `kernel/sched_mfq.c` | MFQ 与权重 Nice（队列、时间片预算、Aging、唤醒晋升、`vruntime`、睡眠信用、`mfq_leave` 防让出、`MFQ_CHECK` 不变量） |
-| `kernel/proc.c` | 进程状态机、调度主循环、`yield_current/sched_tick/setnice`、`leave` 调用点、统计与 `account` 结算 |
-| `kernel/trap.c` | 时钟中断入口，接入 `sched_tick()` |
-| `kernel/sysproc.c` / `kernel/syscall.c` | `nice`、`sched_stat`、`yield` 等系统调用实现、注册与参数校验 |
-| `kernel/include/proc.h` | PCB 字段（统计、调度、`mfq_budget`、`vruntime` 相关字段） |
-| `xv6-user/mfqtest.c` | MFQ 专项与权重份额测试 |
-| `xv6-user/schedbench.c` | 统一调度基准入口（cpu/io/mixed/fair/weight/yieldgame/stat） |
-| `xv6-user/statcollect.c` | 调度统计输出工具 |
-| `docs/design/` | 调度器设计、接口冻结、PCB/锁复核与 `leave` 钩子契约文档 |
-| `docs/experiment/scripts/` | `schedbench` 日志解析脚本与 QEMU 运行助手 |
-| `docs/test/` | 构建日志、双模式/权重/防让出回归记录与完成检查 |
-| `Makefile` | 构建、模式切换、调试开关、文件系统镜像与 QEMU 启动入口 |
+| [`kernel/include/sched.h`](kernel/include/sched.h) | 调度器统一接口 `struct sched_ops`、`sched_leave_reason`、`sched_tick()` 声明 |
+| [`kernel/sched.c`](kernel/sched.c) | `current_scheduler` 定义、编译期模式选择与启动标识打印 |
+| [`kernel/sched_rr.c`](kernel/sched_rr.c) | RR 轮转基线实现 |
+| [`kernel/sched_mfq.c`](kernel/sched_mfq.c) | MFQ 与权重 Nice（队列、时间片预算、Aging、唤醒晋升、`vruntime`、睡眠信用、`mfq_leave` 防让出、`MFQ_CHECK` 不变量） |
+| [`kernel/proc.c`](kernel/proc.c) | 进程状态机、调度主循环、`yield_current/sched_tick/setnice`、`leave` 调用点、统计与 `account` 结算 |
+| [`kernel/trap.c`](kernel/trap.c) | 时钟中断入口，接入 `sched_tick()` |
+| [`kernel/sysproc.c`](kernel/sysproc.c) / [`kernel/syscall.c`](kernel/syscall.c) | `nice`、`sched_stat`、`yield` 等系统调用实现、注册与参数校验 |
+| [`kernel/include/proc.h`](kernel/include/proc.h) | PCB 字段（统计、调度、`mfq_budget`、`vruntime` 相关字段） |
+| [`xv6-user/mfqtest.c`](xv6-user/mfqtest.c) | MFQ 专项与权重份额测试 |
+| [`xv6-user/schedbench.c`](xv6-user/schedbench.c) | 统一调度基准入口（cpu/io/mixed/fair/weight/yieldgame/stat） |
+| [`xv6-user/statcollect.c`](xv6-user/statcollect.c) | 调度统计输出工具 |
+| [`docs/design/`](docs/design/) | 调度器设计、接口冻结、PCB/锁复核与 `leave` 钩子契约文档 |
+| [`docs/experiment/scripts/`](docs/experiment/scripts/) | `schedbench` 日志解析脚本与 QEMU 运行助手 |
+| [`docs/test/`](docs/test/) | 构建日志、双模式/权重/防让出回归记录与完成检查 |
+| [`Makefile`](Makefile) | 构建、模式切换、调试开关、文件系统镜像与 QEMU 启动入口 |
 
 ## 系统调用
 
@@ -216,13 +216,15 @@ make run CPUS=1 scheduler=rr
 
 ## 验证文档
 
-- 双模式编译与启动回归记录：`docs/test/A-双模式回归记录.md`
-- 双模式编译日志：`docs/test/A-双模式编译-mfq.txt`、`docs/test/A-双模式编译-rr.txt`
-- 双模式运行日志：`docs/test/A-运行-mfq.txt`、`docs/test/A-运行-rr.txt`
-- 权重 Nice 编译日志：`docs/test/A-权重Nice-编译-mfq.txt`、`docs/test/A-权重Nice-编译-rr.txt`
-- 权重 Nice 专项回归：`docs/test/A-权重Nice-回归记录.md`
-- 防让出操控/队列不变量复核：`docs/test/A-防让出操控复核.md`（含 `CPUS=1/2` 日志）
-- 历史正式实验数据与报告：`docs/experiment/`、`docs/release/`
+- 双模式编译与启动回归记录：[A-双模式回归记录](docs/test/A-双模式回归记录.md)
+- 双模式编译日志：[A-双模式编译-mfq](docs/test/A-双模式编译-mfq.txt)、[A-双模式编译-rr](docs/test/A-双模式编译-rr.txt)
+- 双模式运行日志：[A-运行-mfq](docs/test/A-运行-mfq.txt)、[A-运行-rr](docs/test/A-运行-rr.txt)
+- 权重 Nice 编译日志：[A-权重Nice-编译-mfq](docs/test/A-权重Nice-编译-mfq.txt)、[A-权重Nice-编译-rr](docs/test/A-权重Nice-编译-rr.txt)
+- 权重 Nice 专项回归：[A-权重Nice-回归记录](docs/test/A-权重Nice-回归记录.md)
+- 防让出操控/队列不变量复核：[A-防让出操控复核](docs/test/A-防让出操控复核.md)（含 `CPUS=1/2` 配置日志）
+- v1.1 `make fs` 与 QEMU 实跑日志：[A-v1.1-RR-fs-run](docs/test/A-v1.1-RR-fs-run.txt)、[A-v1.1-MFQ-cpu2-check](docs/test/A-v1.1-MFQ-cpu2-check.txt)
+- C 组最终运行验收：[C 组最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/C组_12.21最终运行验收报告.md)
+- 历史正式实验数据与报告：[docs/experiment/](docs/experiment/)、[docs/release/](docs/release/)
 
 ## 开发日志
 
@@ -238,7 +240,8 @@ make run CPUS=1 scheduler=rr
 | 权重 Nice 与 `vruntime` | `e408007`、`23dedff`、`6c973db`、`49da056` | 权重 Nice、跨级保留 `vruntime`、同级最小 `vruntime` 与睡眠信用限制 |
 | 防让出操控与自检 | `21a9b1c`、`c5b0ef3`、`33b87c9`、`16eda4a`、`3d3a13f` | `leave` 钩子区分 `yield`/阻塞，主动让出预算累计，`MFQ_CHECK` 队列不变量自检，`SYS_yield` |
 | 交付与专项验证 | `a4a5767`、`d47514c`、`b64200f`、`41df683`、`5fe96b9` | 赛题实验指导书、防让出操控/压力专项复核、双工程交付说明与 v1.1 冻结材料 |
-| v1.1 交付冻结 | `ab12478`、`6ca39f6`、`50a706f`、`517a294`、`5377433`、`8386305`、`601e458` | `Makefile` 的 `README.md` 修复、算法创新/局限定稿、B 组 AI 记录、v1.1 五轮正式实验（55 项/615 worker）、复算图表与版本一致性核对 |
+| v1.1 交付冻结 | `ab12478`、`6ca39f6`、`50a706f`、`517a294`、`5377433`、`8386305`、`601e458` | [`Makefile`](Makefile) 的 [`README.md`](README.md) 修复、算法创新/局限定稿、B 组 AI 记录、v1.1 五轮正式实验（55 项/615 worker）、复算图表与版本一致性核对 |
+| v1.1 验收与实跑归档 | `9151b51`、`3f26ffe`、`a70fbc2`、`20f0fc6` | A/B/C 组 AI 辅助使用记录定稿、`make fs`/`CPUS=2` 自检日志归档、C 组最终运行验收与可复算材料 |
 
 ## 作品演示视频
 
@@ -257,5 +260,5 @@ make run CPUS=1 scheduler=rr
 
 - 防让出操控目前只覆盖显式 `yield()`；短时间 `sleep()` 仍会在 `mfq_account` 中标记 `mfq_slept` 并按阻塞唤醒给予信用，后续可作为扩展改进项。
 - `mfq_check=1` 只用于正确性验证，会带来额外遍历开销，性能数据采集应保持 `mfq_check=0`。
-- `CPUS=2` 配置下 A 组补测用例与队列自检通过、无异常，但日志仅有单一 Boot HART `init done`（历史为 hart 0，本次为 hart 1），未证明两个 hart 均进入调度器；团队决定不改启动路径，真实双核并发保留为已知边界，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md) 与 `docs/test/A-v1.1-MFQ-cpu2-check.txt`。
+- `CPUS=2` 配置下 A 组补测用例与队列自检通过、无异常，但日志仅有单一 Boot HART `init done`（历史为 hart 0，本次为 hart 1），未证明两个 hart 均进入调度器；团队决定不改启动路径，真实双核并发保留为已知边界，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[A-v1.1-MFQ-cpu2-check](docs/test/A-v1.1-MFQ-cpu2-check.txt) 与 [C 组最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/C组_12.21最终运行验收报告.md)。
 - `set_timeslice` / `set_priority` 仍为原 Lab3 教学占位接口。
