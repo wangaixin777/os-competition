@@ -1,0 +1,11 @@
+case,scheduler,cpus,mfq_check,result,hart1,workers,wall_seconds,command,elapsed_ticks,total_cpu,mean_wait,mean_response,p95_response,mean_turnaround,mean_dispatches,min_cpu,max_cpu,jain,jain_weight_normalized,weight_cpu_ratio,weight_theoretical_ratio,weight_ratio_error_pct,yielder_share
+01_rr_shell,rr,1,0,PASS,NA,0,0.44,ls,,,,,,,,,,,,,,,
+02_rr_preempt,rr,1,0,PASS,NA,0,2.04,usertests preempt,,,,,,,,,,,,,,,
+03_mfq_shell,mfq,1,0,PASS,NA,0,0.43,ls,,,,,,,,,,,,,,,
+04_mfq_preempt,mfq,1,0,PASS,NA,0,2.21,usertests preempt,,,,,,,,,,,,,,,
+05_mfq_stat,mfq,1,0,PASS,NA,0,0.39,statcollect,,,,,,,,,,,,,,,
+06_mfq_fair,mfq,1,0,PASS,NA,4,20.68,schedbench fair 4 100 0,104,104,77.75,2.25,4,103.75,6.25,24,29,0.993387,,,,,
+07_mfq_weight,mfq,1,0,PASS,NA,2,196.51,schedbench weight 0 10 1000,1004,1004,500,1,2,1002,71,104,900,0.614033,0.998671,8.653846,9.309091,-7.038762,
+08_mfq_yield,mfq,1,0,PASS,NA,2,59.16,schedbench yieldgame 300,300,271,164.5,0,0,300,115888,122,149,0.990171,,,,,0.450185
+09_mfq_dual_yield,mfq,2,1,PASS,NOT_CONFIRMED,2,59.38,schedbench yieldgame 300,300,259,170.5,0,0,300,112162,116,143,0.989249,,,,,0.447876
+10_mfq_dual_stress,mfq,2,1,PASS,NOT_CONFIRMED,47,38.85,schedbench fair 47 150 0,197,197,183.382979,23.978723,45,187.574468,4.425532,3,8,0.930917,,,,,

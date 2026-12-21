@@ -1,0 +1,4 @@
+10/10 runtime cases; 57/57 declared worker CSTAT records independently verified.
+Build logs: no compiler error markers. Runtime logs: no panic or FAIL markers.
+C filesystem method: mtools. Standard make fs not run by C (see A's separate logs).
+CPUS=2 configured cases passed; both harts initialized in one run: NOT_CONFIRMED.

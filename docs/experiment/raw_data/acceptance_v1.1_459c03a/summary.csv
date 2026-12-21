@@ -1,0 +1,11 @@
+case,scheduler,cpus,mfq_check,result,hart1,workers,wall_seconds,command
+01_rr_shell,rr,1,0,PASS,NA,0,0.44,ls
+02_rr_preempt,rr,1,0,PASS,NA,0,2.04,usertests preempt
+03_mfq_shell,mfq,1,0,PASS,NA,0,0.43,ls
+04_mfq_preempt,mfq,1,0,PASS,NA,0,2.21,usertests preempt
+05_mfq_stat,mfq,1,0,PASS,NA,0,0.39,statcollect
+06_mfq_fair,mfq,1,0,PASS,NA,4,20.68,schedbench fair 4 100 0
+07_mfq_weight,mfq,1,0,PASS,NA,2,196.51,schedbench weight 0 10 1000
+08_mfq_yield,mfq,1,0,PASS,NA,2,59.16,schedbench yieldgame 300
+09_mfq_dual_yield,mfq,2,1,PASS,NOT_CONFIRMED,2,59.38,schedbench yieldgame 300
+10_mfq_dual_stress,mfq,2,1,PASS,NOT_CONFIRMED,47,38.85,schedbench fair 47 150 0
