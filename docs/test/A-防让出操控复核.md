@@ -102,4 +102,4 @@ statcollect
 2. `mfqtest share` 短窗实测 7.78:1，与此前 8.23:1、8.74:1 同属有限窗口 + 时间片取整波动范围，未出现回退；长窗口 `weight 1000` 为 8.57:1，接近理论 9.31:1。
 3. 剩余风险仍是第 3 节的短 `sleep()` 路径未纳入防让出记账；本轮 `yieldgame` 只覆盖显式 `yield()`。
 
-**结论：A 线复核完成，MFQ 队列不变量、防让出操控钩子与 `yieldgame` 在单核和双核下均通过，无 panic 或队列不变量失败。**
+**结论：A 线复核完成，MFQ 队列不变量、防让出操控钩子与 `yieldgame` 在单核及双核配置下均通过，无 panic 或队列不变量失败。** 注：CPUS=2 历史日志仅记录 Boot HART（hart 0）`init done`，真实双核并发未获证明；后续补测见 `A-v1.1-MFQ-cpu2-check.txt`（仅 hart 1 `init done`），结论仍保留为已知边界。

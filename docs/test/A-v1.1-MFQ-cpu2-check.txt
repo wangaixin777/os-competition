@@ -1,0 +1,527 @@
+脚本启动于 2026-12-21 08:40:51+00:00 [COMMAND="make clean && rm -f fs.img && make build scheduler=mfq mfq_check=1 && make fs && make run CPUS=2 scheduler=mfq mfq_check=1" TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="80" LINES="24"]
+rm -f *.tex *.dvi *.idx *.aux *.log *.ind *.ilg \
+*/*.o */*.d */*.asm */*.sym \
+target/* \
+xv6-user/initcode xv6-user/initcode.out \
+kernel/kernel \
+.gdbinit \
+xv6-user/usys.S \
+xv6-user/_init xv6-user/_sh xv6-user/_cat xv6-user/_echo xv6-user/_grep xv6-user/_ls xv6-user/_kill xv6-user/_mkdir xv6-user/_xargs xv6-user/_sleep xv6-user/_find xv6-user/_rm xv6-user/_wc xv6-user/_test xv6-user/_usertests xv6-user/_strace xv6-user/_mv xv6-user/_schedtest xv6-user/_mfqtest xv6-user/_schedbench xv6-user/_loadtest xv6-user/_statcollect xv6-user/_halt 
+riscv64-unknown-elf-gcc    -c -o kernel/entry_qemu.o kernel/entry_qemu.S
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/printf.o kernel/printf.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/kalloc.o kernel/kalloc.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/intr.o kernel/intr.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/spinlock.o kernel/spinlock.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/string.o kernel/string.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/main.o kernel/main.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/vm.o kernel/vm.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/proc.o kernel/proc.c
+riscv64-unknown-elf-gcc    -c -o kernel/swtch.o kernel/swtch.S
+riscv64-unknown-elf-gcc    -c -o kernel/trampoline.o kernel/trampoline.S
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/trap.o kernel/trap.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/syscall.o kernel/syscall.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sysproc.o kernel/sysproc.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/bio.o kernel/bio.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sleeplock.o kernel/sleeplock.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/file.o kernel/file.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/pipe.o kernel/pipe.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/exec.o kernel/exec.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sysfile.o kernel/sysfile.c
+riscv64-unknown-elf-gcc    -c -o kernel/kernelvec.o kernel/kernelvec.S
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/timer.o kernel/timer.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/disk.o kernel/disk.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/fat32.o kernel/fat32.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/plic.o kernel/plic.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/console.o kernel/console.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sched.o kernel/sched.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sched_rr.o kernel/sched_rr.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/virtio_disk.o kernel/virtio_disk.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sched_mfq.o kernel/sched_mfq.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK  -march=rv64g -nostdinc -I. -Ikernel -c xv6-user/initcode.S -o xv6-user/initcode.o
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e start -Ttext 0 -o xv6-user/initcode.out xv6-user/initcode.o
+riscv64-unknown-elf-ld: warning: xv6-user/initcode.out has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objcopy -S -O binary xv6-user/initcode.out xv6-user/initcode
+riscv64-unknown-elf-objdump -S xv6-user/initcode.o > xv6-user/initcode.asm
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/ulib.o xv6-user/ulib.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK  -c -o xv6-user/usys.o xv6-user/usys.S
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/printf.o xv6-user/printf.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/umalloc.o xv6-user/umalloc.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/init.o xv6-user/init.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_init xv6-user/init.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_init has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_init > xv6-user/init.asm
+riscv64-unknown-elf-objdump -t xv6-user/_init | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/init.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/sh.o xv6-user/sh.c
+[01m[Kxv6-user/sh.c:[m[K In function '[01m[Kruncmd[m[K':
+[01m[Kxv6-user/sh.c:157:1:[m[K [01;35m[Kwarning: [m[Kinfinite recursion detected [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Winfinite-recursion-Winfinite-recursion]8;;[m[K]
+  157 | [01;35m[Kruncmd[m[K(struct cmd *cmd)
+      | [01;35m[K^~~~~~[m[K
+[01m[Kxv6-user/sh.c:205:5:[m[K [01;36m[Knote: [m[Krecursive call
+  205 |     [01;36m[Kruncmd(rcmd->cmd)[m[K;
+      |     [01;36m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[Kxv6-user/sh.c:225:7:[m[K [01;36m[Knote: [m[Krecursive call
+  225 |       [01;36m[Kruncmd(pcmd->left)[m[K;
+      |       [01;36m[K^~~~~~~~~~~~~~~~~~[m[K
+[01m[Kxv6-user/sh.c:232:7:[m[K [01;36m[Knote: [m[Krecursive call
+  232 |       [01;36m[Kruncmd(pcmd->right)[m[K;
+      |       [01;36m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[Kxv6-user/sh.c:211:7:[m[K [01;36m[Knote: [m[Krecursive call
+  211 |       [01;36m[Kruncmd(lcmd->left)[m[K;
+      |       [01;36m[K^~~~~~~~~~~~~~~~~~[m[K
+[01m[Kxv6-user/sh.c:213:5:[m[K [01;36m[Knote: [m[Krecursive call
+  213 |     [01;36m[Kruncmd(lcmd->right)[m[K;
+      |     [01;36m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[Kxv6-user/sh.c:243:7:[m[K [01;36m[Knote: [m[Krecursive call
+  243 |       [01;36m[Kruncmd(bcmd->cmd)[m[K;
+      |       [01;36m[K^~~~~~~~~~~~~~~~~[m[K
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_sh xv6-user/sh.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_sh has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_sh > xv6-user/sh.asm
+riscv64-unknown-elf-objdump -t xv6-user/_sh | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/sh.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/cat.o xv6-user/cat.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_cat xv6-user/cat.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_cat has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_cat > xv6-user/cat.asm
+riscv64-unknown-elf-objdump -t xv6-user/_cat | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/cat.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/echo.o xv6-user/echo.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_echo xv6-user/echo.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_echo has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_echo > xv6-user/echo.asm
+riscv64-unknown-elf-objdump -t xv6-user/_echo | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/echo.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/grep.o xv6-user/grep.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_grep xv6-user/grep.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_grep has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_grep > xv6-user/grep.asm
+riscv64-unknown-elf-objdump -t xv6-user/_grep | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/grep.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/ls.o xv6-user/ls.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_ls xv6-user/ls.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_ls has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_ls > xv6-user/ls.asm
+riscv64-unknown-elf-objdump -t xv6-user/_ls | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/ls.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/kill.o xv6-user/kill.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_kill xv6-user/kill.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_kill has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_kill > xv6-user/kill.asm
+riscv64-unknown-elf-objdump -t xv6-user/_kill | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/kill.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/mkdir.o xv6-user/mkdir.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_mkdir xv6-user/mkdir.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_mkdir has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_mkdir > xv6-user/mkdir.asm
+riscv64-unknown-elf-objdump -t xv6-user/_mkdir | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/mkdir.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/xargs.o xv6-user/xargs.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_xargs xv6-user/xargs.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_xargs has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_xargs > xv6-user/xargs.asm
+riscv64-unknown-elf-objdump -t xv6-user/_xargs | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/xargs.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/sleep.o xv6-user/sleep.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_sleep xv6-user/sleep.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_sleep has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_sleep > xv6-user/sleep.asm
+riscv64-unknown-elf-objdump -t xv6-user/_sleep | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/sleep.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/find.o xv6-user/find.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_find xv6-user/find.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_find has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_find > xv6-user/find.asm
+riscv64-unknown-elf-objdump -t xv6-user/_find | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/find.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/rm.o xv6-user/rm.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_rm xv6-user/rm.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_rm has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_rm > xv6-user/rm.asm
+riscv64-unknown-elf-objdump -t xv6-user/_rm | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/rm.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/wc.o xv6-user/wc.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_wc xv6-user/wc.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_wc has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_wc > xv6-user/wc.asm
+riscv64-unknown-elf-objdump -t xv6-user/_wc | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/wc.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/test.o xv6-user/test.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_test xv6-user/test.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_test has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_test > xv6-user/test.asm
+riscv64-unknown-elf-objdump -t xv6-user/_test | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/test.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/usertests.o xv6-user/usertests.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_usertests xv6-user/usertests.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_usertests has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_usertests > xv6-user/usertests.asm
+riscv64-unknown-elf-objdump -t xv6-user/_usertests | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/usertests.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/strace.o xv6-user/strace.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_strace xv6-user/strace.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_strace has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_strace > xv6-user/strace.asm
+riscv64-unknown-elf-objdump -t xv6-user/_strace | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/strace.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/mv.o xv6-user/mv.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_mv xv6-user/mv.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_mv has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_mv > xv6-user/mv.asm
+riscv64-unknown-elf-objdump -t xv6-user/_mv | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/mv.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/schedtest.o xv6-user/schedtest.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_schedtest xv6-user/schedtest.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_schedtest has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_schedtest > xv6-user/schedtest.asm
+riscv64-unknown-elf-objdump -t xv6-user/_schedtest | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/schedtest.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/mfqtest.o xv6-user/mfqtest.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_mfqtest xv6-user/mfqtest.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_mfqtest has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_mfqtest > xv6-user/mfqtest.asm
+riscv64-unknown-elf-objdump -t xv6-user/_mfqtest | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/mfqtest.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/schedbench.o xv6-user/schedbench.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_schedbench xv6-user/schedbench.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_schedbench has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_schedbench > xv6-user/schedbench.asm
+riscv64-unknown-elf-objdump -t xv6-user/_schedbench | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/schedbench.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/loadtest.o xv6-user/loadtest.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_loadtest xv6-user/loadtest.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_loadtest has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_loadtest > xv6-user/loadtest.asm
+riscv64-unknown-elf-objdump -t xv6-user/_loadtest | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/loadtest.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/statcollect.o xv6-user/statcollect.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_statcollect xv6-user/statcollect.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_statcollect has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_statcollect > xv6-user/statcollect.asm
+riscv64-unknown-elf-objdump -t xv6-user/_statcollect | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/statcollect.sym
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o xv6-user/halt.o xv6-user/halt.c
+riscv64-unknown-elf-ld -z max-page-size=4096 -N -e main -Ttext 0 -o xv6-user/_halt xv6-user/halt.o xv6-user/ulib.o xv6-user/usys.o xv6-user/printf.o xv6-user/umalloc.o
+riscv64-unknown-elf-ld: warning: xv6-user/_halt has a LOAD segment with RWX permissions
+riscv64-unknown-elf-objdump -S xv6-user/_halt > xv6-user/halt.asm
+riscv64-unknown-elf-objdump -t xv6-user/_halt | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > xv6-user/halt.sym
+making fs image...
+输入了 512+0 块记录
+输出了 512+0 块记录
+268435456 字节 (268 MB, 256 MiB) 已复制，0.183731 s，1.5 GB/s
+mkfs.fat 4.2 (2021-01-31)
+[sudo] ubuntu 的密码： 
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sysproc.o kernel/sysproc.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sched.o kernel/sched.c
+riscv64-unknown-elf-gcc -Wall -Werror -Wno-error=infinite-recursion -O -fno-omit-frame-pointer -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -D QEMU -DSCHED_MFQ -DMFQ_CHECK    -c -o kernel/sched_mfq.o kernel/sched_mfq.c
+
+OpenSBI v1.3
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|___ /_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 2
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : sifive_test
+Platform Shutdown Device  : sifive_test
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 332 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 76 KB
+Firmware Heap Offset      : 0x4a000
+Firmware Heap Size        : 36 KB (total), 2 KB (reserved), 9 KB (used), 24 KB (free)
+Firmware Scratch Size     : 4096 B (total), 760 B (used), 3336 B (free)
+Runtime SBI Version       : 1.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 1
+Domain0 HARTs             : 0*,1*
+Domain0 Region00          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region01          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region02          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region03          : 0x0000000000000000-0xffffffffffffffff M: (R,W,X) S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x0000000087e00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 1
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : time,sstc
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 4
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Count      : 16
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+  (`-.            (`-.                            .-')       ('-.    _   .-')
+ ( OO ).        _(OO  )_                        .(  OO)    _(  OO)  ( '.( OO )_ 
+(_/.  \_)-. ,--(_/   ,. \  ,--.                (_)---\_)  (,------.  ,--.   ,--.) ,--. ,--.  
+ \  `.'  /  \   \   /(__/ /  .'       .-')     '  .-.  '   |  .---'  |   `.'   |  |  | |  |   
+  \     /\   \   \ /   / .  / -.    _(  OO)   ,|  | |  |   |  |      |         |  |  | | .-')
+   \   \ |    \   '   /, | .-.  '  (,------. (_|  | |  |  (|  '--.   |  |'.'|  |  |  |_|( OO )
+  .'    \_)    \     /__)' \  |  |  '------'   |  | |  |   |  .--'   |  |   |  |  |  | | `-' /
+ /  .'.  \      \   /    \  `'  /              '  '-'  '-. |  `---.  |  |   |  | ('  '-'(_.-'
+'--'   '--'      `-'      `----'                `-----'--' `------'  `--'   `--'   `-----'
+[sched] Using scheduler: Multi-Level Feedback Queue (MFQ)
+[sched] MFQ queue checks enabled
+hart 1 init done
+init: starting sh
+-> / $ ls
+bin                              DIR 	0
+README                           FILE	20195
+README.md                        FILE	20195
+cat                              FILE	6056
+echo                             FILE	5800
+find                             FILE	6352
+grep                             FILE	6536
+halt                             FILE	5656
+init                             FILE	6104
+kill                             FILE	5768
+loadtest                         FILE	7176
+ls                               FILE	6328
+mfqtest                          FILE	8184
+mkdir                            FILE	5824
+mv                               FILE	6248
+rm                               FILE	5824
+schedbench                       FILE	10880
+schedtest                        FILE	6168
+sh                               FILE	11304
+sleep                            FILE	5832
+statcollect                      FILE	5944
+strace                           FILE	5912
+test                             FILE	5808
+usertests                        FILE	34368
+wc                               FILE	6208
+xargs                            FILE	6184
+CSTAT pid=3 name=ls wait=0 response=0 turnaround=0 cpu=0 dispatches=9
+-> / $ mfqtest
+mfqtest: worker pid=5
+mfqtest: worker pid=6
+CSTAT pid=6 name=mfqtest wait=48 response=2 turnaround=98 cpu=50 dispatches=9
+CSTAT pid=5 name=mfqtest wait=50 response=0 turnaround=98 cpu=48 dispatches=9
+mfqtest: workers finished
+CSTAT pid=4 name=mfqtest wait=0 response=0 turnaround=98 cpu=0 dispatches=13
+-> / $ mfqtest aq ging
+mfqtest: worker pid=8
+mfqtest: worker pid=9
+mfqtest: worker pid=10
+mfqtest: worker pid=11
+mfqtest: worker pid=12
+mfqtest: worker pid=13
+mfqtest: worker pid=14
+mfqtest: worker pid=15
+mfqtest: worker pid=16
+mfqtest: worker pid=17
+CSTAT pid=11 name=mfqtest wait=238 response=4 turnaround=261 cpu=23 dispatches=7
+CSTAT pid=10 name=mfqtest wait=241 response=3 turnaround=266 cpu=25 dispatches=9
+CSTAT pid=15 name=mfqtest wait=241 response=8 turnaround=266 cpu=25 dispatches=9
+CSTAT pid=8 name=mfqtest wait=240 response=0 turnaround=266 cpu=26 dispatches=9
+CSTAT pid=12 name=mfqtest wait=239 response=5 turnaround=266 cpu=27 dispatches=8
+CSTAT pid=13 name=mfqtest wait=239 response=6 turnaround=266 cpu=27 dispatches=8
+CSTAT pid=9 name=mfqtest wait=239 response=2 turnaround=266 cpu=27 dispatches=9
+CSTAT pid=16 name=mfqtest wait=239 response=9 turnaround=266 cpu=27 dispatches=8
+CSTAT pid=17 name=mfqtest wait=238 response=10 turnaround=266 cpu=28 dispatches=8
+CSTAT pid=14 name=mfqtest wait=235 response=7 turnaround=266 cpu=31 dispatches=9
+mfqtest: workers finished
+CSTAT pid=7 name=mfqtest wait=0 response=0 turnaround=266 cpu=0 dispatches=11
+-> / $ mfq  test wake
+mfqtest: wake worker pid=19
+CSTAT pid=19 name=mfqtest wait=0 response=0 turnaround=16 cpu=12 dispatches=5
+mfqtest: wake worker finished
+CSTAT pid=18 name=mfqtest wait=0 response=0 turnaround=16 cpu=0 dispatches=7
+-> / $ schedbench yieldgame 300
+SBENCH START scenario=yieldgame workers=2 ticks=300 nice=0 window=5945
+SBENCH WORKER pid=21 role=yielder nice=0
+SBENCH WORKER pid=22 role=cpu nice=0
+CSTAT pid=21 name=schedbench wait=173 response=0 turnaround=300 cpu=127 dispatches=224119
+CSTAT pid=22 name=schedbench wait=155 response=0 turnaround=300 cpu=145 dispatches=19
+SBENCH RESULT scenario=yieldgame workers=2 status=PASS elapsed_ticks=300
+CSTAT pid=20 name=schedbench wait=0 response=0 turnaround=300 cpu=0 dispatches=18
+-> / $ schedbench fair 44 100 0
+SBENCH START scenario=fair workers=44 ticks=100 nice=0 window=8367
+SBENCH WORKER pid=24 role=worker nice=0
+SBENCH WORKER pid=25 role=worker nice=0
+SBENCH WORKER pid=26 role=worker nice=0
+SBENCH WORKER pid=27 role=worker nice=0
+SBENCH WORKER pid=28 role=worker nice=0
+SBENCH WORKER pid=29 role=worker nice=0
+SBENCH WORKER pid=30 role=worker nice=0
+SBENCH WORKER pid=31 role=worker nice=0
+SBENCH WORKER pid=32 role=worker nice=0
+SBENCH WORKER pid=33 role=worker nice=0
+SBENCH WORKER pid=34 role=worker nice=0
+SBENCH WORKER pid=35 role=worker nice=0
+SBENCH WORKER pid=36 role=worker nice=0
+SBENCH WORKER pid=37 role=worker nice=0
+SBENCH WORKER pid=38 role=worker nice=0
+SBENCH WORKER pid=39 role=worker nice=0
+SBENCH WORKER pid=40 role=worker nice=0
+SBENCH WORKER pid=41 role=worker nice=0
+SBENCH WORKER pid=42 role=worker nice=0
+SBENCH WORKER pid=43 role=worker nice=0
+SBENCH WORKER pid=44 role=worker nice=0
+SBENCH WORKER pid=45 role=worker nice=0
+SBENCH WORKER pid=46 role=worker nice=0
+SBENCH WORKER pid=47 role=worker nice=0
+SBENCH WORKER pid=48 role=worker nice=0
+SBENCH WORKER pid=49 role=worker nice=0
+SBENCH WORKER pid=50 role=worker nice=0
+SBENCH WORKER pid=51 role=worker nice=0
+SBENCH WORKER pid=52 role=worker nice=0
+SBENCH WORKER pid=53 role=worker nice=0
+SBENCH WORKER pid=54 role=worker nice=0
+SBENCH WORKER pid=55 role=worker nice=0
+SBENCH WORKER pid=56 role=worker nice=0
+SBENCH WORKER pid=57 role=worker nice=0
+SBENCH WORKER pid=58 role=worker nice=0
+SBENCH WORKER pid=59 role=worker nice=0
+SBENCH WORKER pid=60 role=worker nice=0
+SBENCH WORKER pid=61 role=worker nice=0
+SBENCH WORKER pid=62 role=worker nice=0
+SBENCH WORKER pid=63 role=worker nice=0
+SBENCH WORKER pid=64 role=worker nice=0
+SBENCH WORKER pid=65 role=worker nice=0
+SBENCH WORKER pid=66 role=worker nice=0
+SBENCH WORKER pid=67 role=worker nice=0
+CSTAT pid=28 name=schedbench wait=106 response=5 turnaround=108 cpu=2 dispatches=3
+CSTAT pid=30 name=schedbench wait=106 response=7 turnaround=108 cpu=2 dispatches=3
+CSTAT pid=33 name=schedbench wait=108 response=10 turnaround=110 cpu=2 dispatches=3
+CSTAT pid=35 name=schedbench wait=111 response=12 turnaround=113 cpu=2 dispatches=3
+CSTAT pid=25 name=schedbench wait=111 response=2 turnaround=113 cpu=2 dispatches=3
+CSTAT pid=34 name=schedbench wait=111 response=11 turnaround=113 cpu=2 dispatches=3
+CSTAT pid=40 name=schedbench wait=116 response=17 turnaround=118 cpu=2 dispatches=3
+CSTAT pid=29 name=schedbench wait=120 response=6 turnaround=122 cpu=2 dispatches=3
+CSTAT pid=32 name=schedbench wait=120 response=9 turnaround=122 cpu=2 dispatches=3
+CSTAT pid=27 name=schedbench wait=122 response=4 turnaround=124 cpu=2 dispatches=3
+CSTAT pid=43 name=schedbench wait=122 response=20 turnaround=124 cpu=2 dispatches=3
+CSTAT pid=26 name=schedbench wait=126 response=3 turnaround=128 cpu=2 dispatches=3
+CSTAT pid=45 name=schedbench wait=128 response=22 turnaround=130 cpu=2 dispatches=3
+CSTAT pid=39 name=schedbench wait=128 response=16 turnaround=130 cpu=2 dispatches=3
+CSTAT pid=24 name=schedbench wait=127 response=0 turnaround=130 cpu=3 dispatches=3
+CSTAT pid=36 name=schedbench wait=127 response=13 turnaround=130 cpu=3 dispatches=4
+CSTAT pid=51 name=schedbench wait=127 response=28 turnaround=130 cpu=3 dispatches=4
+CSTAT pid=47 name=schedbench wait=127 response=24 turnaround=130 cpu=3 dispatches=4
+CSTAT pid=42 name=schedbench wait=127 response=19 turnaround=130 cpu=3 dispatches=4
+CSTAT pid=31 name=schedbench wait=130 response=8 turnaround=133 cpu=3 dispatches=4
+CSTAT pid=38 name=schedbench wait=130 response=15 turnaround=133 cpu=3 dispatches=4
+CSTAT pid=50 name=schedbench wait=130 response=27 turnaround=133 cpu=3 dispatches=4
+CSTAT pid=58 name=schedbench wait=130 response=35 turnaround=135 cpu=5 dispatches=4
+CSTAT pid=55 name=schedbench wait=135 response=32 turnaround=138 cpu=3 dispatches=4
+CSTAT pid=41 name=schedbench wait=135 response=18 turnaround=138 cpu=3 dispatches=3
+CSTAT pid=62 name=schedbench wait=137 response=39 turnaround=140 cpu=3 dispatches=3
+CSTAT pid=52 name=schedbench wait=139 response=29 turnaround=142 cpu=3 dispatches=3
+CSTAT pid=57 name=schedbench wait=139 response=34 turnaround=142 cpu=3 dispatches=3
+CSTAT pid=65 name=schedbench wait=139 response=42 turnaround=142 cpu=3 dispatches=3
+CSTAT pid=48 name=schedbench wait=138 response=25 turnaround=142 cpu=4 dispatches=4
+CSTAT pid=49 name=schedbench wait=138 response=26 turnaround=142 cpu=4 dispatches=4
+CSTAT pid=46 name=schedbench wait=138 response=23 turnaround=142 cpu=4 dispatches=4
+CSTAT pid=63 name=schedbench wait=138 response=40 turnaround=142 cpu=4 dispatches=4
+CSTAT pid=59 name=schedbench wait=138 response=36 turnaround=142 cpu=4 dispatches=4
+CSTAT pid=53 name=schedbench wait=138 response=30 turnaround=142 cpu=4 dispatches=4
+CSTAT pid=66 name=schedbench wait=138 response=43 turnaround=143 cpu=5 dispatches=4
+CSTAT pid=54 name=schedbench wait=139 response=31 turnaround=143 cpu=4 dispatches=4
+CSTAT pid=64 name=schedbench wait=138 response=41 turnaround=143 cpu=5 dispatches=4
+CSTAT pid=67 name=schedbench wait=138 response=44 turnaround=144 cpu=6 dispatches=4
+CSTAT pid=60 name=schedbench wait=140 response=37 turnaround=144 cpu=4 dispatches=4
+CSTAT pid=37 name=schedbench wait=140 response=14 turnaround=144 cpu=4 dispatches=4
+CSTAT pid=44 name=schedbench wait=139 response=21 turnaround=144 cpu=5 dispatches=4
+CSTAT pid=56 name=schedbench wait=138 response=33 turnaround=144 cpu=6 dispatches=5
+CSTAT pid=61 name=schedbench wait=138 response=38 turnaround=144 cpu=6 dispatches=5
+SBENCH RESULT scenario=fair workers=44 status=PASS elapsed_ticks=144
+CSTAT pid=23 name=schedbench wait=17 response=0 turnaround=144 cpu=0 dispatches=37
+-> / $ schedbench fair 47 150 0
+SBENCH START scenario=fair workers=47 ticks=150 nice=0 window=8814
+SBENCH WORKER pid=69 role=worker nice=0
+SBENCH WORKER pid=70 role=worker nice=0
+SBENCH WORKER pid=71 role=worker nice=0
+SBENCH WORKER pid=72 role=worker nice=0
+SBENCH WORKER pid=73 role=worker nice=0
+SBENCH WORKER pid=74 role=worker nice=0
+SBENCH WORKER pid=75 role=worker nice=0
+SBENCH WORKER pid=76 role=worker nice=0
+SBENCH WORKER pid=77 role=worker nice=0
+SBENCH WORKER pid=78 role=worker nice=0
+SBENCH WORKER pid=79 role=worker nice=0
+SBENCH WORKER pid=80 role=worker nice=0
+SBENCH WORKER pid=81 role=worker nice=0
+SBENCH WORKER pid=82 role=worker nice=0
+SBENCH WORKER pid=83 role=worker nice=0
+SBENCH WORKER pid=84 role=worker nice=0
+SBENCH WORKER pid=85 role=worker nice=0
+SBENCH WORKER pid=86 role=worker nice=0
+SBENCH WORKER pid=87 role=worker nice=0
+SBENCH WORKER pid=88 role=worker nice=0
+SBENCH WORKER pid=89 role=worker nice=0
+SBENCH WORKER pid=90 role=worker nice=0
+SBENCH WORKER pid=91 role=worker nice=0
+SBENCH WORKER pid=92 role=worker nice=0
+SBENCH WORKER pid=93 role=worker nice=0
+SBENCH WORKER pid=94 role=worker nice=0
+SBENCH WORKER pid=95 role=worker nice=0
+SBENCH WORKER pid=96 role=worker nice=0
+SBENCH WORKER pid=97 role=worker nice=0
+SBENCH WORKER pid=98 role=worker nice=0
+SBENCH WORKER pid=99 role=worker nice=0
+SBENCH WORKER pid=100 role=worker nice=0
+SBENCH WORKER pid=101 role=worker nice=0
+SBENCH WORKER pid=102 role=worker nice=0
+SBENCH WORKER pid=103 role=worker nice=0
+SBENCH WORKER pid=104 role=worker nice=0
+SBENCH WORKER pid=105 role=worker nice=0
+SBENCH WORKER pid=106 role=worker nice=0
+SBENCH WORKER pid=107 role=worker nice=0
+SBENCH WORKER pid=108 role=worker nice=0
+SBENCH WORKER pid=109 role=worker nice=0
+SBENCH WORKER pid=110 role=worker nice=0
+SBENCH WORKER pid=111 role=worker nice=0
+SBENCH WORKER pid=112 role=worker nice=0
+SBENCH WORKER pid=113 role=worker nice=0
+SBENCH WORKER pid=114 role=worker nice=0
+SBENCH WORKER pid=115 role=worker nice=0
+CSTAT pid=75 name=schedbench wait=159 response=7 turnaround=162 cpu=3 dispatches=4
+CSTAT pid=72 name=schedbench wait=159 response=4 turnaround=162 cpu=3 dispatches=4
+CSTAT pid=77 name=schedbench wait=161 response=9 turnaround=164 cpu=3 dispatches=4
+CSTAT pid=79 name=schedbench wait=163 response=11 turnaround=166 cpu=3 dispatches=4
+CSTAT pid=84 name=schedbench wait=163 response=16 turnaround=166 cpu=3 dispatches=4
+CSTAT pid=71 name=schedbench wait=163 response=3 turnaround=166 cpu=3 dispatches=4
+CSTAT pid=73 name=schedbench wait=163 response=5 turnaround=166 cpu=3 dispatches=4
+CSTAT pid=76 name=schedbench wait=163 response=8 turnaround=166 cpu=3 dispatches=4
+CSTAT pid=82 name=schedbench wait=173 response=14 turnaround=176 cpu=3 dispatches=4
+CSTAT pid=94 name=schedbench wait=173 response=26 turnaround=176 cpu=3 dispatches=3
+CSTAT pid=93 name=schedbench wait=178 response=25 turnaround=181 cpu=3 dispatches=4
+CSTAT pid=99 name=schedbench wait=178 response=31 turnaround=181 cpu=3 dispatches=3
+CSTAT pid=95 name=schedbench wait=180 response=27 turnaround=183 cpu=3 dispatches=4
+CSTAT pid=69 name=schedbench wait=179 response=0 turnaround=183 cpu=4 dispatches=4
+CSTAT pid=70 name=schedbench wait=179 response=2 turnaround=183 cpu=4 dispatches=5
+CSTAT pid=83 name=schedbench wait=179 response=15 turnaround=183 cpu=4 dispatches=5
+CSTAT pid=80 name=schedbench wait=182 response=12 turnaround=186 cpu=4 dispatches=5
+CSTAT pid=104 name=schedbench wait=182 response=36 turnaround=186 cpu=4 dispatches=5
+CSTAT pid=85 name=schedbench wait=182 response=17 turnaround=186 cpu=4 dispatches=5
+CSTAT pid=81 name=schedbench wait=182 response=13 turnaround=186 cpu=4 dispatches=5
+CSTAT pid=91 name=schedbench wait=182 response=23 turnaround=186 cpu=4 dispatches=5
+CSTAT pid=86 name=schedbench wait=182 response=18 turnaround=186 cpu=4 dispatches=5
+CSTAT pid=78 name=schedbench wait=185 response=10 turnaround=189 cpu=4 dispatches=5
+CSTAT pid=98 name=schedbench wait=185 response=30 turnaround=189 cpu=4 dispatches=5
+CSTAT pid=102 name=schedbench wait=185 response=34 turnaround=189 cpu=4 dispatches=5
+CSTAT pid=92 name=schedbench wait=185 response=24 turnaround=189 cpu=4 dispatches=5
+CSTAT pid=103 name=schedbench wait=185 response=35 turnaround=189 cpu=4 dispatches=5
+CSTAT pid=96 name=schedbench wait=190 response=28 turnaround=194 cpu=4 dispatches=4
+CSTAT pid=112 name=schedbench wait=190 response=44 turnaround=194 cpu=4 dispatches=4
+CSTAT pid=100 name=schedbench wait=190 response=32 turnaround=194 cpu=4 dispatches=4
+CSTAT pid=105 name=schedbench wait=190 response=37 turnaround=194 cpu=4 dispatches=4
+CSTAT pid=88 name=schedbench wait=193 response=20 turnaround=197 cpu=4 dispatches=4
+CSTAT pid=87 name=schedbench wait=193 response=19 turnaround=197 cpu=4 dispatches=4
+CSTAT pid=109 name=schedbench wait=193 response=41 turnaround=197 cpu=4 dispatches=4
+CSTAT pid=89 name=schedbench wait=192 response=21 turnaround=197 cpu=5 dispatches=5
+CSTAT pid=90 name=schedbench wait=192 response=22 turnaround=197 cpu=5 dispatches=5
+CSTAT pid=106 name=schedbench wait=192 response=38 turnaround=197 cpu=5 dispatches=4
+CSTAT pid=108 name=schedbench wait=192 response=40 turnaround=197 cpu=5 dispatches=4
+CSTAT pid=110 name=schedbench wait=192 response=42 turnaround=197 cpu=5 dispatches=5
+CSTAT pid=74 name=schedbench wait=192 response=6 turnaround=197 cpu=5 dispatches=5
+CSTAT pid=101 name=schedbench wait=192 response=33 turnaround=197 cpu=5 dispatches=5
+CSTAT pid=97 name=schedbench wait=192 response=29 turnaround=197 cpu=5 dispatches=5
+CSTAT pid=114 name=schedbench wait=191 response=46 turnaround=197 cpu=6 dispatches=6
+CSTAT pid=107 name=schedbench wait=190 response=39 turnaround=197 cpu=7 dispatches=6
+CSTAT pid=113 name=schedbench wait=190 response=45 turnaround=197 cpu=7 dispatches=6
+CSTAT pid=111 name=schedbench wait=190 response=43 turnaround=197 cpu=7 dispatches=6
+CSTAT pid=115 name=schedbench wait=190 response=47 turnaround=197 cpu=7 dispatches=5
+SBENCH RESULT scenario=fair workers=47 status=PASS elapsed_ticks=197
+CSTAT pid=68 name=schedbench wait=21 response=0 turnaround=197 cpu=0 dispatches=38
+-> / $ schedbench fair 47 150 0                        QEMU: Terminated
+
+脚本完成于 2026-12-21 09:14:27+00:00 [COMMAND_EXIT_CODE="0"]

@@ -257,5 +257,5 @@ make run CPUS=1 scheduler=rr
 
 - 防让出操控目前只覆盖显式 `yield()`；短时间 `sleep()` 仍会在 `mfq_account` 中标记 `mfq_slept` 并按阻塞唤醒给予信用，后续可作为扩展改进项。
 - `mfq_check=1` 只用于正确性验证，会带来额外遍历开销，性能数据采集应保持 `mfq_check=0`。
-- `CPUS=2` 回归目前确认双核配置启动、用例通过与自检无异常；原始日志中未记录 hart 1 `init done`，真实双核并发证据仍需补充核查，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)。
+- `CPUS=2` 配置下 A 组补测用例与队列自检通过、无异常，但日志仅有单一 Boot HART `init done`（历史为 hart 0，本次为 hart 1），未证明两个 hart 均进入调度器；团队决定不改启动路径，真实双核并发保留为已知边界，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md) 与 `docs/test/A-v1.1-MFQ-cpu2-check.txt`。
 - `set_timeslice` / `set_priority` 仍为原 Lab3 教学占位接口。
