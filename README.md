@@ -11,6 +11,7 @@
 | 高校名称 | 上海电力大学 |
 | 队伍 ID | T2026102569912738 |
 | 队伍名 | 我与发际线作对 |
+| 指导教师 | 徐曼 |
 | 仓库地址 | https://gitlab.eduxiji.net/T2026102569912738/project3331746-420429.git |
 | 冻结版本 | v1.1（标签 `v1.1`；源码冻结 `5fe96b9`，交付修复 `ab12478`，五轮实验采集 `50a706f`，见 [v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)） |
 
@@ -18,12 +19,21 @@
 
 基于 xv6-riscv 的调度模块实验与比赛工程：保留并扩展原生 Lab3 的机制与策略分离思路，在同一套内核机制上提供 RR 与 MFQ 两套可切换调度策略，并在 MFQ 中实现四级反馈队列、Aging 晋升、I/O 唤醒晋升、基于虚拟运行时间 `vruntime` 的权重 Nice、主动让出防操控、可选队列不变量自检，以及进程级 / 队列级调度统计导出。
 
+## 小组分工
+
+| 姓名 | 角色 | 负责工作 |
+| --- | --- | --- |
+| 王莲莹 | 工程与集成 | 项目基线、双模式构建与干净检出核对、README 与复现指南定稿、版本冻结与标签、Git 提交记录汇总、双工程打包与交付收口 |
+| 王艾昕 | 算法与实验 | MFQ、Aging、权重 Nice、防主动让出操控、队列不变量自检及实验指导书编写与修订 |
+| 刘颜颜 | 测试与验收 | 调度统计、负载测试、性能分析、实验数据归档与可视化、最终运行验收 |
+| 徐曼 | 指导教师 | 项目总体指导与审核 |
+
 ## 文档导航
 
 - **赛题实验指导书**：[Lab3 调度模块实验指导书.docx](docs/release/Lab3%20调度模块实验指导书.docx)（本赛题实验原理、实现指导、测试方法与预期输出）
-- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[工程整理与交付说明](docs/release/工程整理与交付说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)、[工程集成组 AI 辅助使用记录](docs/release/工程集成-AI辅助使用记录.md)、[算法实验组 AI 辅助使用记录](docs/release/算法实验-AI辅助使用记录.md)、[测试验收组 AI 辅助使用记录](docs/release/测试验收-AI辅助使用记录.md)、[测试验收组最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
+- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[工程整理与交付说明](docs/release/工程整理与交付说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)、[队伍 AI 辅助使用记录](docs/release/队伍AI辅助使用记录.md)、[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
 - **设计文档总览**：[docs/design/](docs/design/)（接口、MFQ 参数、权重 `vruntime`、PCB/锁顺序与 `leave` 钩子）
-- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[v1.1 五轮正式实验报告](docs/experiment/metrics_extension/formal_v1.1_50a706f/v1.1五轮正式实验报告.md)、[冻结版本与交付一致性核对](docs/experiment/metrics_extension/formal_v1.1_50a706f/冻结版本与交付一致性核对.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[测试验收组最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
+- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[v1.1 五轮正式实验报告](docs/experiment/metrics_extension/formal_v1.1_50a706f/v1.1五轮正式实验报告.md)、[冻结版本与交付一致性核对](docs/experiment/metrics_extension/formal_v1.1_50a706f/冻结版本与交付一致性核对.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
 - **复现与环境**：[实验复现操作指南](docs/release/实验复现操作指南.md)、[实验环境与构建配置说明](docs/release/实验环境与构建配置说明.md)、[环境依赖检查.sh](docs/release/环境依赖检查.sh)
 - **回归与复核记录**：[防让出操控复核](docs/test/防让出操控复核.md)、[权重Nice-回归记录](docs/test/权重Nice-回归记录.md)、[权重Nice-份额复核](docs/test/权重Nice-份额复核.md)、[v1.1-RR-fs-run](docs/test/v1.1-RR-fs-run.txt)、[v1.1-MFQ-cpu2-check](docs/test/v1.1-MFQ-cpu2-check.txt)
 
@@ -223,7 +233,7 @@ make run CPUS=1 scheduler=rr
 - 权重 Nice 专项回归：[权重Nice-回归记录](docs/test/权重Nice-回归记录.md)
 - 防让出操控/队列不变量复核：[防让出操控复核](docs/test/防让出操控复核.md)（含 `CPUS=1/2` 配置日志）
 - v1.1 `make fs` 与 QEMU 实跑日志：[v1.1-RR-fs-run](docs/test/v1.1-RR-fs-run.txt)、[v1.1-MFQ-cpu2-check](docs/test/v1.1-MFQ-cpu2-check.txt)
-- 测试验收组最终运行验收：[测试验收组最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
+- 最终运行验收：[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
 - 历史正式实验数据与报告：[docs/experiment/](docs/experiment/)、[docs/release/](docs/release/)
 
 ## 开发日志
@@ -240,13 +250,8 @@ make run CPUS=1 scheduler=rr
 | 权重 Nice 与 `vruntime` | `e408007`、`23dedff`、`6c973db`、`49da056` | 权重 Nice、跨级保留 `vruntime`、同级最小 `vruntime` 与睡眠信用限制 |
 | 防让出操控与自检 | `21a9b1c`、`c5b0ef3`、`33b87c9`、`16eda4a`、`3d3a13f` | `leave` 钩子区分 `yield`/阻塞，主动让出预算累计，`MFQ_CHECK` 队列不变量自检，`SYS_yield` |
 | 交付与专项验证 | `a4a5767`、`d47514c`、`b64200f`、`41df683`、`5fe96b9` | 赛题实验指导书、防让出操控/压力专项复核、双工程交付说明与 v1.1 冻结材料 |
-| v1.1 交付冻结 | `ab12478`、`6ca39f6`、`50a706f`、`517a294`、`5377433`、`8386305`、`601e458` | [`Makefile`](Makefile) 的 [`README.md`](README.md) 修复、算法创新/局限定稿、算法实验组 AI 记录、v1.1 五轮正式实验（55 项/615 worker）、复算图表与版本一致性核对 |
-| v1.1 验收与实跑归档 | `9151b51`、`3f26ffe`、`a70fbc2`、`20f0fc6` | 三组 AI 辅助使用记录定稿、`make fs`/`CPUS=2` 自检日志归档、测试验收组最终运行验收与可复算材料 |
-
-## 作品演示视频
-
-- 视频链接：待上传（录制并发布后在此更新）
-- 录制内容：双模式启动、MFQ 降级/晋升、权重 Nice 份额、防让出操控与队列自检
+| v1.1 交付冻结 | `ab12478`、`6ca39f6`、`50a706f`、`517a294`、`5377433`、`8386305`、`601e458` | [`Makefile`](Makefile) 的 [`README.md`](README.md) 修复、算法创新/局限定稿、AI 辅助使用记录、v1.1 五轮正式实验（55 项/615 worker）、复算图表与版本一致性核对 |
+| v1.1 验收与实跑归档 | `9151b51`、`3f26ffe`、`a70fbc2`、`20f0fc6` | 队伍 AI 辅助使用记录定稿、`make fs`/`CPUS=2` 自检日志归档、最终运行验收与可复算材料 |
 
 ## 参考文档
 
@@ -260,5 +265,5 @@ make run CPUS=1 scheduler=rr
 
 - 防让出操控目前只覆盖显式 `yield()`；短时间 `sleep()` 仍会在 `mfq_account` 中标记 `mfq_slept` 并按阻塞唤醒给予信用，后续可作为扩展改进项。
 - `mfq_check=1` 只用于正确性验证，会带来额外遍历开销，性能数据采集应保持 `mfq_check=0`。
-- `CPUS=2` 配置下由工程集成组补测的用例与队列自检通过、无异常，但日志仅有单一 Boot HART `init done`（历史为 hart 0，本次为 hart 1），未证明两个 hart 均进入调度器；团队决定不改启动路径，真实双核并发保留为已知边界，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[v1.1-MFQ-cpu2-check](docs/test/v1.1-MFQ-cpu2-check.txt) 与 [测试验收组最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)。
+- `CPUS=2` 配置下由王莲莹补测的用例与队列自检通过、无异常，但日志仅有单一 Boot HART `init done`（历史为 hart 0，本次为 hart 1），未证明两个 hart 均进入调度器；团队决定不改启动路径，真实双核并发保留为已知边界，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[v1.1-MFQ-cpu2-check](docs/test/v1.1-MFQ-cpu2-check.txt) 与 [最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)。
 - `set_timeslice` / `set_priority` 仍为原 Lab3 教学占位接口。
