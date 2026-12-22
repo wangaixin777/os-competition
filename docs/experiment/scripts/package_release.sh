@@ -35,8 +35,24 @@ create_zip() {
   local src="$1" name="$2"
   if command -v zip >/dev/null 2>&1; then
     (cd "$OUT" && zip -qr "$name" "$src")
+    return
+  fi
+
+  local py_cmd=()
+  if [ -n "${PYTHON:-}" ]; then
+    py_cmd=("$PYTHON")
   elif command -v python3 >/dev/null 2>&1; then
-    python3 - "$OUT" "$src" "$name" <<'PY'
+    py_cmd=(python3)
+  elif command -v python >/dev/null 2>&1; then
+    py_cmd=(python)
+  elif command -v py >/dev/null 2>&1; then
+    py_cmd=(py -3)
+  else
+    echo "错误：未找到 zip 或可用 Python（python3/python/py），无法生成压缩包 $name；可通过 PYTHON 环境变量指定解释器路径" >&2
+    return 1
+  fi
+
+  "${py_cmd[@]}" - "$OUT" "$src" "$name" <<'PY'
 import os
 import sys
 import zipfile
@@ -49,8 +65,10 @@ with zipfile.ZipFile(os.path.join(out, name), "w", zipfile.ZIP_DEFLATED) as zf:
             full = os.path.join(base, f)
             zf.write(full, os.path.relpath(full, out))
 PY
-  else
-    echo "未找到 zip 或 python3，跳过压缩包 $name 生成" >&2
+
+  if [ ! -f "$OUT/$name" ]; then
+    echo "错误：压缩包 $name 生成失败" >&2
+    return 1
   fi
 }
 
