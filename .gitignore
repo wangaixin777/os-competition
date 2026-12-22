@@ -1,6 +1,11 @@
 # 编译产物
 target/
-/release/
+
+# 交付压缩包：仅跟踪 release/ 下的两个 ZIP，解包目录不纳入版本管理
+/release/*
+!/release/题目工程.zip
+!/release/参考答案工程.zip
+
 *.o
 *.elf
 *.bin
