@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# C组 QEMU 实验助手：每次启动执行一项测试。
+# 测试验收组 QEMU 实验助手：每次启动执行一项测试。
 # 用法：run_qemu.sh <logfile> <cpus> <boot_delay> <max_cmd_wait> <marker> <cmd>
 
 set -uo pipefail

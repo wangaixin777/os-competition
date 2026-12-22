@@ -1,4 +1,4 @@
-# B 组权重 Nice 份额复核
+# 算法实验组权重 Nice 份额复核
 
 ## 同级选择与睡眠信用
 
@@ -10,9 +10,9 @@
 
 | 验证 | Nice 0 CPU | Nice 10 CPU | 比值 | 证据 |
 | --- | ---: | ---: | ---: | --- |
-| QEMU `mfqtest share`，320 ticks | 288 | 35 | 8.23:1 | [串口日志](A-权重Nice-运行-mfq.txt#L460)，工作进程 PID 16、17 |
-| QEMU `schedbench weight 0 10 300` | 268 | 35 | 7.66:1 | [串口日志](A-权重Nice-运行-mfq.txt#L684)，工作进程 PID 25、26 |
-| QEMU `schedbench weight 0 10 1000` | 900 | 103 | 8.74:1 | [终端截图](A-权重Nice-schedbench-weight1000.png)，工作进程 PID 14、15 |
+| QEMU `mfqtest share`，320 ticks | 288 | 35 | 8.23:1 | [串口日志](权重Nice-运行-mfq.txt#L460)，工作进程 PID 16、17 |
+| QEMU `schedbench weight 0 10 300` | 268 | 35 | 7.66:1 | [串口日志](权重Nice-运行-mfq.txt#L684)，工作进程 PID 25、26 |
+| QEMU `schedbench weight 0 10 1000` | 900 | 103 | 8.74:1 | [终端截图](权重Nice-schedbench-weight1000.png)，工作进程 PID 14、15 |
 | 宿主机模型，两个工作进程始终有任务，20,000 个模拟 tick | 18,060 | 1,940 | 9.3093:1 | 从当前 `sched_mfq.c` 编译策略，替换锁、PCB 和时钟进行确定性验证 |
 
 宿主机用例还检查了同级最小值选择、相同值的 FIFO 次序，以及真实阻塞进程的信用上限。此处 QEMU 数据复算自队友已归档的运行记录。300 tick 的 7.66:1 低于原记录所列的 8:1 短窗下限。1000 tick 的 8.74:1 比理论比低约 6.1%，对应两个工作进程合计 CPU 时间中的 89.73% 和 10.27%。现有 QEMU 数据覆盖进程全程，包括初始分级、暖机和结束阶段。样本不足以确认严格同级稳态比或多轮收敛。

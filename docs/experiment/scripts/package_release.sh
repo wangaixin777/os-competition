@@ -20,7 +20,7 @@ git -C "$ROOT" archive main-baseline \
   | tar -x -C "$TASK"
 
 # 参考答案工程：当前分支源码 + 设计/交付文档 + v1.1 五轮正式实验数据
-# 赛题实验指导书 docx 由 B 组单独交付，不打入参考工程包
+# 赛题实验指导书 docx 由算法实验组单独交付，不打入参考工程包
 tar -C "$ROOT" --exclude='docs/release/*.docx' -cf - \
   Makefile README.md kernel xv6-user linker docs \
   | tar -x -C "$REF"

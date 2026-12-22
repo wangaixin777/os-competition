@@ -2,7 +2,7 @@
 """解析 schedbench 日志（SBENCH 标记 + CSTAT），输出逐进程与每轮汇总 CSV，并做完整性校验。
 
 独立于 analyze_scheduler_logs.py（后者锁定 18 项正式实验、按固定文件清单解析），
-本脚本面向 C 组创新实验（schedbench 的 cpu/io/mixed/fair/weight/yieldgame/stress 场景），
+本脚本面向测试验收组创新实验（schedbench 的 cpu/io/mixed/fair/weight/yieldgame/stress 场景），
 由日志内容自描述，不依赖硬编码场景清单，且不改动任何历史数据。
 
 用法：

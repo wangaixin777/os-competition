@@ -5,7 +5,7 @@
 | 引用 | 提交哈希 | 说明 |
 | --- | --- | --- |
 | `main-baseline` | `a40a2c0ca08f3ab7cb289caa50e9b92b1c157df0` | 题目工程基线（原生 Lab3 起始代码与原课程实验材料） |
-| `dev-mfq-scheduler`（`v1.1` 标签） | 标签 `v1.1` → `459c03ac902e97b10093550df08bcd001940f1d8`；分支最新文档/验收提交 `20f0fc6` | 参考答案工程按 `v1.1` 提交；源码冻结 `5fe96b9`，交付修订 `ab12478`；后续 `3f26ffe`、`a70fbc2`、`20f0fc6` 补充实跑日志、A/B/C 组 AI 使用记录与 C 组最终运行验收材料，不修改源码 |
+| `dev-mfq-scheduler`（`v1.1` 标签） | 标签 `v1.1` → `459c03ac902e97b10093550df08bcd001940f1d8`；分支最新文档/验收提交 `20f0fc6` | 参考答案工程按 `v1.1` 提交；源码冻结 `5fe96b9`，交付修订 `ab12478`；后续 `3f26ffe`、`a70fbc2`、`20f0fc6` 补充实跑日志、三组 AI 使用记录与测试验收组最终运行验收材料，不修改源码 |
 | `v1.1` 前置提交 | `601e45836b41085ed4d6a0d1a18544b5e749d965` | 五轮正式实验分析与交付一致性核对完成；截至该提交共 80 个提交（领先 `main-baseline` 79 个） |
 | `v1.0-stable`（附注标签） | 标签对象 `5380aa47e61a43460e31733ac46f0cd8818150aa` → 提交 `eb733613cbd391b13e167616954cab18280df8f6` | 历史稳定版本 |
 
@@ -23,8 +23,8 @@
 | 权重 Nice 与 `vruntime` | `e408007`、`23dedff`、`6c973db`、`49da056` | 权重 Nice、跨级保留 `vruntime`、睡眠信用限制 |
 | 防让出操控与自检 | `21a9b1c`、`c5b0ef3`、`33b87c9`、`16eda4a`、`3d3a13f` | `leave` 钩子、主动让出预算记账、`MFQ_CHECK`、`SYS_yield` |
 | 专项复核与交付材料 | `a4a5767`、`d47514c`、`b64200f`、`41df683`、`5fe96b9` | 赛题实验指导书、防让出操控/压力专项复核、双工程交付说明 |
-| v1.1 交付冻结 | `ab12478`、`6ca39f6`、`389bc3f`、`50a706f`、`517a294`、`5377433`、`8386305`、`601e458` | `Makefile` 修复、算法创新/局限定稿、B 组 AI 记录、五轮正式实验（55 项/615 worker）、复算图表与交付一致性核对 |
-| v1.1 最终交付 | `459c03a`（标签 `v1.1`）；后续 `3f26ffe`、`a70fbc2`、`20f0fc6` | README 定稿、版本号与标签统一、A/B/C 组 AI 辅助使用记录、`make fs`/`CPUS=2` 自检日志归档、C 组最终运行验收材料与交付收口 |
+| v1.1 交付冻结 | `ab12478`、`6ca39f6`、`389bc3f`、`50a706f`、`517a294`、`5377433`、`8386305`、`601e458` | `Makefile` 修复、算法创新/局限定稿、算法实验组 AI 记录、五轮正式实验（55 项/615 worker）、复算图表与交付一致性核对 |
+| v1.1 最终交付 | `459c03a`（标签 `v1.1`）；后续 `3f26ffe`、`a70fbc2`、`20f0fc6` | README 定稿、版本号与标签统一、三组 AI 辅助使用记录、`make fs`/`CPUS=2` 自检日志归档、测试验收组最终运行验收材料与交付收口 |
 
 ## 3. dev-mfq-scheduler 完整提交记录
 
@@ -50,26 +50,26 @@
 - `8a52882` Merge dev-mfq-scheduler and retain the validated local implementation
 - `935cc6c` feat: 统一调度模式编译开关，补全MFQ出队逻辑，预留sys_nice/sys_sched_stat全链路框架
 - `1d8547c` Merge branch 'dev-mfq-scheduler' of https://github.com/wangaixin777/os-competition into dev-mfq-scheduler
-- `0ef3945` C：添加统计方案和基础负载测试
+- `0ef3945` 测试验收组：添加统计方案和基础负载测试
 - `5aa2a33` Merge remote updates into dev-mfq-scheduler
 - `e51d535` 完成MFQ调度统计、数据导出及负载测试，完善系统调用与测试程序
-- `37614f2` 完成C组调度统计与负载测试
-- `03d948a` C组：补充MFQ唤醒晋升测试日志
-- `67566ba` C:MFQ Nice与statcollect专项测试日志及文档
+- `37614f2` 完成测试验收组调度统计与负载测试
+- `03d948a` 测试验收组：补充MFQ唤醒晋升测试日志
+- `67566ba` 测试验收组：MFQ Nice与statcollect专项测试日志及文档
 - `eb73361` release: v1.0版本冻结，双模式调度+双系统调用完整验证通过
 - `1600a05` docs: 补充v1.0版本冻结、环境配置、复现指南
 - `853a94b` Aging专项验证与调度权衡分析
 - `9460d6f` Merge branch 'dev-mfq-scheduler' of https://github.com/wangaixin777/os-competition into dev-mfq-scheduler
 - `15c785f` 完善三轮调度实验统计与性能分析
 - `a59344a` docs: 补充正式实验报告、统计数据与原始日志归档
-- `fb072d2` C组：补齐三轮实验原始证据与自动复算脚本
+- `fb072d2` 测试验收组：补齐三轮实验原始证据与自动复算脚本
 - `7b55895` Merge branch 'dev-mfq-scheduler' of https://github.com/wangaixin777/os-competition into dev-mfq-scheduler
 - `9a4b62b` refactor: 迁移 MFQ 就绪队列和 Aging 到独立模块
 - `bb75a20` refactor: 通过调度接口接入时钟、Nice 和 I/O 唤醒
 - `b636872` docs: 设计权重 Nice、vruntime 与睡眠信用
-- `d3239dd` docs: 冻结调度接口并补齐 A 双模式编译回归记录
+- `d3239dd` docs: 冻结调度接口并补齐工程集成组双模式编译回归记录
 - `ae50d3d` docs(experiment): 归档18组正式实验数据、统计结果与完整报告
-- `de4d194` docs(test): 回填双模式QEMU运行日志并更新A完成检查
+- `de4d194` docs(test): 回填双模式QEMU运行日志并更新工程集成组完成检查
 - `62fa65f` feat(test): 新增统一调度基准测试程序与QEMU运行助手
 - `cab600e` feat(experiment): 新增调度实验日志解析
 - `a0a8b9c` docs(experiment): 归档v1.0基线数据与创新功能预实验结果
@@ -101,15 +101,15 @@
 - `b64200f` test(sched): 完成专项实验数据统计与完整性校验
 - `41df683` feat(experiment): 补充防让出操控公平性复算与性能可视化
 - `5fe96b9` docs(experiment): 完善专项实验分析与测试验收说明
-- `ab12478` docs(release): 完成 A 组交付核对与 v1.1 冻结材料整理
+- `ab12478` docs(release): 完成工程集成组交付核对与 v1.1 冻结材料整理
 - `6ca39f6` docs(design): 定稿 v1.1 调度算法、创新点与局限性
 - `389bc3f` docs(readme): 添加冻结版算法设计文档入口
-- `50a706f` docs: add B team AI usage record
+- `50a706f` docs: add 算法实验组 AI usage record
 - `517a294` test(sched): 归档v1.1五轮正式实验原始日志
 - `5377433` test(sched): 完成五轮正式实验统计与完整性校验
 - `8386305` feat(experiment): 完善正式实验复算工具与性能可视化
 - `601e458` docs(experiment): 完成v1.1正式实验分析与交付一致性核对
-- `v1.1` 标签提交：README 实验创新点定稿与版本统一、A 组 AI 辅助使用记录、最终打包与交付材料收口
+- `v1.1` 标签提交：README 实验创新点定稿与版本统一、工程集成组 AI 辅助使用记录、最终打包与交付材料收口
 
 ## 4. 汇总说明
 

@@ -6,12 +6,12 @@
 - 运行配置：`CPUS=1`
 - 关键实现：Aging 仅晋升同级 `vruntime` 最小且等待超时的进程；跨级保留完整 `vruntime`，不做重置/抬升；仅新进程初始化与阻塞唤醒入队使用 `mfq_vbase` 最低信用限制
 - 证据文件：
-  - `docs/test/A-权重Nice-运行-mfq.txt`
-  - `docs/test/A-权重Nice-运行-rr.txt`
-  - `docs/test/A-权重Nice-mfqtest-nice.png`
-  - `docs/test/A-权重Nice-schedbench-weight1000.png`
-  - `docs/test/A-权重Nice-编译-mfq.txt`
-  - `docs/test/A-权重Nice-编译-rr.txt`
+  - `docs/test/权重Nice-运行-mfq.txt`
+  - `docs/test/权重Nice-运行-rr.txt`
+  - `docs/test/权重Nice-mfqtest-nice.png`
+  - `docs/test/权重Nice-schedbench-weight1000.png`
+  - `docs/test/权重Nice-编译-mfq.txt`
+  - `docs/test/权重Nice-编译-rr.txt`
 
 ## 构建检查
 
@@ -45,5 +45,5 @@ MFQ 与 RR 均在 `make clean` 后重新执行 `make build`：
 
 ## 备注
 
-- `A-权重Nice-运行-mfq.txt` 中 `mfqtest nice` 命令行被终端转义字符污染成 `[A[Bmfqtest nice`，xv6 报 `exec [A[Bmfqtest failed`，因此该项改为单独干净执行，结果见 `A-权重Nice-mfqtest-nice.png`。
+- `权重Nice-运行-mfq.txt` 中 `mfqtest nice` 命令行被终端转义字符污染成 `[A[Bmfqtest nice`，xv6 报 `exec [A[Bmfqtest failed`，因此该项改为单独干净执行，结果见 `权重Nice-mfqtest-nice.png`。
 - 两个单独执行项无串口原始文本，以截图记录为准：`mfqtest nice`、`schedbench weight 0 10 1000`。

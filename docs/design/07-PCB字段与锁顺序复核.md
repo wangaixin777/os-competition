@@ -77,9 +77,9 @@
 
 复跑后份额改善但仍未达标：`mfqtest share` cpu=284:39（约 7.28:1），`schedbench weight` cpu=268:35（约 7.66:1），`schedbench fair` 25/24/27/27 通过。跟踪日志显示，跨级降级/Aging 晋升时把 `vruntime` 抬到目标级 `mfq_vbase` 仍会抹掉权重欠账：低权重进程先进入 Q3 时把 `vbase[Q3]` 抬高，后到的 nice 0 进程 `vruntime` 被强制抬到同一水平，权重比较失效；同时低权重进程在 Q2 已累计的 `vruntime` 也在降级时被改写。进一步修正：去掉降级、Aging 晋升、唤醒晋升和 `nice` 切级时的 `vruntime` 重置/抬升，跨级始终保留完整 `vruntime`，仅新进程初始化与阻塞唤醒入队时的最低信用限制使用 `mfq_vbase`。
 
-最终复跑（当前代码）：`mfqtest nice` 单独重跑通过（8 组映射正确，`nice return checks passed`）；`mfqtest wake`、`mfqtest aging`（Q2->Q1 3 次、Q3->Q2 58 次）、无参 `mfqtest`、`statcollect`（`STAT RESULT: PASS`）、`schedbench fair 4 100`（cpu 31/24/24/24）与 RR `schedtest` 均通过，无 panic。权重份额：`mfqtest share` cpu=288:35（约 8.23:1），`schedbench weight 0 10 300` cpu=268:35（约 7.66:1），长窗口 `schedbench weight 0 10 1000` cpu=900:103（约 8.74:1，`status=PASS`）。权重 Nice 已从修正前约 3:1 恢复到权重主导，残余偏差来自短窗口量子取整与启动阶段约 3 tick 开销；长窗口单调收敛向理论 9.31:1，回归按`短窗口 8:1~10:1、长窗口趋近 9.31:1`口径判定通过。证据见 `docs/test/A-权重Nice-回归记录.md` 与 `docs/test/A-权重Nice-运行-mfq.txt`、`docs/test/A-权重Nice-运行-rr.txt` 及单独运行截图。
+最终复跑（当前代码）：`mfqtest nice` 单独重跑通过（8 组映射正确，`nice return checks passed`）；`mfqtest wake`、`mfqtest aging`（Q2->Q1 3 次、Q3->Q2 58 次）、无参 `mfqtest`、`statcollect`（`STAT RESULT: PASS`）、`schedbench fair 4 100`（cpu 31/24/24/24）与 RR `schedtest` 均通过，无 panic。权重份额：`mfqtest share` cpu=288:35（约 8.23:1），`schedbench weight 0 10 300` cpu=268:35（约 7.66:1），长窗口 `schedbench weight 0 10 1000` cpu=900:103（约 8.74:1，`status=PASS`）。权重 Nice 已从修正前约 3:1 恢复到权重主导，残余偏差来自短窗口量子取整与启动阶段约 3 tick 开销；长窗口单调收敛向理论 9.31:1，回归按`短窗口 8:1~10:1、长窗口趋近 9.31:1`口径判定通过。证据见 `docs/test/权重Nice-回归记录.md` 与 `docs/test/权重Nice-运行-mfq.txt`、`docs/test/权重Nice-运行-rr.txt` 及单独运行截图。
 
-构建检查：MFQ（`scheduler=mfq mfq_trace=1`）与 RR（`scheduler=rr`）均已通过 `make clean && make build`（0 error，25 条已知告警：24 条既有告警 + `schedbench` 的用户程序 RWX 告警），日志见 `docs/test/A-权重Nice-编译-mfq.txt`、`docs/test/A-权重Nice-编译-rr.txt`。QEMU 运行时专项回归命令：
+构建检查：MFQ（`scheduler=mfq mfq_trace=1`）与 RR（`scheduler=rr`）均已通过 `make clean && make build`（0 error，25 条已知告警：24 条既有告警 + `schedbench` 的用户程序 RWX 告警），日志见 `docs/test/权重Nice-编译-mfq.txt`、`docs/test/权重Nice-编译-rr.txt`。QEMU 运行时专项回归命令：
 
 ```bash
 rm -f fs.img

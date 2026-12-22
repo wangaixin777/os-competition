@@ -1,6 +1,6 @@
 # schedbench 测试框架与创新实验解析
 
-> C 组 · 2026-12-17 · 面向 schedbench 创新实验（同权公平 / 权重份额等），
+> 测试验收组 · 2026-12-17 · 面向 schedbench 创新实验（同权公平 / 权重份额等），
 > 独立于既有 18 项正式实验（`analyze_scheduler_logs.py` 锁定），不改动历史数据。
 
 ## 1. 测试程序 `xv6-user/schedbench.c`
@@ -70,10 +70,10 @@ run_qemu.sh /tmp/rr_cpu.txt 1 12 900 "SBENCH RESULT" "schedbench cpu 4 500"
 - 权重份额的 vruntime 语义：A 已把按权重（`1024×1.25^-nice`）的 `vruntime` 结算集成到 `sched_mfq.c`；
   `weight` 场景现可直接用于验证权重份额（两个持续运行的进程进入同级队列后资源分配应接近权重比）。
 
-## 5. 对 A/B 的接口需求（不擅自修改 A/B 代码）
+## 5. 对工程集成组与算法实验组的接口需求（不擅自修改工程集成组与算法实验组代码）
 
 1. `Makefile` 的 `UPROGS` 已注册 `$U/_schedbench`（A 集成），`make build` / `make fs` 会直接编入镜像。
-2. 权重份额实验依赖 B 组 vruntime / 权重 Nice 实现。
+2. 权重份额实验依赖算法实验组 vruntime / 权重 Nice 实现。
 
 
 ## 6. 基线采集结果
@@ -96,7 +96,7 @@ run_qemu.sh /tmp/rr_cpu.txt 1 12 900 "SBENCH RESULT" "schedbench cpu 4 500"
 完成标记不等同于 PASS，仍需解析实际实验结果。
 
 fair、weight 当前记录为创新功能实现前的预实验结果，
-正式权重验证须在 B 组功能落地后采用同级队列及共同采样窗口。
+正式权重验证须在算法实验组功能落地后采用同级队列及共同采样窗口。
 
 
 ## 7. 扩展性能指标与统计口径
