@@ -19,9 +19,8 @@ git -C "$ROOT" archive main-baseline \
   "lab3-实验指导书-v2.md" "lab3实验指导书" "实验指导-v1.md" \
   | tar -x -C "$TASK"
 
-# 参考答案工程：当前分支源码 + 设计/交付文档 + v1.1 五轮正式实验数据
-# 赛题实验指导书 docx 由算法实验组单独交付，不打入参考工程包
-tar -C "$ROOT" --exclude='docs/release/*.docx' -cf - \
+# 参考答案工程：当前分支源码 + 设计/交付文档 + 赛题实验指导书 + v1.1 五轮正式实验数据
+tar -C "$ROOT" --exclude='docs/release/~$*' -cf - \
   Makefile README.md kernel xv6-user linker docs \
   | tar -x -C "$REF"
 

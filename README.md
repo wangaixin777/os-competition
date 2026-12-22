@@ -31,9 +31,9 @@
 ## 文档导航
 
 - **赛题实验指导书**：[Lab3 调度模块实验指导书.docx](docs/release/Lab3%20调度模块实验指导书.docx)（本赛题实验原理、实现指导、测试方法与预期输出）
-- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[工程整理与交付说明](docs/release/工程整理与交付说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)、[队伍 AI 辅助使用记录](docs/release/队伍AI辅助使用记录.md)、[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
+- **版本与提交材料**：[v1.1 版本冻结说明](docs/release/v1.1%20版本冻结说明.md)、[工程整理与交付说明](docs/release/工程整理与交付说明.md)、[Git 提交记录汇总](docs/release/Git提交记录汇总.md)、[干净检出双模式复现核对报告](docs/release/干净检出双模式复现核对报告.md)、[队伍 AI 辅助使用记录](docs/release/队伍AI辅助使用记录.md)、[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/最终运行验收报告.md)
 - **设计文档总览**：[docs/design/](docs/design/)（接口、MFQ 参数、权重 `vruntime`、PCB/锁顺序与 `leave` 钩子）
-- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[v1.1 五轮正式实验报告](docs/experiment/metrics_extension/formal_v1.1_50a706f/v1.1五轮正式实验报告.md)、[冻结版本与交付一致性核对](docs/experiment/metrics_extension/formal_v1.1_50a706f/冻结版本与交付一致性核对.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
+- **实验结果与数据**：[正式实验报告](docs/experiment/正式实验报告.md)、[实验结果汇总表](docs/experiment/实验结果汇总表.md)、[v1.1 五轮正式实验报告](docs/experiment/metrics_extension/formal_v1.1_50a706f/v1.1五轮正式实验报告.md)、[冻结版本与交付一致性核对](docs/experiment/metrics_extension/formal_v1.1_50a706f/冻结版本与交付一致性核对.md)、[防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/最终运行验收报告.md)
 - **复现与环境**：[实验复现操作指南](docs/release/实验复现操作指南.md)、[实验环境与构建配置说明](docs/release/实验环境与构建配置说明.md)、[环境依赖检查.sh](docs/release/环境依赖检查.sh)
 - **回归与复核记录**：[防让出操控复核](docs/test/防让出操控复核.md)、[权重Nice-回归记录](docs/test/权重Nice-回归记录.md)、[权重Nice-份额复核](docs/test/权重Nice-份额复核.md)、[v1.1-RR-fs-run](docs/test/v1.1-RR-fs-run.txt)、[v1.1-MFQ-cpu2-check](docs/test/v1.1-MFQ-cpu2-check.txt)
 
@@ -233,7 +233,7 @@ make run CPUS=1 scheduler=rr
 - 权重 Nice 专项回归：[权重Nice-回归记录](docs/test/权重Nice-回归记录.md)
 - 防让出操控/队列不变量复核：[防让出操控复核](docs/test/防让出操控复核.md)（含 `CPUS=1/2` 配置日志）
 - v1.1 `make fs` 与 QEMU 实跑日志：[v1.1-RR-fs-run](docs/test/v1.1-RR-fs-run.txt)、[v1.1-MFQ-cpu2-check](docs/test/v1.1-MFQ-cpu2-check.txt)
-- 最终运行验收：[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)
+- 最终运行验收：[最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/最终运行验收报告.md)
 - 历史正式实验数据与报告：[docs/experiment/](docs/experiment/)、[docs/release/](docs/release/)
 
 ## 开发日志
@@ -266,5 +266,5 @@ make run CPUS=1 scheduler=rr
 
 - 防让出操控目前只覆盖显式 `yield()`；短时间 `sleep()` 仍会在 `mfq_account` 中标记 `mfq_slept` 并按阻塞唤醒给予信用，后续可作为扩展改进项。
 - `mfq_check=1` 只用于正确性验证，会带来额外遍历开销，性能数据采集应保持 `mfq_check=0`。
-- `CPUS=2` 配置下由王莲莹补测的用例与队列自检通过、无异常，但日志仅有单一 Boot HART `init done`（历史为 hart 0，本次为 hart 1），未证明两个 hart 均进入调度器；团队决定不改启动路径，真实双核并发保留为已知边界，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[v1.1-MFQ-cpu2-check](docs/test/v1.1-MFQ-cpu2-check.txt) 与 [最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/12.21最终运行验收报告.md)。
+- `CPUS=2` 配置下由王莲莹补测的用例与队列自检通过、无异常，但日志仅有单一 Boot HART `init done`（历史为 hart 0，本次为 hart 1），未证明两个 hart 均进入调度器；团队决定不改启动路径，真实双核并发保留为已知边界，见 [防让出操控与高并发压力专项复核](docs/experiment/metrics_extension/yieldgame_stress_aa8af36/防让出操控与压力专项复核.md)、[v1.1-MFQ-cpu2-check](docs/test/v1.1-MFQ-cpu2-check.txt) 与 [最终运行验收报告](docs/experiment/metrics_extension/acceptance_v1.1_459c03a/最终运行验收报告.md)。
 - `set_timeslice` / `set_priority` 仍为原 Lab3 教学占位接口。
